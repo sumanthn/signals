@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data story forms</title>
+<meta name="claude:search" content="A field guide to the ways of telling a story with data: scrollytelling, personal lookups, time-lapse and 3D maps, simulations, quizzes, recaps and more. Each form has real exemplars tagged by hook, channel, attention, personalization and whether an agent could generate it. Browse a matrix of forms by attention and reader control, read two anchor teardowns, and filter the catalogue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference catalogue for a product team, dense and exact
+   IDEA a survey map's legend sheet: every story form is a symbol on a key, placed on a grid
+   PICTURE matrix of forms by attention needed (columns) and who drives the story (rows); dot fill = can an agent make it
+   COLOUR land #fbfbf2 ground, sea #bfe3ee bands, contour brown rules, route magenta for the agent signal; night #0d1c24
+   TYPE Overpass 800 for titles, Overpass for text
+   LAYOUT title across the top, matrix full width beneath; anchors as two columns; filters in one row over a card grid; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e4edf1);--mute:light-dark(#4b5d66,#9fb3bc);--sea:light-dark(#bfe3ee,#12313d);--sea2:light-dark(#d9eff5,#163a47);--rule:light-dark(#a8551b,#c9824f);--line:light-dark(#d8d3c2,#23414d);--card:light-dark(#ffffff,#112630);--route:light-dark(#d6127e,#ff5aa8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--route);text-underline-offset:3px}
+a:hover{color:var(--route)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--sea);padding-bottom:clamp(20px,3vw,40px)}
+h1{font-weight:800;font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance;max-width:20ch}
+h2{font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+h3{font-size:19px;line-height:1.25;margin:0}
+.lede{max-width:68ch;margin:0 0 22px;font-size:17px}
+.sub{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 12px;font-size:14px;color:var(--mute)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--route);flex:none;display:inline-block}
+.dot.yes{background:var(--route)}
+.dot.partial{background:linear-gradient(90deg,var(--route) 50%,transparent 50%)}
+.matrix{display:grid;grid-template-columns:9.5em repeat(4,minmax(0,1fr));border-top:2px solid var(--rule);background:var(--bg)}
+.matrix .hd{font-weight:600;font-size:14px;padding:10px 10px 8px;border-bottom:1px solid var(--rule)}
+.matrix .hd small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.matrix .rl{font-weight:600;font-size:14px;padding:10px;border-bottom:1px solid var(--line);border-right:1px solid var(--rule)}
+.matrix .rl small{display:block;font-weight:400;color:var(--mute);font-size:13px;line-height:1.3}
+.cell{padding:8px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px}
+.cell .cap{display:none}
+.chip{display:inline-flex;align-items:center;gap:7px;font:600 14px/1.2 Overpass,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 9px;cursor:pointer;text-align:left;min-height:36px}
+.chip:hover,.chip[aria-pressed=true]{border-color:var(--route)}
+.chip:focus-visible,select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--route);outline-offset:2px}
+.chip i{font-style:normal;font-weight:400;color:var(--mute)}
+.anchors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,36px)}
+.anchor{border-top:6px solid var(--route);background:var(--card);padding:18px 20px 20px}
+.anchor .by{color:var(--mute);font-size:14px;margin:4px 0 12px}
+.anchor q{display:block;font-weight:800;font-size:21px;line-height:1.2;margin:0 0 12px;quotes:"“" "”"}
+.anchor dl{margin:0;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px 14px;font-size:15px}
+.anchor dt{font-weight:600}
+.anchor dd{margin:0}
+.lessons{margin:22px 0 0;padding:16px 20px;background:var(--sea2);border-left:4px solid var(--rule)}
+.lessons ol{margin:8px 0 0;padding-left:1.3em}
+.lessons li{margin:4px 0}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:16px 0 8px}
+.filters label{display:grid;gap:3px;font-size:13px;color:var(--mute);font-weight:600}
+select,input[type=search]{font:16px Overpass,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;min-height:44px;max-width:100%}
+input[type=search]{width:min(100%,16em)}
+button.clear{font:600 15px Overpass,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer}
+.count{font-size:14px;color:var(--mute);margin:4px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21em),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px}
+.card .meta{font-size:14px;color:var(--mute)}
+.card .hook{font-weight:600;font-size:15px;line-height:1.35}
+.card p{margin:0;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:6px}
+.tag{font-size:13px;line-height:1;padding:5px 7px;border-radius:4px;background:var(--sea2);white-space:nowrap}
+.tag.f{background:transparent;border:1px solid var(--rule)}
+.tag.a{display:inline-flex;gap:5px;align-items:center;background:transparent;border:1px solid var(--route)}
+.tag.a .dot{width:9px;height:9px;border-width:1.5px}
+.ver{font-size:13px;color:var(--mute)}
+.forms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,3vw,40px)}
+.form{border-top:1px solid var(--rule);padding:14px 0 16px}
+.form h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.form h3 button{font:600 13px Overpass,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:4px;padding:4px 8px;cursor:pointer;min-height:30px}
+.form p{margin:6px 0 0;font-size:15px}
+.form b{font-weight:600}
+details{border-top:2px solid var(--rule);padding-top:12px}
+summary{cursor:pointer;font-weight:800;font-size:19px;min-height:44px}
+.facets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,18em),1fr));gap:12px 28px;margin-top:10px}
+.facets ul{margin:4px 0 0;padding-left:1.1em;font-size:14px}
+.empty{padding:24px;border:1px dashed var(--rule);border-radius:8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.notes{list-style:none;margin:0;padding:0}
+.notes li{border-top:1px solid var(--rule);padding:10px 0 12px;font-size:15px}
+.notes li b{display:block;font-weight:600}
+.notes.cols{columns:2 22em;column-gap:40px}
+.notes.cols li{break-inside:avoid}
+footer{font-size:14px;color:var(--mute)}
+code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:860px){.anchors,.forms,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.matrix{grid-template-columns:minmax(0,1fr)}.matrix .hd,.matrix .rl{display:none}.cell{border-right:0;padding:10px 0}.cell .cap{display:block;width:100%;font-size:13px;color:var(--mute);font-weight:600}.cell:empty{display:none}.anchor dl{grid-template-columns:minmax(0,1fr)}.anchor dt{margin-top:6px}}
+@media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s}.card:hover{border-color:var(--rule)}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <h1>Ways to tell a story with data</h1>
+  <p class="lede" id="lede">Story forms for Signals, each shown through real pieces and tagged by hook, channel, attention, personalization and whether an agent could produce it.</p>
+  <div class="key" aria-label="Key">
+    <span><i class="dot yes"></i>Agent can generate it from a feed</span>
+    <span><i class="dot partial"></i>Agent drafts, a person finishes</span>
+    <span><i class="dot"></i>Needs bespoke craft</span>
+  </div>
+  <div class="matrix" id="matrix" role="group" aria-label="Story forms by attention needed and who drives the story"></div>
+</div></header>
+
+<section class="band" id="anchors-band"><div class="wrap">
+  <h2>The two benchmarks: one stops the scroll, the other holds you for minutes</h2>
+  <p class="sub">Both use place data, but they sit at opposite corners of the matrix. A Signals story can start as the first and lead into the second.</p>
+  <div class="anchors">
+    <article class="anchor">
+      <h3><a href="https://barriers.socialurban.net/?city=14460&amp;from=25025010600">Invisible Barriers</a></h3>
+      <div class="by">Social Urban Networks Lab, Northeastern, with Indiana University · 2026 · web tool</div>
+      <q>Close on the map, far in daily life.</q>
+      <dl>
+        <dt>Opening</dt><dd>"Distance doesn’t decide where we go." Then: "Every trip starts somewhere. Let’s start in Back Bay, Boston."</dd>
+        <dt>Steps</dt><dd>A 15-minute drive line ("on the map, it’s all close"), then visible barriers (I-90, I-93), then invisible ones (economic differences), then where trips really go, and the share of the area rarely reached.</dd>
+        <dt>Text as legend</dt><dd>Coloured words in the copy match the map layers, so reading the sentence teaches the key.</dd>
+        <dt>Hand-off</dt><dd>"Tap another place to start there." The URL holds the metro and neighbourhood, so every view is a shareable link.</dd>
+        <dt>Detail on demand</dt><dd>Point at a place: a card scores each barrier (highways, rail, water, demographic difference, shops in between) with filled squares.</dd>
+        <dt>Trust</dt><dd>Hatching marks the 10% most extreme pairs; grey places have too little data, with a plain FAQ saying why. Built on a Science Advances 2026 paper.</dd>
+      </dl>
+    </article>
+    <article class="anchor">
+      <h3><a href="https://x.com/milos_gis/status/2130997288583454815">England &amp; Wales house prices, 1995–2026</a></h3>
+      <div class="by">Milos Popovic (@milos_gis) · 10 Dec 2026 · 30-second 4:5 video</div>
+      <q>England’s house prices are going mad!</q>
+      <dl>
+        <dt>Picture</dt><dd>5 km hexagons extruded and coloured by typical sale price (log scale, £100k to £650k+), on a pale ground with labelled cities.</dd>
+        <dt>Motion</dt><dd>The date steps month by month from Jul 1995 to Sep 2026; the map darkens from the South East outwards.</dd>
+        <dt>Running numbers</dt><dd>A large date stamp, plus the national typical price ticking from £56,546 to £294,033, "×5.2 since 1995 · ×2.4 after inflation".</dd>
+        <dt>Caption</dt><dd>Six words and a flag. The emotion is in the caption; the facts are in the frame.</dd>
+        <dt>Trust</dt><dd>Sources and method on every frame: HM Land Registry Price Paid (standard sales), ONS Postcode Directory, geometric mean price, deflated with ONS CPI.</dd>
+        <dt>Result</dt><dd>90,234 views but 90 likes and 4 replies in its first 17 hours: huge reach, little conversation. The final frame has to carry the point.</dd>
+      </dl>
+    </article>
+  </div>
+  <div class="lessons">
+    <strong>What both do that a Signals story should copy</strong>
+    <ol>
+      <li>One sentence of tension: a paradox or a strong feeling, not a topic label.</li>
+      <li>A concrete starting case the audience recognises: Back Bay, London.</li>
+      <li>One number that moves: share of the area rarely reached, price since 1995.</li>
+      <li>The legend inside the story: coloured words, a 3D legend, labelled cities.</li>
+      <li>A way to make it yours: pick your neighbourhood, find your town on the map.</li>
+      <li>Sources and limits in view, so the surprise is believable.</li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--sea2)" id="catalogue"><div class="wrap">
+  <h2>Exemplar catalogue</h2>
+  <p class="sub">Every piece was checked on 11 December 2026; the note under each card says how (opened live, an archived copy, or an award listing where the site blocks automated checks). Hook lines in quotation marks are verbatim; the rest paraphrase the opening.</p>
+  <div class="filters" id="filters">
+    <label>Search<input type="search" id="q" placeholder="Title, creator, idea"></label>
+  </div>
+  <div class="count" id="count" aria-live="polite">Loading catalogue…</div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band" id="forms-band"><div class="wrap">
+  <h2>The forms, and when to use each</h2>
+  <p class="sub">Use the "show" button next to a form to filter the catalogue to its exemplars.</p>
+  <div class="forms" id="forms"></div>
+</div></section>
+
+<section class="band" style="background:var(--sea2)"><div class="wrap">
+  <div class="two">
+    <div><h2>Emerging, 2024–2026</h2><p class="sub">New forms seen in award winners and launches. Each note says how far it was checked.</p><ul class="notes" id="emerging"></ul></div>
+    <div><h2>What travels in feeds</h2><p class="sub">Published platform studies, for choosing between a carousel, a video and a single chart.</p><ul class="notes" id="evidence"></ul></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Where to find more</h2>
+  <ul class="notes cols" id="sources"></ul>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <details><summary>Tag schema</summary><div class="facets" id="facets"></div></details>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="wrap" id="foot">Source: <code>research/storytelling/catalog.json</code> in the signals repository.</div></footer>
+
+<script>
+{
+const ATT=['3s','30s','3m','15m+'];
+const ATT_L={'3s':'A glance','30s':'One watch','3m':'A few minutes','15m+':'A sit-down'};
+const STR=['author-driven','martini-glass','drill-down','reader-driven'];
+const STR_L={'author-driven':['Author drives','fixed sequence'],'martini-glass':['Guided, then free','a tour, then controls'],'drill-down':['Drill down','overview, then branches'],'reader-driven':['Reader drives','open exploration']};
+const FILTERS=[['format','Form'],['hook','Hook'],['channel','Channel'],['attention','Attention'],['personalization','Personal'],['automatable','Agent can make'],['data_shape','Data']];
+const AUTO_L={yes:'Agent can generate',partial:'Agent drafts',no:'Bespoke craft'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arr=v=>v==null?[]:Array.isArray(v)?v:[v];
+const mode=(xs,order)=>{const n={};xs.forEach(x=>n[x]=(n[x]||0)+1);return order.filter(o=>n[o]).sort((a,b)=>n[b]-n[a]||order.indexOf(a)-order.indexOf(b))[0]};
+const $=id=>document.getElementById(id);
+let D,FMT={},state={q:''};
+const load=()=>{try{return JSON.parse(localStorage.getItem('story-forms-filters')||'{}')}catch(e){return {}}};
+const save=()=>{try{localStorage.setItem('story-forms-filters',JSON.stringify(state))}catch(e){}};
+
+function placeForms(){
+  D.formats.forEach(f=>{
+    const ex=D.exemplars.filter(e=>arr(e.tags.format).includes(f.id));
+    FMT[f.id]={...f,ex,att:mode(ex.map(e=>e.tags.attention),ATT)||'3m',str:mode(ex.map(e=>e.tags.structure),STR)||'author-driven',auto:mode(ex.map(e=>e.tags.automatable),['yes','partial','no'])||'partial'};
+  });
+}
+function drawMatrix(){
+  let h='<div class="hd"></div>'+ATT.map(a=>`<div class="hd">${esc(ATT_L[a])}<small>${esc(a)} of attention</small></div>`).join('');
+  STR.forEach(s=>{
+    h+=`<div class="rl">${esc(STR_L[s][0])}<small>${esc(STR_L[s][1])}</small></div>`;
+    ATT.forEach(a=>{
+      const fs=Object.values(FMT).filter(f=>f.att===a&&f.str===s).sort((x,y)=>y.ex.length-x.ex.length);
+      h+=`<div class="cell">${fs.length?`<span class="cap">${esc(ATT_L[a])} · ${esc(STR_L[s][0])}</span>`:''}${fs.map(f=>`<button class="chip" data-f="${esc(f.id)}" aria-pressed="${state.format===f.id}"><i class="dot ${esc(f.auto)}" aria-label="${esc(AUTO_L[f.auto])}"></i>${esc(f.name)} <i>${f.ex.length}</i></button>`).join('')}</div>`;
+    });
+  });
+  $('matrix').innerHTML=h;
+}
+function values(key){
+  if(key==='format')return D.formats.map(f=>[f.id,f.name]);
+  const fv=D.facets[key]?.values;
+  const seen=new Set(D.exemplars.flatMap(e=>arr(e.tags[key])));
+  const order=fv?Object.keys(fv):[...seen].sort();
+  return order.filter(v=>seen.has(v)).map(v=>[v,key==='automatable'?AUTO_L[v]:v.replace(/-/g,' ')]);
+}
+function drawFilters(){
+  $('filters').insertAdjacentHTML('beforeend',FILTERS.map(([k,l])=>`<label>${esc(l)}<select id="f-${k}" data-k="${k}"><option value="">Any</option>${values(k).map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select></label>`).join('')+'<button class="clear" id="clear">Clear</button>');
+  FILTERS.forEach(([k])=>{const s=$('f-'+k);s.value=state[k]||'';if(s.value!==(state[k]||''))delete state[k];});
+  $('q').value=state.q||'';
+}
+function match(e){
+  if(state.q){const t=(e.title+' '+e.creator+' '+e.summary+' '+(e.hook_line||'')+' '+Object.values(e.tags).flat().join(' ')).toLowerCase();if(!state.q.toLowerCase().split(/\s+/).every(w=>t.includes(w)))return false}
+  return FILTERS.every(([k])=>!state[k]||arr(e.tags[k]).includes(state[k]));
+}
+function card(e){
+  const fm=arr(e.tags.format).map(id=>`<span class="tag f">${esc(FMT[id]?.name||id)}</span>`).join('');
+  const t=[...arr(e.tags.hook),...arr(e.tags.channel),e.tags.attention,e.tags.personalization!=='none'?'personal: '+e.tags.personalization:null].filter(Boolean).map(x=>`<span class="tag">${esc(String(x).replace(/-/g,' '))}</span>`).join('');
+  const au=`<span class="tag a"><i class="dot ${esc(e.tags.automatable)}"></i>${esc(AUTO_L[e.tags.automatable]||e.tags.automatable)}</span>`;
+  const hook=e.hook_line?`<div class="hook">${e.hook_quoted?'“'+esc(e.hook_line)+'”':esc(e.hook_line)}</div>`:'';
+  return `<article class="card"><h3><a href="${esc(e.url)}">${esc(e.title)}</a></h3><div class="meta">${esc(e.creator)} · ${esc(e.year)}</div>${hook}<p>${esc(e.summary)}</p><div class="tags">${fm}${au}${t}</div><div class="ver">Checked: ${esc(e.verified)}</div></article>`;
+}
+function drawGrid(){
+  const xs=D.exemplars.filter(match).sort((a,b)=>(b.anchor?1:0)-(a.anchor?1:0)||b.year-a.year);
+  $('count').textContent=`Showing ${xs.length} of ${D.exemplars.length} exemplars`;
+  $('grid').innerHTML=xs.length?xs.map(card).join(''):'<div class="empty">Nothing matches these filters. Clear one to widen the search.</div>';
+  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(state.format===c.dataset.f)));
+  save();
+}
+function drawForms(){
+  $('forms').innerHTML=Object.values(FMT).map(f=>`<div class="form"><h3><i class="dot ${esc(f.auto)}" aria-label="${esc(AUTO_L[f.auto])}"></i>${esc(f.name)}${f.ex.length?` <button data-f="${esc(f.id)}">show ${f.ex.length}</button>`:''}</h3><p>${esc(f.definition)}</p><p><b>Why it works.</b> ${esc(f.why_it_works)}</p><p><b>Use when.</b> ${esc(f.use_when)}</p><p><b>Watch out.</b> ${esc(f.watch_out)}</p></div>`).join('');
+}
+function drawFacets(){
+  $('facets').innerHTML=Object.entries(D.facets).map(([k,f])=>`<div><strong>${esc(f.label)}</strong> <code>${esc(k)}</code>${f.description?`<div class="ver">${esc(f.description)}</div>`:''}${f.values?`<ul>${Object.entries(f.values).map(([v,d])=>`<li><code>${esc(v)}</code> ${esc(d)}</li>`).join('')}</ul>`:''}</div>`).join('');
+}
+function drawNotes(){
+  const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+  $('emerging').innerHTML=arr(D.emerging).map(x=>`<li><b>${esc(x.name)}</b>${esc(x.note)} <a href="${esc(x.source)}">${esc(host(x.source))}</a> <span class="ver">(${esc(x.verified)})</span></li>`).join('');
+  $('evidence').innerHTML=arr(D.engagement_evidence).map(x=>`<li>${esc(x.claim)} <a href="${esc(x.source)}">${esc(x.note)}</a></li>`).join('');
+  $('sources').innerHTML=arr(D.sources).map(x=>`<li><b><a href="${esc(x.url)}">${esc(x.name)}</a></b>${esc(x.why)}</li>`).join('');
+}
+function setFormat(id){state.format=state.format===id?'':id;$('f-format').value=state.format||'';drawGrid();$('catalogue').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+
+fetch('catalog.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(d=>{
+  D=d;state={q:'',...load()};placeForms();
+  const auto=D.exemplars.filter(e=>e.tags.automatable==='yes').length;
+  $('lede').textContent=`${D.formats.length} story forms for Signals, shown through ${D.exemplars.length} real pieces. Each piece is tagged by hook, channel, attention, personalization and whether an agent could make it; ${auto} could be generated end to end from a data feed.`;
+  drawMatrix();drawFilters();drawGrid();drawForms();drawFacets();drawNotes();
+  $('foot').textContent=`Source: research/storytelling/catalog.json in the signals repository · version ${D.version}, updated ${D.updated}.`;
+  document.body.addEventListener('click',ev=>{const b=ev.target.closest('[data-f]');if(b&&b.tagName==='BUTTON')setFormat(b.dataset.f)});
+  $('filters').addEventListener('change',ev=>{const k=ev.target.dataset.k;if(k){state[k]=ev.target.value;drawGrid()}});
+  $('q').addEventListener('input',ev=>{state.q=ev.target.value;drawGrid()});
+  $('clear').addEventListener('click',()=>{state={q:''};$('q').value='';FILTERS.forEach(([k])=>$('f-'+k).value='');drawGrid()});
+}).catch(err=>{$('count').textContent='The catalogue could not load ('+err.message+'). Reload the page to try again.'});
+}
+</script>
+</body>
+</html>

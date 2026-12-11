@@ -1,0 +1,5145 @@
+{
+  "version": 1,
+  "updated": "2026-12-11",
+  "about": "Signals' library of ways to tell a story with data. Formats are the reusable forms; exemplars are real, verified pieces that show each form done well. Every exemplar is tagged on the facets below so an agent (or a person) can pick a form for a signal.",
+  "facets": {
+    "format": {
+      "label": "Format",
+      "description": "The storytelling form. Ids match the formats list."
+    },
+    "structure": {
+      "label": "Narrative structure",
+      "description": "Who drives the story (after Segel & Heer, 2010).",
+      "values": {
+        "author-driven": "Fixed sequence; the reader watches or scrolls.",
+        "martini-glass": "A short guided story, then the reader is handed the controls.",
+        "reader-driven": "Open exploration; the reader finds their own story.",
+        "drill-down": "Overview first; the reader picks a branch to go deeper."
+      }
+    },
+    "hook": {
+      "label": "Hook",
+      "description": "The device that earns the first second of attention.",
+      "values": {
+        "personal-stake": "It is about you: your place, your money, your data.",
+        "paradox": "Two true things that seem to contradict (close on the map, far in daily life).",
+        "change-over-time": "Watch something grow, shrink or flip.",
+        "scale": "Makes a number too big or small to grasp physically felt.",
+        "prediction-gap": "You commit to a guess, then see how wrong you were.",
+        "ranking": "Who is first, who climbed, who fell.",
+        "comparison": "This versus that, side by side or overlaid.",
+        "empathy-unit": "Each mark is a person, a life, an event.",
+        "awe": "Beauty or craft stops the scroll before the meaning lands.",
+        "identity": "The result tells you who you are or where you belong.",
+        "myth-bust": "Shows a common belief is wrong.",
+        "local-pride": "Find your town and compare it with the next one.",
+        "play": "You poke a system and watch it respond.",
+        "reveal": "Evidence makes something hidden visible: tracks, copies, links the reader can check."
+      }
+    },
+    "interaction": {
+      "label": "Interaction",
+      "values": {
+        "none": "Watch or look only.",
+        "scroll": "Scrolling advances the story.",
+        "step": "Tap or click through steps.",
+        "hover": "Point at marks for detail.",
+        "search-place": "Type or pick a place.",
+        "input": "Enter your own numbers, answers or a guess.",
+        "sliders": "Change parameters and watch the result.",
+        "drag": "Move or draw things directly.",
+        "play": "Game controls."
+      }
+    },
+    "data_shape": {
+      "label": "Data shape",
+      "values": {
+        "geo": "Places and areas.",
+        "time-series": "Values over time.",
+        "flows": "Movement, trips or links between places or things.",
+        "distribution": "How values spread across a population.",
+        "ranking": "Ordered list of entities.",
+        "part-to-whole": "Shares of a total.",
+        "text": "Words, lyrics, scripts, search queries.",
+        "personal-records": "The viewer's own activity data.",
+        "model": "A simulation or mechanism rather than a dataset."
+      }
+    },
+    "technique": {
+      "label": "Visual technique",
+      "description": "Specific marks and devices; open-ended, add as needed."
+    },
+    "channel": {
+      "label": "Channel",
+      "values": {
+        "social-video": "Short video for feeds (4:5 or 9:16).",
+        "social-image": "Single image or carousel for feeds.",
+        "web-story": "A page read top to bottom.",
+        "web-tool": "A page used: explorer, calculator, lookup.",
+        "in-app": "Inside a product, built from the user's own data.",
+        "ooh-print": "Billboards, posters, print, merchandise.",
+        "report-pr": "Annual report or data release aimed at press coverage.",
+        "video-long": "Film, talk or documentary."
+      }
+    },
+    "attention": {
+      "label": "Attention needed",
+      "values": {
+        "3s": "Works at a glance, in a scrolling feed.",
+        "30s": "One short watch or one look at a chart.",
+        "3m": "A few minutes of reading or poking.",
+        "15m+": "A sit-down read or long exploration."
+      }
+    },
+    "personalization": {
+      "label": "Personalization",
+      "values": {
+        "none": "Same for everyone.",
+        "by-place": "Recomputed for a place the viewer picks.",
+        "by-input": "Recomputed from answers or numbers the viewer gives.",
+        "by-own-data": "Built from the viewer's own activity data."
+      }
+    },
+    "effort": {
+      "label": "Production effort",
+      "values": {
+        "low": "A template plus data; hours.",
+        "medium": "Custom design on standard tools; days.",
+        "high": "Bespoke engineering, research or illustration; weeks or more."
+      }
+    },
+    "automatable": {
+      "label": "Agent can generate",
+      "description": "Could a Signals agent produce this from a data feed?",
+      "values": {
+        "yes": "A template plus a feed produces it end to end.",
+        "partial": "An agent can draft data, copy and layout; a person finishes the design.",
+        "no": "Needs bespoke craft, reporting or engineering."
+      }
+    },
+    "purpose": {
+      "label": "Marketing purpose",
+      "values": {
+        "reach": "Views and shares.",
+        "explain": "Make a complex thing understood.",
+        "persuade": "Change a belief or prompt an action.",
+        "engage": "Time spent, return visits.",
+        "convert": "Sign-ups, leads, purchases.",
+        "earned-media": "Press and others retelling it."
+      }
+    },
+    "hook_line": {
+      "label": "Hook line",
+      "description": "The hook in one line. Verbatim from the piece when hook_quoted is true; otherwise a paraphrase of its opening."
+    }
+  },
+  "formats": [
+    {
+      "id": "guided-then-explore",
+      "name": "Guided intro, then explore",
+      "definition": "A few authored steps walk through one worked example, then the reader gets the same view for any case they choose.",
+      "why_it_works": "The worked example teaches how to read the graphic and proves the point; handing over the controls turns the reader's curiosity about their own case into the share.",
+      "use_when": "A rich dataset with a local or per-entity angle, where the headline finding repeats everywhere but plays out differently in each place.",
+      "watch_out": "Needs a strong default example, honest empty states for cases with little data, and shareable URLs for each case."
+    },
+    {
+      "id": "personal-lookup",
+      "name": "Personal lookup",
+      "definition": "Enter your place, income, birth year or other detail; the story recomputes around you.",
+      "why_it_works": "Nothing is more interesting to a reader than themselves. Each result is unique, so every share carries a new story.",
+      "use_when": "Data covers many places or groups at fine grain (ZIP, tract, store, age band). Also a lead-capture pattern: the input is the conversion.",
+      "watch_out": "Coverage gaps become visible immediately; small areas need suppression rules and a clear reason when a result is missing."
+    },
+    {
+      "id": "instant-score",
+      "name": "Instant score",
+      "definition": "Enter an address, URL or company and get one score with the reasons behind it and what to do next.",
+      "why_it_works": "A single grade about something you own is irresistible, and the input is a lead.",
+      "use_when": "You can score many entities on one scale: flood risk, site quality, website health, market potential.",
+      "watch_out": "The score must be explainable and stable, or it invites disputes."
+    },
+    {
+      "id": "scrollytelling",
+      "name": "Scrollytelling",
+      "definition": "A graphic stays fixed while text steps scroll past it, each step changing the view.",
+      "why_it_works": "The author controls pacing and attention, so one complex graphic can be built up a layer at a time.",
+      "use_when": "An argument with a sequence: context, change, cause, consequence.",
+      "watch_out": "Long scroll costs attention; mobile layout and step timing need real testing."
+    },
+    {
+      "id": "event-reconstruction",
+      "name": "Event reconstruction",
+      "definition": "A minute-by-minute replay of an event from tracks, video, transcripts and 3D models.",
+      "why_it_works": "Forensic precision builds trust and suspense; the reader watches it unfold.",
+      "use_when": "An incident with time-stamped evidence: vessel or flight tracks, video, logs.",
+      "watch_out": "Heavy verification and legal review; every frame is a claim."
+    },
+    {
+      "id": "visual-essay",
+      "name": "Visual essay",
+      "definition": "An argued piece of writing where custom charts, small interactives and illustrations carry the evidence.",
+      "why_it_works": "A sharp, quotable question with evidence the reader can check gets retold by press and social media.",
+      "use_when": "An original dataset answers a question people already argue about.",
+      "watch_out": "Lives or dies on the question; a dataset without a question makes a dull essay."
+    },
+    {
+      "id": "clock-paced",
+      "name": "Story on a running clock",
+      "definition": "The story unfolds against a visible clock, often following one real case for its whole duration.",
+      "why_it_works": "Real time creates suspense and intimacy; the reader lives the duration.",
+      "use_when": "A process whose length matters: a conversation, a commute, a checkout, a wait.",
+      "watch_out": "Long by design; offer a way to skip ahead."
+    },
+    {
+      "id": "predict-then-reveal",
+      "name": "Predict, then reveal",
+      "definition": "The reader commits to a guess (draws a line, picks a number) before the real data appears next to it.",
+      "why_it_works": "A committed guess makes the reader care about the answer, and the gap between guess and truth is the lesson.",
+      "use_when": "The truth is counterintuitive or people hold a confident wrong belief.",
+      "watch_out": "Only works when most people guess wrong in an interesting direction."
+    },
+    {
+      "id": "explorable-simulation",
+      "name": "Explorable simulation",
+      "definition": "A working model of the mechanism with controls; the reader changes inputs and watches outcomes emerge.",
+      "why_it_works": "Readers feel cause and effect instead of being told it, and learn the system's rules by playing.",
+      "use_when": "The story is a mechanism (spread, segregation, compounding, network effects) rather than a single fact.",
+      "watch_out": "Requires a defensible model; simplifications must be stated."
+    },
+    {
+      "id": "quiz-identity",
+      "name": "Quiz with an identity result",
+      "definition": "A short set of questions ends in a result that says something about who you are or where you're from.",
+      "why_it_works": "Identity results are made to be shared, and every share invites the next person to take it.",
+      "use_when": "Survey or behaviour data maps answers to groups, regions or types.",
+      "watch_out": "The result must feel earned and specific; generic results kill sharing."
+    },
+    {
+      "id": "calculator-whatif",
+      "name": "Calculator or what-if tool",
+      "definition": "The reader enters their situation and adjusts assumptions; the tool shows the outcome and why.",
+      "why_it_works": "It answers a real decision the reader faces, so it gets bookmarked, revisited and linked.",
+      "use_when": "A decision with numeric trade-offs (rent or buy, which plan, when to move).",
+      "watch_out": "Assumptions must be visible and editable or trust drops."
+    },
+    {
+      "id": "serious-game",
+      "name": "Serious game",
+      "definition": "The reader plays through choices under the constraints the data describes.",
+      "why_it_works": "Living the constraints creates empathy and memory that charts rarely do.",
+      "use_when": "The story is about trade-offs real people face (poverty, policy, budgets).",
+      "watch_out": "High craft cost; must be short and replayable."
+    },
+    {
+      "id": "timelapse-map-video",
+      "name": "Time-lapse map video",
+      "definition": "A map animates through time in a short, feed-native video, usually with a date stamp and a running headline number.",
+      "why_it_works": "Motion plus a familiar place stops the scroll; the viewer watches change happen without doing anything.",
+      "use_when": "A geographic measure changes visibly over years: prices, temperature, growth, openings and closures.",
+      "watch_out": "High views often come with low engagement; the caption and the final frame must carry the point."
+    },
+    {
+      "id": "before-after",
+      "name": "Before and after",
+      "definition": "Matched images or maps of the same place at two times, side by side or under a slider.",
+      "why_it_works": "The eye does the comparison; named places turn an abstract total into somewhere real.",
+      "use_when": "Land-use change, construction, openings and closures, disasters, seasonal change.",
+      "watch_out": "Frames must match in extent, season and resolution, or the change is an artefact."
+    },
+    {
+      "id": "3d-terrain-map",
+      "name": "3D extruded or relief map",
+      "definition": "A measure is turned into height (spikes, hex columns or relief), often with dramatic lighting.",
+      "why_it_works": "Height reads instantly as 'more', and the craft makes it look like an object worth looking at.",
+      "use_when": "Concentration matters: population, prices, demand, store density.",
+      "watch_out": "Perspective hides values at the back; pair with a legend or labels for key places."
+    },
+    {
+      "id": "every-unit-map",
+      "name": "Every-unit map",
+      "definition": "Every building, precinct, tree, trip or person is drawn, so the pattern emerges from the individual marks.",
+      "why_it_works": "Readers zoom to find their own street; the completeness itself is impressive.",
+      "use_when": "You have record-level or very fine geographic data.",
+      "watch_out": "Heavy data delivery; privacy at fine grain."
+    },
+    {
+      "id": "glow-trace-map",
+      "name": "Glow or trace map",
+      "definition": "Accumulated traces (lights, routes, signals) glow on a dark ground, revealing where activity happens.",
+      "why_it_works": "Beautiful at a glance and instantly legible: bright means busy.",
+      "use_when": "Activity density data: GPS traces, night lights, check-ins, deliveries.",
+      "watch_out": "Can reveal sensitive locations; aggregate and threshold."
+    },
+    {
+      "id": "flow-map",
+      "name": "Flow and movement map",
+      "definition": "Lines or particles show movement between places: trips, migration, wind, trade.",
+      "why_it_works": "Movement is a story by itself; particles make abstract flows feel alive.",
+      "use_when": "Origin-destination data, mobility, supply chains, migration.",
+      "watch_out": "Hairball risk; filter to the flows that carry the point."
+    },
+    {
+      "id": "network-map",
+      "name": "Network diagram",
+      "definition": "Entities as nodes and relationships (deals, shared text, links) as edges, laid out so the structure is the finding.",
+      "why_it_works": "Hidden connections (money looping back, copied text) become visible at once.",
+      "use_when": "Relationships are the story: partnerships, influence, supply chains, co-mentions.",
+      "watch_out": "Hairballs; highlight the one path that matters."
+    },
+    {
+      "id": "reach-isochrone",
+      "name": "Reach map (isochrone)",
+      "definition": "Shows everywhere reachable from a point within a time budget by car, transit, bike or foot.",
+      "why_it_works": "Turns distance into the way people actually think about it: minutes from me.",
+      "use_when": "Catchments, commutes, store coverage, '15-minute city', travel time.",
+      "watch_out": "Routing assumptions (traffic, timetable) change the answer; state them."
+    },
+    {
+      "id": "open-explorer",
+      "name": "Open explorer or atlas",
+      "definition": "A reader-driven tool for browsing a dataset by place, group or metric, without a fixed narrative.",
+      "why_it_works": "Becomes a reference people return to and cite; journalists and researchers mine it for their own stories.",
+      "use_when": "A unique, high-value dataset worth exploring repeatedly.",
+      "watch_out": "No built-in story; most visitors need a guided entry point."
+    },
+    {
+      "id": "annotated-chart",
+      "name": "Annotated chart",
+      "definition": "One chart with the finding written as its title and key points labelled directly on it.",
+      "why_it_works": "Readable in seconds, easy to screenshot and repost, cheap to produce daily.",
+      "use_when": "A single clear finding from a time series or comparison.",
+      "watch_out": "The title must state the finding, not the topic."
+    },
+    {
+      "id": "small-multiples",
+      "name": "Small multiples",
+      "definition": "Many small charts or maps on the same scale, one per place, period or group.",
+      "why_it_works": "Comparison becomes effortless; readers scan for their own case and the outliers.",
+      "use_when": "The same measure across many entities or periods.",
+      "watch_out": "Needs a shared scale and a sensible sort order."
+    },
+    {
+      "id": "ranking-race",
+      "name": "Ranking race",
+      "definition": "An animated ranking (bar chart race, bump chart) shows entities overtaking each other over time.",
+      "why_it_works": "Competition is a narrative everyone follows; viewers root for a side.",
+      "use_when": "Market share, brand value, popularity or rank across years.",
+      "watch_out": "Gimmicky if the order barely changes; easy to overuse."
+    },
+    {
+      "id": "scale-scroller",
+      "name": "Scale scroller",
+      "definition": "A long scroll at true scale makes a huge quantity physical: depth, wealth, distance, time.",
+      "why_it_works": "The reader feels the size with their thumb; the length is the argument.",
+      "use_when": "One quantity is far bigger or smaller than intuition allows.",
+      "watch_out": "Needs milestones along the way to keep people scrolling."
+    },
+    {
+      "id": "unit-empathy",
+      "name": "Unit chart (each mark is a person)",
+      "definition": "Every mark is an individual life, event or person, animated or arranged so the reader meets them one by one.",
+      "why_it_works": "Turns statistics back into people; the reader cannot look away from individuals.",
+      "use_when": "Counts of people where each one matters: deaths, jobs, customers, outcomes.",
+      "watch_out": "Easily exploitative on sensitive subjects; restraint matters."
+    },
+    {
+      "id": "iconic-minimal",
+      "name": "Iconic minimal graphic",
+      "definition": "A graphic stripped to one encoding, simple enough to become a symbol people reproduce.",
+      "why_it_works": "Recognisable at thumbnail size and easy to remix onto anything (scarves, buildings, covers).",
+      "use_when": "One long-run trend that should become a shared symbol.",
+      "watch_out": "Strips context; pair with a page that explains it."
+    },
+    {
+      "id": "meme-chart",
+      "name": "One-rule meme chart",
+      "definition": "A deliberately simple chart or map whose single rule ('more people live inside this circle') makes the point and invites remixes.",
+      "why_it_works": "Understood in one second and easy to argue with, so it spreads and gets copied.",
+      "use_when": "One striking, checkable fact with an obvious visual form.",
+      "watch_out": "Spreads without context; make the source part of the image."
+    },
+    {
+      "id": "data-film",
+      "name": "Data film or narrated animation",
+      "definition": "A presenter or narrator walks through animated data, often with a voice and music.",
+      "why_it_works": "A human voice and pacing carry emotion that a static chart cannot.",
+      "use_when": "A big-picture story with a clear arc, for video platforms or talks.",
+      "watch_out": "High production cost; fixed once published."
+    },
+    {
+      "id": "data-comic",
+      "name": "Data comic or annotated poster",
+      "definition": "Panels or a large illustrated poster combine drawings, jokes and data.",
+      "why_it_works": "Humour and drawing lower the barrier to reading numbers.",
+      "use_when": "An audience that would skip a chart; a complex comparison with a punchline.",
+      "watch_out": "Depends on illustrative voice."
+    },
+    {
+      "id": "sonification",
+      "name": "Sonification",
+      "definition": "Data is turned into sound or music.",
+      "why_it_works": "Unexpected and memorable; works for audio channels and accessibility.",
+      "use_when": "A single series with a strong shape; place-based sequences like a train line.",
+      "watch_out": "Hard to read precisely; best as a hook alongside a visual."
+    },
+    {
+      "id": "data-art",
+      "name": "Data art and handmade data",
+      "definition": "Hand-drawn or artistic encodings of personal or small data.",
+      "why_it_works": "Warmth and craft make data intimate; strong for brand and editorial identity.",
+      "use_when": "Small, personal or qualitative data; brand campaigns and annual reports.",
+      "watch_out": "Not for precise reading."
+    },
+    {
+      "id": "data-physicalization",
+      "name": "Physical data object",
+      "definition": "Data made into objects (figurines, prints, beads, installations) and photographed or exhibited.",
+      "why_it_works": "Tangible differences feel real and photograph well; strong for events and PR.",
+      "use_when": "Comparisons of bodies, products or sizes; launches and exhibitions.",
+      "watch_out": "Costly and fixed once made."
+    },
+    {
+      "id": "live-tracker",
+      "name": "Live tracker",
+      "definition": "A view that updates from a live feed, so the story is 'what is happening now'.",
+      "why_it_works": "Gives a reason to return; becomes the reference during an event.",
+      "use_when": "A continuous feed: weather, prices, traffic, footfall, sentiment.",
+      "watch_out": "Needs reliable pipelines and a clear 'as of' time."
+    },
+    {
+      "id": "drag-compare",
+      "name": "Drag to compare",
+      "definition": "The reader drags or overlays one thing onto another to compare true sizes or shapes.",
+      "why_it_works": "Physical comparison corrects intuition (map projections, sizes) in seconds, and it's fun.",
+      "use_when": "A misperceived size or proportion.",
+      "watch_out": "Single-trick; best as a short shareable toy."
+    },
+    {
+      "id": "cartogram",
+      "name": "Cartogram",
+      "definition": "Map areas are resized by a variable other than land area, such as population or sales.",
+      "why_it_works": "The distorted familiar shape is surprising and makes the variable unmissable.",
+      "use_when": "A measure that land area badly misrepresents: people, votes, money.",
+      "watch_out": "Hard to read for unfamiliar geographies."
+    },
+    {
+      "id": "interactive-documentary",
+      "name": "Interactive documentary",
+      "definition": "Documentary film chapters mixed with interactive data, often personalised to the viewer.",
+      "why_it_works": "Narrative film plus the viewer's own data makes an abstract issue personal.",
+      "use_when": "A big issue the audience is part of (privacy, climate, health).",
+      "watch_out": "Very high production cost."
+    },
+    {
+      "id": "immersive-space",
+      "name": "Walkable data space",
+      "definition": "Data becomes a 3D place to walk through: a museum of linked articles, a scanned site, a VR room.",
+      "why_it_works": "Presence and play; exploring feels like visiting.",
+      "use_when": "A large linked collection, or a place readers cannot visit.",
+      "watch_out": "Heavy downloads and weak accessibility; provide a 2D route."
+    },
+    {
+      "id": "personal-recap",
+      "name": "Personal recap",
+      "definition": "A product turns each user's own activity into a short, shareable story, usually at year end.",
+      "why_it_works": "Flattering, personal and made to be posted: every user becomes a distribution channel.",
+      "use_when": "You hold first-party activity data for many users.",
+      "watch_out": "Privacy, tone of the 'insights', and fatigue from copycats."
+    },
+    {
+      "id": "data-billboard",
+      "name": "Data billboard or out-of-home ad",
+      "definition": "A single witty insight from first-party data, printed at large scale in public.",
+      "why_it_works": "Specific, funny data points feel human and get photographed and reposted.",
+      "use_when": "First-party behaviour data with quirky, true moments.",
+      "watch_out": "Must be aggregate and non-identifying; tone can misfire."
+    },
+    {
+      "id": "trend-report",
+      "name": "Trend report",
+      "definition": "A recurring data release (year in review, forecast, index) built to be cited by press.",
+      "why_it_works": "Gives journalists ready-made numbers and charts; the brand becomes the source.",
+      "use_when": "Proprietary aggregate data with seasonal or annual news value.",
+      "watch_out": "Needs credible methods and a release rhythm."
+    },
+    {
+      "id": "social-carousel",
+      "name": "Social carousel or thread",
+      "definition": "A sequence of slides or posts, each with one chart or fact, building to a conclusion.",
+      "why_it_works": "Swipe or scroll pacing inside the feed; each slide is a mini reveal.",
+      "use_when": "A story with 4 to 10 beats for LinkedIn, Instagram or X.",
+      "watch_out": "The first slide must work alone."
+    },
+    {
+      "id": "chat-with-data",
+      "name": "Conversational data story",
+      "definition": "The reader asks questions in natural language and the story answers with charts and text from the data.",
+      "why_it_works": "Every reader gets the story for their own question; it lowers the skill needed to explore.",
+      "use_when": "A large structured dataset with many audiences and questions.",
+      "watch_out": "Accuracy and provenance of every generated claim. Newsroom versions so far (such as The Washington Post's Climate Answers, 2024) answer from articles, not datasets."
+    },
+    {
+      "id": "model-audit",
+      "name": "AI as the subject",
+      "definition": "The story tests or explains an AI model: asks it questions, scores its answers, or runs it live in the page.",
+      "why_it_works": "Timely, testable and personal: readers can try it themselves.",
+      "use_when": "AI behaviour matters to the audience or the brand's category.",
+      "watch_out": "Model versions change; date every result."
+    }
+  ],
+  "exemplars": [
+    {
+      "id": "invisible-barriers",
+      "title": "Invisible Barriers",
+      "creator": "Social Urban Networks Lab, Northeastern University, with Indiana University Bloomington",
+      "year": 2026,
+      "url": "https://barriers.socialurban.net/?city=14460&from=25025010600",
+      "anchor": true,
+      "verified": "live",
+      "summary": "Mobility data from 11 US metros shows places a short drive away that trips from a neighbourhood rarely reach. A stepped intro starts in Back Bay, Boston, then you pick any neighbourhood.",
+      "hook_line": "Close on the map, far in daily life.",
+      "hook_quoted": true,
+      "tags": {
+        "format": [
+          "guided-then-explore",
+          "reach-isochrone",
+          "personal-lookup"
+        ],
+        "structure": "martini-glass",
+        "hook": [
+          "paradox",
+          "personal-stake",
+          "local-pride"
+        ],
+        "interaction": [
+          "step",
+          "search-place",
+          "hover"
+        ],
+        "data_shape": [
+          "geo",
+          "flows"
+        ],
+        "technique": [
+          "isochrone",
+          "choropleth",
+          "hatching",
+          "text-as-legend",
+          "illustrative-trips",
+          "attribution-card",
+          "shareable-url-state"
+        ],
+        "channel": [
+          "web-tool"
+        ],
+        "attention": "3m",
+        "personalization": "by-place",
+        "effort": "high",
+        "automatable": "partial",
+        "purpose": [
+          "explain",
+          "engage",
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "milos-ew-house-prices",
+      "title": "England & Wales house prices, 1995–2026",
+      "creator": "Milos Popovic (@milos_gis)",
+      "year": 2026,
+      "url": "https://x.com/milos_gis/status/2130997288583454815",
+      "anchor": true,
+      "verified": "live (90,234 views, 90 likes about 17 hours after posting, 11 Dec 2026)",
+      "summary": "A 30-second 4:5 video: 5 km hexagons extruded and coloured by typical sale price, stepping month by month from Jul 1995 to Sep 2026 under a large date stamp, with the national typical price ticking from £56,546 to £294,033.",
+      "hook_line": "England's house prices are going mad!",
+      "hook_quoted": true,
+      "tags": {
+        "format": [
+          "timelapse-map-video",
+          "3d-terrain-map"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "change-over-time",
+          "awe",
+          "local-pride"
+        ],
+        "interaction": [
+          "none"
+        ],
+        "data_shape": [
+          "geo",
+          "time-series"
+        ],
+        "technique": [
+          "3d-extrusion",
+          "hexbins",
+          "date-stamp",
+          "counter-overlay",
+          "log-colour-scale",
+          "inflation-adjusted",
+          "city-labels"
+        ],
+        "channel": [
+          "social-video"
+        ],
+        "attention": "30s",
+        "personalization": "none",
+        "effort": "medium",
+        "automatable": "yes",
+        "purpose": [
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "snow-fall",
+      "title": "Snow Fall: The Avalanche at Tunnel Creek",
+      "creator": "The New York Times (John Branch)",
+      "year": 2012,
+      "url": "https://www.nytimes.com/projects/2012/snow-fall/index.html",
+      "verified": "live",
+      "summary": "Long-form narrative with terrain fly-throughs, video and maps woven into the scroll; the piece that named 'snowfalling'.",
+      "hook_line": "The snow burst through the trees with no warning.",
+      "tags": {
+        "format": [
+          "scrollytelling"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "empathy-unit",
+          "awe"
+        ],
+        "interaction": [
+          "scroll"
+        ],
+        "data_shape": [
+          "geo"
+        ],
+        "technique": [
+          "3d-terrain-flyover",
+          "embedded-video",
+          "full-bleed-media"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "15m+",
+        "personalization": "none",
+        "effort": "high",
+        "automatable": "no",
+        "purpose": [
+          "engage",
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "you-draw-it",
+      "title": "You Draw It: How Family Income Predicts Children's College Chances",
+      "creator": "The New York Times, The Upshot",
+      "year": 2015,
+      "url": "https://www.nytimes.com/interactive/2015/05/28/upshot/you-draw-it-how-family-income-affects-childrens-college-chances.html",
+      "verified": "bot-blocked; archived copy confirmed",
+      "summary": "Readers draw the line they expect, then the real curve is drawn over theirs with a note on how they compare with other readers.",
+      "hook_line": "Draw your guess on the chart below.",
+      "tags": {
+        "format": [
+          "predict-then-reveal"
+        ],
+        "structure": "martini-glass",
+        "hook": [
+          "prediction-gap",
+          "myth-bust"
+        ],
+        "interaction": [
+          "drag",
+          "input"
+        ],
+        "data_shape": [
+          "distribution"
+        ],
+        "technique": [
+          "draw-your-guess",
+          "reader-comparison",
+          "annotated-line"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "3m",
+        "personalization": "by-input",
+        "effort": "medium",
+        "automatable": "yes",
+        "purpose": [
+          "engage",
+          "explain"
+        ]
+      }
+    },
+    {
+      "id": "nyt-race-class",
+      "title": "Extensive Data Shows Punishing Reach of Racism for Black Boys",
+      "creator": "The New York Times, The Upshot",
+      "year": 2018,
+      "url": "https://www.nytimes.com/interactive/2018/03/19/upshot/race-class-white-and-black-men.html",
+      "verified": "bot-blocked; archived copy confirmed",
+      "summary": "Animated dots, each a boy, flow from their parents' income level to their own adult income, showing different outcomes for Black and white boys from the same start.",
+      "hook_line": "Black boys raised in America, even in the wealthiest families, earn less in adulthood than white boys with similar backgrounds.",
+      "tags": {
+        "format": [
+          "unit-empathy",
+          "scrollytelling"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "empathy-unit",
+          "myth-bust"
+        ],
+        "interaction": [
+          "scroll"
+        ],
+        "data_shape": [
+          "flows",
+          "distribution"
+        ],
+        "technique": [
+          "particle-flow",
+          "unit-chart"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "3m",
+        "personalization": "none",
+        "effort": "high",
+        "automatable": "partial",
+        "purpose": [
+          "explain",
+          "persuade",
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "opportunity-atlas",
+      "title": "The Opportunity Atlas",
+      "creator": "Opportunity Insights and the US Census Bureau",
+      "year": 2018,
+      "url": "https://www.opportunityatlas.org/",
+      "verified": "live",
+      "summary": "Tract-level map of the adult outcomes of children who grew up in each neighbourhood, filterable by parent income, race and gender.",
+      "hook_line": "Which neighborhoods in America offer children the best chance to rise out of poverty?",
+      "tags": {
+        "format": [
+          "open-explorer",
+          "personal-lookup"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "personal-stake",
+          "local-pride"
+        ],
+        "interaction": [
+          "search-place",
+          "hover"
+        ],
+        "data_shape": [
+          "geo",
+          "distribution"
+        ],
+        "technique": [
+          "choropleth",
+          "filter-panel"
+        ],
+        "channel": [
+          "web-tool"
+        ],
+        "attention": "15m+",
+        "personalization": "by-place",
+        "effort": "high",
+        "automatable": "partial",
+        "purpose": [
+          "explain",
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "hometown-hotter",
+      "title": "How Much Hotter Is Your Hometown Than When You Were Born?",
+      "creator": "The New York Times (Climate desk)",
+      "year": 2018,
+      "url": "https://www.nytimes.com/interactive/2018/08/30/climate/how-much-hotter-is-your-hometown.html",
+      "verified": "bot-blocked; archived copy confirmed",
+      "summary": "Enter your hometown and birth year; the chart shows how many very hot days a year it had then, now, and projected when you're older.",
+      "hook_line": "Enter your hometown and birth year.",
+      "tags": {
+        "format": [
+          "personal-lookup"
+        ],
+        "structure": "martini-glass",
+        "hook": [
+          "personal-stake",
+          "change-over-time"
+        ],
+        "interaction": [
+          "search-place",
+          "input"
+        ],
+        "data_shape": [
+          "geo",
+          "time-series"
+        ],
+        "technique": [
+          "annotated-line",
+          "your-lifetime-marker"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "3m",
+        "personalization": "by-place",
+        "effort": "medium",
+        "automatable": "yes",
+        "purpose": [
+          "engage",
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "dialect-quiz",
+      "title": "How Y'all, Youse and You Guys Talk",
+      "creator": "The New York Times (Josh Katz)",
+      "year": 2013,
+      "url": "https://www.nytimes.com/interactive/2014/upshot/dialect-quiz-map.html",
+      "verified": "bot-blocked; archived copy confirmed",
+      "summary": "25 questions about how you say words; your answers produce a heat map of where in the US people talk like you. It was the Times' most-visited piece of 2013.",
+      "hook_line": "What does the way you speak say about where you're from?",
+      "tags": {
+        "format": [
+          "quiz-identity"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "identity",
+          "local-pride"
+        ],
+        "interaction": [
+          "input"
+        ],
+        "data_shape": [
+          "geo"
+        ],
+        "technique": [
+          "similarity-heatmap",
+          "per-question-maps"
+        ],
+        "channel": [
+          "web-tool"
+        ],
+        "attention": "3m",
+        "personalization": "by-input",
+        "effort": "medium",
+        "automatable": "partial",
+        "purpose": [
+          "reach",
+          "engage"
+        ]
+      }
+    },
+    {
+      "id": "rent-or-buy",
+      "title": "Is It Better to Rent or Buy?",
+      "creator": "The New York Times, The Upshot",
+      "year": 2014,
+      "url": "https://www.nytimes.com/interactive/2014/upshot/buy-rent-calculator.html",
+      "verified": "bot-blocked; archived copy confirmed",
+      "summary": "Sliders for home price, mortgage, years and returns; each slider shows its own sensitivity chart, and the result is the rent at which buying wins.",
+      "hook_line": "If you can rent a similar home for less than this, renting is better.",
+      "tags": {
+        "format": [
+          "calculator-whatif"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "personal-stake"
+        ],
+        "interaction": [
+          "sliders",
+          "input"
+        ],
+        "data_shape": [
+          "model"
+        ],
+        "technique": [
+          "slider-sparklines",
+          "live-result"
+        ],
+        "channel": [
+          "web-tool"
+        ],
+        "attention": "3m",
+        "personalization": "by-input",
+        "effort": "medium",
+        "automatable": "partial",
+        "purpose": [
+          "engage",
+          "convert"
+        ]
+      }
+    },
+    {
+      "id": "parable-polygons",
+      "title": "Parable of the Polygons",
+      "creator": "Vi Hart and Nicky Case",
+      "year": 2014,
+      "url": "https://ncase.me/polygons/",
+      "verified": "live",
+      "summary": "A playable Schelling segregation model: drag unhappy shapes and watch mild individual bias produce a segregated board.",
+      "hook_line": "This is a story of how harmless choices can make a harmful world.",
+      "hook_quoted": true,
+      "tags": {
+        "format": [
+          "explorable-simulation",
+          "serious-game"
+        ],
+        "structure": "martini-glass",
+        "hook": [
+          "play",
+          "myth-bust"
+        ],
+        "interaction": [
+          "drag",
+          "sliders"
+        ],
+        "data_shape": [
+          "model"
+        ],
+        "technique": [
+          "agent-based-model",
+          "characters"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "15m+",
+        "personalization": "none",
+        "effort": "high",
+        "automatable": "no",
+        "purpose": [
+          "explain",
+          "persuade"
+        ]
+      }
+    },
+    {
+      "id": "corona-simulator",
+      "title": "Why outbreaks like coronavirus spread exponentially, and how to flatten the curve",
+      "creator": "The Washington Post (Harry Stevens)",
+      "year": 2020,
+      "url": "https://www.washingtonpost.com/graphics/2020/world/corona-simulator/",
+      "verified": "timed out; archived copy confirmed",
+      "summary": "Simulated bouncing dots spread an infection under four scenarios, from free-for-all to extensive distancing. Reported as the Post's most-viewed story ever.",
+      "hook_line": "Simulitis spreads easily; watch what happens when people keep their distance.",
+      "tags": {
+        "format": [
+          "explorable-simulation"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "play",
+          "change-over-time"
+        ],
+        "interaction": [
+          "scroll"
+        ],
+        "data_shape": [
+          "model"
+        ],
+        "technique": [
+          "particle-simulation",
+          "linked-area-chart"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "3m",
+        "personalization": "none",
+        "effort": "medium",
+        "automatable": "partial",
+        "purpose": [
+          "explain",
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "warming-stripes",
+      "title": "Show Your Stripes",
+      "creator": "Ed Hawkins, University of Reading",
+      "year": 2018,
+      "url": "https://showyourstripes.info/",
+      "verified": "live",
+      "summary": "Annual temperatures as a row of coloured stripes, blue to red, with no axes or labels. Generated for any country or region and reused on clothes, buildings and covers.",
+      "hook_line": "Pick your country and see its warming stripes.",
+      "tags": {
+        "format": [
+          "iconic-minimal",
+          "personal-lookup"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "change-over-time",
+          "awe",
+          "local-pride"
+        ],
+        "interaction": [
+          "search-place"
+        ],
+        "data_shape": [
+          "time-series"
+        ],
+        "technique": [
+          "stripes",
+          "no-axes"
+        ],
+        "channel": [
+          "social-image",
+          "ooh-print"
+        ],
+        "attention": "3s",
+        "personalization": "by-place",
+        "effort": "low",
+        "automatable": "yes",
+        "purpose": [
+          "reach",
+          "persuade"
+        ]
+      }
+    },
+    {
+      "id": "whats-warming",
+      "title": "What's Really Warming the World?",
+      "creator": "Bloomberg (Eric Roston and Blacki Migliozzi)",
+      "year": 2015,
+      "url": "https://www.bloomberg.com/graphics/2015-whats-warming-the-world/",
+      "verified": "bot-blocked; archived copy confirmed",
+      "summary": "Scrolling tests each suspected cause (orbit, sun, volcanoes, deforestation, ozone, aerosols, greenhouse gases) against the observed temperature line, ruling them out one by one.",
+      "hook_line": "Skeptics of manmade climate change offer various natural causes. Here's how they compare.",
+      "tags": {
+        "format": [
+          "scrollytelling"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "myth-bust"
+        ],
+        "interaction": [
+          "scroll"
+        ],
+        "data_shape": [
+          "time-series"
+        ],
+        "technique": [
+          "hypothesis-overlay",
+          "annotated-line"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "3m",
+        "personalization": "none",
+        "effort": "medium",
+        "automatable": "partial",
+        "purpose": [
+          "explain",
+          "persuade"
+        ]
+      }
+    },
+    {
+      "id": "human-terrain",
+      "title": "Human Terrain",
+      "creator": "The Pudding (Matt Daniels)",
+      "year": 2018,
+      "url": "https://pudding.cool/2018/10/city_3d/",
+      "verified": "live",
+      "summary": "Population density of the world's cities rendered as 3D spikes you can rotate and compare.",
+      "hook_line": "Visualizing the world's population, in 3D.",
+      "tags": {
+        "format": [
+          "3d-terrain-map"
+        ],
+        "structure": "martini-glass",
+        "hook": [
+          "awe",
+          "comparison",
+          "local-pride"
+        ],
+        "interaction": [
+          "drag",
+          "search-place"
+        ],
+        "data_shape": [
+          "geo"
+        ],
+        "technique": [
+          "3d-spikes",
+          "city-switcher"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "3m",
+        "personalization": "by-place",
+        "effort": "high",
+        "automatable": "partial",
+        "purpose": [
+          "reach",
+          "engage"
+        ]
+      }
+    },
+    {
+      "id": "film-dialogue",
+      "title": "Film Dialogue from 2,000 Screenplays, Broken Down by Gender and Age",
+      "creator": "The Pudding (Hanah Anderson and Matt Daniels)",
+      "year": 2016,
+      "url": "https://pudding.cool/2017/03/film-dialogue/",
+      "verified": "live",
+      "summary": "Counts lines spoken by men and women across 2,000 films, with a searchable chart of every film and breakdowns by age.",
+      "hook_line": "Men speak most of the lines in most films; search for your favourite.",
+      "tags": {
+        "format": [
+          "visual-essay"
+        ],
+        "structure": "drill-down",
+        "hook": [
+          "myth-bust",
+          "comparison"
+        ],
+        "interaction": [
+          "scroll",
+          "search-place",
+          "hover"
+        ],
+        "data_shape": [
+          "text",
+          "part-to-whole"
+        ],
+        "technique": [
+          "beeswarm",
+          "search-your-film"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "3m",
+        "personalization": "by-input",
+        "effort": "high",
+        "automatable": "partial",
+        "purpose": [
+          "earned-media",
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "pockets",
+      "title": "Women's Pockets are Inferior",
+      "creator": "The Pudding (Jan Diehm and Amber Thomas)",
+      "year": 2018,
+      "url": "https://pudding.cool/2018/08/pockets/",
+      "verified": "live",
+      "summary": "Measured the pockets of 80 pairs of jeans and overlaid men's and women's pocket outlines with phones, hands and wallets.",
+      "hook_line": "Can a phone fit in a woman's front pocket?",
+      "tags": {
+        "format": [
+          "visual-essay",
+          "drag-compare"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "comparison",
+          "identity"
+        ],
+        "interaction": [
+          "scroll",
+          "step"
+        ],
+        "data_shape": [
+          "distribution"
+        ],
+        "technique": [
+          "outline-overlay",
+          "everyday-objects"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "3m",
+        "personalization": "none",
+        "effort": "medium",
+        "automatable": "no",
+        "purpose": [
+          "reach",
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "r2d3",
+      "title": "A Visual Introduction to Machine Learning",
+      "creator": "R2D3 (Stephanie Yee and Tony Chu)",
+      "year": 2015,
+      "url": "http://www.r2d3.us/visual-intro-to-machine-learning-part-1/",
+      "verified": "server error at check; archived copy confirmed",
+      "summary": "Scrolling sorts homes in San Francisco and New York into a decision tree, one split at a time.",
+      "hook_line": "Let's use data to tell homes in New York from homes in San Francisco.",
+      "tags": {
+        "format": [
+          "scrollytelling",
+          "explorable-simulation"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "play"
+        ],
+        "interaction": [
+          "scroll"
+        ],
+        "data_shape": [
+          "model",
+          "distribution"
+        ],
+        "technique": [
+          "morphing-dots",
+          "decision-tree"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "15m+",
+        "personalization": "none",
+        "effort": "high",
+        "automatable": "no",
+        "purpose": [
+          "explain"
+        ]
+      }
+    },
+    {
+      "id": "fallen-ww2",
+      "title": "The Fallen of World War II",
+      "creator": "Neil Halloran",
+      "year": 2015,
+      "url": "https://www.fallen.io/ww2/",
+      "verified": "live (redirects to neilfilms.com)",
+      "summary": "An 18-minute narrated data film where soldiers and civilians stack up as figures, with pauses you can explore.",
+      "hook_line": "This is a data-driven documentary about the human cost of the war.",
+      "tags": {
+        "format": [
+          "data-film",
+          "unit-empathy"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "scale",
+          "empathy-unit"
+        ],
+        "interaction": [
+          "none",
+          "hover"
+        ],
+        "data_shape": [
+          "time-series",
+          "part-to-whole"
+        ],
+        "technique": [
+          "stacked-figures",
+          "narration",
+          "camera-moves"
+        ],
+        "channel": [
+          "video-long",
+          "web-story"
+        ],
+        "attention": "15m+",
+        "personalization": "none",
+        "effort": "high",
+        "automatable": "no",
+        "purpose": [
+          "explain",
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "drones",
+      "title": "Out of Sight, Out of Mind",
+      "creator": "Pitch Interactive",
+      "year": 2013,
+      "url": "https://drones.pitchinteractive.com/",
+      "verified": "live",
+      "summary": "Every US drone strike in Pakistan falls as a missile on a timeline, and each victim drops as a dot coloured by type.",
+      "hook_line": "A visualization of drone strikes in Pakistan since 2004.",
+      "hook_quoted": true,
+      "tags": {
+        "format": [
+          "unit-empathy"
+        ],
+        "structure": "martini-glass",
+        "hook": [
+          "empathy-unit",
+          "scale"
+        ],
+        "interaction": [
+          "none",
+          "hover"
+        ],
+        "data_shape": [
+          "time-series"
+        ],
+        "technique": [
+          "falling-units",
+          "timeline"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "3m",
+        "personalization": "none",
+        "effort": "medium",
+        "automatable": "partial",
+        "purpose": [
+          "persuade"
+        ]
+      }
+    },
+    {
+      "id": "wind-map",
+      "title": "Wind Map",
+      "creator": "Fernanda Viégas and Martin Wattenberg",
+      "year": 2012,
+      "url": "http://hint.fm/wind/",
+      "verified": "live, but the page says its data is no longer current",
+      "summary": "Live surface wind over the US drawn as flowing, fading strokes from hourly forecast data.",
+      "hook_line": "An invisible, ancient source of energy surrounds us.",
+      "tags": {
+        "format": [
+          "live-tracker",
+          "flow-map"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "awe"
+        ],
+        "interaction": [
+          "none"
+        ],
+        "data_shape": [
+          "geo",
+          "flows"
+        ],
+        "technique": [
+          "particle-trails",
+          "monochrome"
+        ],
+        "channel": [
+          "web-tool"
+        ],
+        "attention": "3s",
+        "personalization": "none",
+        "effort": "medium",
+        "automatable": "yes",
+        "purpose": [
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "earth-nullschool",
+      "title": "earth: global weather on a globe",
+      "creator": "Cameron Beccario",
+      "year": 2013,
+      "url": "https://earth.nullschool.net/",
+      "verified": "live",
+      "summary": "A spinning globe of live wind, ocean currents, waves and air pollution, updated every three hours.",
+      "hook_line": "See current wind, weather, ocean and pollution conditions.",
+      "tags": {
+        "format": [
+          "live-tracker",
+          "flow-map"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "awe",
+          "local-pride"
+        ],
+        "interaction": [
+          "drag",
+          "hover"
+        ],
+        "data_shape": [
+          "geo",
+          "flows"
+        ],
+        "technique": [
+          "particle-trails",
+          "globe",
+          "dark-ground"
+        ],
+        "channel": [
+          "web-tool"
+        ],
+        "attention": "3m",
+        "personalization": "by-place",
+        "effort": "high",
+        "automatable": "yes",
+        "purpose": [
+          "engage"
+        ]
+      }
+    },
+    {
+      "id": "day-in-life",
+      "title": "A Day in the Life of Americans",
+      "creator": "FlowingData (Nathan Yau)",
+      "year": 2015,
+      "url": "https://flowingdata.com/2015/12/15/a-day-in-the-life-of-americans/",
+      "verified": "bot-blocked; archived copy confirmed",
+      "summary": "1,000 simulated Americans, as dots, move between activities (sleep, work, eat, leisure) through a day, based on time-use survey data.",
+      "hook_line": "This is how Americans spend their day, minute by minute.",
+      "tags": {
+        "format": [
+          "unit-empathy",
+          "explorable-simulation"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "identity",
+          "empathy-unit"
+        ],
+        "interaction": [
+          "none"
+        ],
+        "data_shape": [
+          "time-series",
+          "part-to-whole"
+        ],
+        "technique": [
+          "force-directed-dots",
+          "clock"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "30s",
+        "personalization": "none",
+        "effort": "medium",
+        "automatable": "yes",
+        "purpose": [
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "pixel-wealth",
+      "title": "Wealth, shown to scale",
+      "creator": "Matt Korostoff",
+      "year": 2018,
+      "url": "https://eattherichtextformat.github.io/1-pixel-wealth/",
+      "verified": "live",
+      "summary": "A long horizontal scroll at true pixel scale, from the median US household income ($63,179) to Jeff Bezos' $139 billion.",
+      "hook_line": "Jeff is so wealthy, that it is quite literally unimaginable.",
+      "hook_quoted": true,
+      "tags": {
+        "format": [
+          "scale-scroller"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "scale"
+        ],
+        "interaction": [
+          "scroll"
+        ],
+        "data_shape": [
+          "ranking"
+        ],
+        "technique": [
+          "true-scale-scroll",
+          "running-counter"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "3m",
+        "personalization": "none",
+        "effort": "low",
+        "automatable": "yes",
+        "purpose": [
+          "persuade",
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "pixel-solar-system",
+      "title": "If the Moon Were Only 1 Pixel",
+      "creator": "Josh Worth",
+      "year": 2014,
+      "url": "https://joshworth.com/dev/pixelspace/pixelspace_solarsystem.html",
+      "verified": "live",
+      "summary": "A true-scale horizontal scroll across the solar system, with wry notes in the empty space.",
+      "hook_line": "A tediously accurate scale model of the solar system.",
+      "tags": {
+        "format": [
+          "scale-scroller"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "scale",
+          "awe"
+        ],
+        "interaction": [
+          "scroll"
+        ],
+        "data_shape": [
+          "ranking"
+        ],
+        "technique": [
+          "true-scale-scroll",
+          "notes-in-the-void"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "3m",
+        "personalization": "none",
+        "effort": "low",
+        "automatable": "yes",
+        "purpose": [
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "deep-sea",
+      "title": "The Deep Sea",
+      "creator": "Neal Agarwal (neal.fun)",
+      "year": 2019,
+      "url": "https://neal.fun/deep-sea/",
+      "verified": "bot-blocked; archived copy confirmed",
+      "summary": "Scroll down through the ocean, with a depth gauge, meeting animals and wrecks at their true depth until the Challenger Deep.",
+      "hook_line": "Scroll down to explore the deep sea.",
+      "tags": {
+        "format": [
+          "scale-scroller"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "scale",
+          "awe"
+        ],
+        "interaction": [
+          "scroll"
+        ],
+        "data_shape": [
+          "ranking"
+        ],
+        "technique": [
+          "true-scale-scroll",
+          "depth-gauge",
+          "illustrated"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "3m",
+        "personalization": "none",
+        "effort": "medium",
+        "automatable": "partial",
+        "purpose": [
+          "reach",
+          "engage"
+        ]
+      }
+    },
+    {
+      "id": "neal-spend",
+      "title": "Spend a billionaire's money",
+      "creator": "Neal Agarwal (neal.fun)",
+      "year": 2019,
+      "url": "https://neal.fun/spend/",
+      "verified": "bot-blocked; archived copy confirmed",
+      "summary": "A shopping game with a billionaire's fortune: buy burgers, yachts and NBA teams and watch the balance barely move.",
+      "hook_line": "Spend all of a billionaire's money.",
+      "tags": {
+        "format": [
+          "serious-game",
+          "scale-scroller"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "scale",
+          "play"
+        ],
+        "interaction": [
+          "play"
+        ],
+        "data_shape": [
+          "ranking"
+        ],
+        "technique": [
+          "shopping-cart",
+          "running-counter",
+          "receipt"
+        ],
+        "channel": [
+          "web-tool"
+        ],
+        "attention": "3m",
+        "personalization": "by-input",
+        "effort": "low",
+        "automatable": "yes",
+        "purpose": [
+          "reach",
+          "engage"
+        ]
+      }
+    },
+    {
+      "id": "precinct-map",
+      "title": "An Extremely Detailed Map of the 2016 Election",
+      "creator": "The New York Times, The Upshot",
+      "year": 2018,
+      "url": "https://www.nytimes.com/interactive/2018/upshot/election-2016-voting-precinct-maps.html",
+      "verified": "bot-blocked; archived copy confirmed",
+      "summary": "Results for every voting precinct in the US, searchable by address, with written notes on notable local patterns.",
+      "hook_line": "Find your neighborhood.",
+      "tags": {
+        "format": [
+          "every-unit-map",
+          "personal-lookup"
+        ],
+        "structure": "martini-glass",
+        "hook": [
+          "personal-stake",
+          "local-pride"
+        ],
+        "interaction": [
+          "search-place",
+          "hover"
+        ],
+        "data_shape": [
+          "geo"
+        ],
+        "technique": [
+          "choropleth",
+          "fine-grain",
+          "local-notes"
+        ],
+        "channel": [
+          "web-tool"
+        ],
+        "attention": "3m",
+        "personalization": "by-place",
+        "effort": "high",
+        "automatable": "partial",
+        "purpose": [
+          "engage",
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "every-building",
+      "title": "Every Building in America",
+      "creator": "The New York Times",
+      "year": 2018,
+      "url": "https://www.nytimes.com/interactive/2018/10/12/us/map-of-every-building-in-the-united-states.html",
+      "verified": "bot-blocked; archived copy confirmed",
+      "summary": "125 million building footprints from Microsoft's open data, drawn in black, with tours of notable patterns.",
+      "hook_line": "Here are 125 million buildings.",
+      "tags": {
+        "format": [
+          "every-unit-map"
+        ],
+        "structure": "martini-glass",
+        "hook": [
+          "awe",
+          "local-pride"
+        ],
+        "interaction": [
+          "search-place",
+          "scroll"
+        ],
+        "data_shape": [
+          "geo"
+        ],
+        "technique": [
+          "footprints",
+          "monochrome"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "3m",
+        "personalization": "by-place",
+        "effort": "high",
+        "automatable": "partial",
+        "purpose": [
+          "reach",
+          "engage"
+        ]
+      }
+    },
+    {
+      "id": "chronotrains",
+      "title": "Chronotrains",
+      "creator": "Benjamin Td",
+      "year": 2022,
+      "url": "https://www.chronotrains.com/",
+      "verified": "live",
+      "summary": "Hover any European station to see how far you can get by train in up to five hours.",
+      "hook_line": "How far can you go by train in 5 hours?",
+      "tags": {
+        "format": [
+          "reach-isochrone",
+          "personal-lookup"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "personal-stake",
+          "local-pride"
+        ],
+        "interaction": [
+          "hover",
+          "search-place"
+        ],
+        "data_shape": [
+          "geo"
+        ],
+        "technique": [
+          "isochrone",
+          "time-bands"
+        ],
+        "channel": [
+          "web-tool"
+        ],
+        "attention": "30s",
+        "personalization": "by-place",
+        "effort": "medium",
+        "automatable": "yes",
+        "purpose": [
+          "reach",
+          "engage"
+        ]
+      }
+    },
+    {
+      "id": "mapnificent",
+      "title": "Mapnificent",
+      "creator": "Stefan Wehrmeyer",
+      "year": 2010,
+      "url": "https://www.mapnificent.net/",
+      "verified": "live",
+      "summary": "Click anywhere in a supported city to see what you can reach by public transport in a given number of minutes.",
+      "hook_line": "Where can you go in 15 minutes?",
+      "tags": {
+        "format": [
+          "reach-isochrone"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "personal-stake"
+        ],
+        "interaction": [
+          "search-place",
+          "sliders"
+        ],
+        "data_shape": [
+          "geo"
+        ],
+        "technique": [
+          "isochrone"
+        ],
+        "channel": [
+          "web-tool"
+        ],
+        "attention": "30s",
+        "personalization": "by-place",
+        "effort": "medium",
+        "automatable": "yes",
+        "purpose": [
+          "engage"
+        ]
+      }
+    },
+    {
+      "id": "gapminder-tools",
+      "title": "Gapminder Tools",
+      "creator": "Gapminder Foundation",
+      "year": 2006,
+      "url": "https://www.gapminder.org/tools/",
+      "verified": "live",
+      "summary": "Animated bubble charts of countries' income, health and population that you play through time.",
+      "hook_line": "Press play and watch the world change.",
+      "tags": {
+        "format": [
+          "open-explorer"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "change-over-time",
+          "myth-bust"
+        ],
+        "interaction": [
+          "sliders",
+          "hover"
+        ],
+        "data_shape": [
+          "time-series",
+          "distribution"
+        ],
+        "technique": [
+          "animated-bubbles",
+          "trails"
+        ],
+        "channel": [
+          "web-tool"
+        ],
+        "attention": "3m",
+        "personalization": "none",
+        "effort": "high",
+        "automatable": "yes",
+        "purpose": [
+          "explain"
+        ]
+      }
+    },
+    {
+      "id": "rosling-200",
+      "title": "200 Countries, 200 Years, 4 Minutes",
+      "creator": "Hans Rosling, The Joy of Stats (BBC Four)",
+      "year": 2010,
+      "url": "https://www.youtube.com/watch?v=jbkSRLYSojo",
+      "verified": "live",
+      "summary": "Rosling narrates an augmented-reality bubble chart as 200 countries move from poor and sick to richer and healthier over two centuries.",
+      "hook_line": "200 countries, 200 years, in 4 minutes.",
+      "tags": {
+        "format": [
+          "data-film"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "change-over-time",
+          "awe"
+        ],
+        "interaction": [
+          "none"
+        ],
+        "data_shape": [
+          "time-series",
+          "distribution"
+        ],
+        "technique": [
+          "animated-bubbles",
+          "presenter-in-frame"
+        ],
+        "channel": [
+          "video-long",
+          "social-video"
+        ],
+        "attention": "3m",
+        "personalization": "none",
+        "effort": "high",
+        "automatable": "no",
+        "purpose": [
+          "explain",
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "dear-data",
+      "title": "Dear Data",
+      "creator": "Giorgia Lupi and Stefanie Posavec",
+      "year": 2015,
+      "url": "http://www.dear-data.com/",
+      "verified": "live",
+      "summary": "For a year two designers mailed each other weekly hand-drawn postcards of their personal data (complaints, laughs, phone use).",
+      "hook_line": "A year of hand-drawn data postcards.",
+      "tags": {
+        "format": [
+          "data-art"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "identity",
+          "awe"
+        ],
+        "interaction": [
+          "none"
+        ],
+        "data_shape": [
+          "personal-records"
+        ],
+        "technique": [
+          "hand-drawn",
+          "postcard",
+          "custom-glyphs"
+        ],
+        "channel": [
+          "ooh-print",
+          "social-image"
+        ],
+        "attention": "30s",
+        "personalization": "by-own-data",
+        "effort": "high",
+        "automatable": "no",
+        "purpose": [
+          "engage",
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "two-trains",
+      "title": "Two Trains: Sonification of Income Inequality on the NYC Subway",
+      "creator": "Brian Foo (Data-Driven DJ)",
+      "year": 2015,
+      "url": "https://datadrivendj.com/tracks/subway/",
+      "verified": "live",
+      "summary": "A music track rides the 2 train through the city; the number of instruments rises and falls with median income at each stop.",
+      "hook_line": "Listen to income inequality along the 2 train.",
+      "tags": {
+        "format": [
+          "sonification"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "awe",
+          "local-pride"
+        ],
+        "interaction": [
+          "none"
+        ],
+        "data_shape": [
+          "geo",
+          "distribution"
+        ],
+        "technique": [
+          "sound",
+          "route-sequence"
+        ],
+        "channel": [
+          "video-long",
+          "web-story"
+        ],
+        "attention": "3m",
+        "personalization": "none",
+        "effort": "medium",
+        "automatable": "partial",
+        "purpose": [
+          "reach",
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "atlas-inequality",
+      "title": "Atlas of Inequality",
+      "creator": "MIT Media Lab (Esteban Moro and colleagues)",
+      "year": 2019,
+      "url": "https://inequality.media.mit.edu/",
+      "verified": "live",
+      "summary": "Rates how economically mixed the visitors to each place in a city are, from mobility data. A predecessor of Invisible Barriers.",
+      "hook_line": "Inequality is not only where we live, but where we go.",
+      "tags": {
+        "format": [
+          "open-explorer"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "local-pride",
+          "myth-bust"
+        ],
+        "interaction": [
+          "hover",
+          "search-place"
+        ],
+        "data_shape": [
+          "geo",
+          "flows"
+        ],
+        "technique": [
+          "dot-map",
+          "place-scores"
+        ],
+        "channel": [
+          "web-tool"
+        ],
+        "attention": "3m",
+        "personalization": "by-place",
+        "effort": "high",
+        "automatable": "partial",
+        "purpose": [
+          "explain"
+        ]
+      }
+    },
+    {
+      "id": "distill-momentum",
+      "title": "Why Momentum Really Works",
+      "creator": "Gabriel Goh (Distill)",
+      "year": 2017,
+      "url": "https://distill.pub/2017/momentum/",
+      "verified": "live",
+      "summary": "A maths explainer where every figure is a live model: drag the step size and momentum and watch the optimiser converge or oscillate.",
+      "hook_line": "Here's a popular story about momentum, and why it's incomplete.",
+      "tags": {
+        "format": [
+          "explorable-simulation"
+        ],
+        "structure": "drill-down",
+        "hook": [
+          "play"
+        ],
+        "interaction": [
+          "sliders",
+          "drag"
+        ],
+        "data_shape": [
+          "model"
+        ],
+        "technique": [
+          "live-figures",
+          "inline-controls"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "15m+",
+        "personalization": "none",
+        "effort": "high",
+        "automatable": "no",
+        "purpose": [
+          "explain"
+        ]
+      }
+    },
+    {
+      "id": "bar-chart-race",
+      "title": "Bar Chart Race: the most valuable brands, 2000–2019",
+      "creator": "Mike Bostock (Observable)",
+      "year": 2019,
+      "url": "https://observablehq.com/@d3/bar-chart-race",
+      "verified": "rate-limited at check; archived copy confirmed",
+      "summary": "Interbrand's top brands by value race past each other year by year, with a date counter in the corner.",
+      "hook_line": "Watch the world's most valuable brands overtake each other.",
+      "tags": {
+        "format": [
+          "ranking-race"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "ranking",
+          "change-over-time"
+        ],
+        "interaction": [
+          "none"
+        ],
+        "data_shape": [
+          "ranking",
+          "time-series"
+        ],
+        "technique": [
+          "bar-race",
+          "date-stamp"
+        ],
+        "channel": [
+          "social-video",
+          "web-story"
+        ],
+        "attention": "30s",
+        "personalization": "none",
+        "effort": "low",
+        "automatable": "yes",
+        "purpose": [
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "xkcd-temperature",
+      "title": "Earth Temperature Timeline",
+      "creator": "Randall Munroe (xkcd 1732)",
+      "year": 2016,
+      "url": "https://xkcd.com/1732/",
+      "verified": "live",
+      "summary": "A very tall comic that scrolls through 22,000 years of temperature with jokes and history in the margin, until the modern spike at the bottom.",
+      "hook_line": "When people say 'the climate has changed before', these are the kinds of changes they're talking about.",
+      "tags": {
+        "format": [
+          "data-comic",
+          "scale-scroller"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "scale",
+          "myth-bust"
+        ],
+        "interaction": [
+          "scroll"
+        ],
+        "data_shape": [
+          "time-series"
+        ],
+        "technique": [
+          "stick-figures",
+          "margin-notes",
+          "true-scale-scroll"
+        ],
+        "channel": [
+          "web-story",
+          "social-image"
+        ],
+        "attention": "3m",
+        "personalization": "none",
+        "effort": "medium",
+        "automatable": "no",
+        "purpose": [
+          "persuade",
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "xkcd-money",
+      "title": "Money",
+      "creator": "Randall Munroe (xkcd 980)",
+      "year": 2011,
+      "url": "https://xkcd.com/980/",
+      "verified": "live",
+      "summary": "A huge zoomable poster comparing amounts of money from a dollar to the world economy, as nested squares.",
+      "hook_line": "A chart of the amounts of money involved in everything.",
+      "tags": {
+        "format": [
+          "data-comic",
+          "scale-scroller"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "scale",
+          "comparison"
+        ],
+        "interaction": [
+          "drag"
+        ],
+        "data_shape": [
+          "part-to-whole",
+          "ranking"
+        ],
+        "technique": [
+          "nested-squares",
+          "zoomable-poster"
+        ],
+        "channel": [
+          "web-tool",
+          "ooh-print"
+        ],
+        "attention": "15m+",
+        "personalization": "none",
+        "effort": "high",
+        "automatable": "no",
+        "purpose": [
+          "explain",
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "earth-timelapse",
+      "title": "Timelapse in Google Earth",
+      "creator": "Google Earth Engine with CMU CREATE Lab",
+      "year": 2013,
+      "url": "https://earthengine.google.com/timelapse/",
+      "verified": "live",
+      "summary": "Decades of satellite images stitched into a zoomable time-lapse of the whole planet: cities growing, glaciers retreating, rivers moving.",
+      "hook_line": "Watch the planet change since 1984.",
+      "tags": {
+        "format": [
+          "timelapse-map-video",
+          "personal-lookup"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "change-over-time",
+          "awe",
+          "local-pride"
+        ],
+        "interaction": [
+          "search-place",
+          "none"
+        ],
+        "data_shape": [
+          "geo",
+          "time-series"
+        ],
+        "technique": [
+          "satellite",
+          "before-after"
+        ],
+        "channel": [
+          "web-tool",
+          "social-video"
+        ],
+        "attention": "30s",
+        "personalization": "by-place",
+        "effort": "high",
+        "automatable": "yes",
+        "purpose": [
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "gun-deaths",
+      "title": "U.S. Gun Deaths",
+      "creator": "Periscopic",
+      "year": 2013,
+      "url": "https://guns.periscopic.com/",
+      "verified": "live",
+      "summary": "Each person killed by a gun is an arc that ends at their age of death, then continues in grey as the life they were statistically expected to live: 'stolen years'. First published with 2010 data; the live page now shows 2018.",
+      "hook_line": "U.S. gun murders in 2018: people killed, stolen years.",
+      "tags": {
+        "format": [
+          "unit-empathy"
+        ],
+        "structure": "martini-glass",
+        "hook": [
+          "empathy-unit",
+          "scale"
+        ],
+        "interaction": [
+          "none",
+          "hover"
+        ],
+        "data_shape": [
+          "distribution"
+        ],
+        "technique": [
+          "life-arcs",
+          "stolen-years"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "3m",
+        "personalization": "none",
+        "effort": "medium",
+        "automatable": "partial",
+        "purpose": [
+          "persuade"
+        ]
+      }
+    },
+    {
+      "id": "virus-got-out",
+      "title": "How the Virus Got Out",
+      "creator": "The New York Times",
+      "year": 2020,
+      "url": "https://www.nytimes.com/interactive/2020/03/22/world/coronavirus-spread.html",
+      "verified": "bot-blocked; archived copy confirmed",
+      "summary": "Each dot is a traveller leaving Wuhan; scrolling animates the flows across China and the world as the virus spread undetected.",
+      "hook_line": "The outbreak spread with travellers before anyone knew.",
+      "tags": {
+        "format": [
+          "scrollytelling",
+          "flow-map"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "change-over-time",
+          "scale"
+        ],
+        "interaction": [
+          "scroll"
+        ],
+        "data_shape": [
+          "flows",
+          "geo"
+        ],
+        "technique": [
+          "particle-flow",
+          "globe"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "3m",
+        "personalization": "none",
+        "effort": "high",
+        "automatable": "partial",
+        "purpose": [
+          "explain"
+        ]
+      }
+    },
+    {
+      "id": "worldmapper",
+      "title": "Worldmapper",
+      "creator": "Worldmapper (Benjamin Hennig and colleagues)",
+      "year": 2006,
+      "url": "https://worldmapper.org/",
+      "verified": "live",
+      "summary": "Hundreds of world maps where each country's area is resized by population, wealth, emissions, internet users and more.",
+      "hook_line": "Rediscover the world as you've never seen it before.",
+      "tags": {
+        "format": [
+          "cartogram"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "comparison",
+          "myth-bust"
+        ],
+        "interaction": [
+          "none"
+        ],
+        "data_shape": [
+          "geo",
+          "part-to-whole"
+        ],
+        "technique": [
+          "gridded-cartogram"
+        ],
+        "channel": [
+          "social-image",
+          "web-tool"
+        ],
+        "attention": "30s",
+        "personalization": "none",
+        "effort": "medium",
+        "automatable": "yes",
+        "purpose": [
+          "explain",
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "do-not-track",
+      "title": "Do Not Track",
+      "creator": "Brett Gaylor, with ARTE, NFB and Upian",
+      "year": 2015,
+      "url": "https://donottrack-doc.com/en/",
+      "verified": "unavailable at check; archived copy confirmed",
+      "summary": "A seven-episode interactive documentary on web tracking that shows you your own data (location, device, trackers) as you watch.",
+      "hook_line": "A personalized documentary series about privacy and the web economy.",
+      "tags": {
+        "format": [
+          "interactive-documentary"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "personal-stake"
+        ],
+        "interaction": [
+          "input",
+          "step"
+        ],
+        "data_shape": [
+          "personal-records"
+        ],
+        "technique": [
+          "your-data-on-screen",
+          "episodes"
+        ],
+        "channel": [
+          "video-long",
+          "web-story"
+        ],
+        "attention": "15m+",
+        "personalization": "by-own-data",
+        "effort": "high",
+        "automatable": "no",
+        "purpose": [
+          "persuade",
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "spent",
+      "title": "SPENT",
+      "creator": "Urban Ministries of Durham with McKinney",
+      "year": 2011,
+      "url": "https://playspent.org/",
+      "verified": "live",
+      "summary": "A game where you manage money, raise a child and try to get through the month on minimum wage after a stretch of unemployment. Made by McKinney for Urban Ministries of Durham, with a donate prompt at the end.",
+      "hook_line": "Can you make it through the month?",
+      "tags": {
+        "format": [
+          "serious-game"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "play",
+          "empathy-unit"
+        ],
+        "interaction": [
+          "play"
+        ],
+        "data_shape": [
+          "model"
+        ],
+        "technique": [
+          "choice-cards",
+          "running-balance"
+        ],
+        "channel": [
+          "web-tool"
+        ],
+        "attention": "3m",
+        "personalization": "by-input",
+        "effort": "medium",
+        "automatable": "no",
+        "purpose": [
+          "persuade",
+          "convert"
+        ]
+      }
+    },
+    {
+      "id": "true-size",
+      "title": "The True Size Of...",
+      "creator": "James Talmage and Damon Maneice",
+      "year": 2014,
+      "url": "https://www.thetruesize.com/",
+      "verified": "live",
+      "summary": "Drag any country across a Mercator map and it shrinks or grows to its true size at the new latitude.",
+      "hook_line": "Is Greenland really as big as all of Africa?",
+      "hook_quoted": true,
+      "tags": {
+        "format": [
+          "drag-compare"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "comparison",
+          "myth-bust",
+          "play"
+        ],
+        "interaction": [
+          "drag",
+          "search-place"
+        ],
+        "data_shape": [
+          "geo"
+        ],
+        "technique": [
+          "projection-overlay"
+        ],
+        "channel": [
+          "web-tool"
+        ],
+        "attention": "30s",
+        "personalization": "by-place",
+        "effort": "low",
+        "automatable": "yes",
+        "purpose": [
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "seeing-theory",
+      "title": "Seeing Theory",
+      "creator": "Daniel Kunin, Brown University",
+      "year": 2016,
+      "url": "https://seeing-theory.brown.edu/",
+      "verified": "live",
+      "summary": "A visual introduction to probability and statistics, with coins, dice and distributions you can play with on every page.",
+      "hook_line": "A visual introduction to probability and statistics.",
+      "tags": {
+        "format": [
+          "explorable-simulation"
+        ],
+        "structure": "drill-down",
+        "hook": [
+          "play"
+        ],
+        "interaction": [
+          "sliders",
+          "drag"
+        ],
+        "data_shape": [
+          "model",
+          "distribution"
+        ],
+        "technique": [
+          "live-figures"
+        ],
+        "channel": [
+          "web-tool"
+        ],
+        "attention": "15m+",
+        "personalization": "none",
+        "effort": "high",
+        "automatable": "no",
+        "purpose": [
+          "explain"
+        ]
+      }
+    },
+    {
+      "id": "how-rich-am-i",
+      "title": "How Rich Am I?",
+      "creator": "Giving What We Can",
+      "year": 2010,
+      "url": "https://www.givingwhatwecan.org/how-rich-am-i",
+      "verified": "live",
+      "summary": "Enter your income and household; it shows your global income percentile and what a donation could do, then asks you to pledge.",
+      "hook_line": "Find out how rich you are compared with the rest of the world.",
+      "tags": {
+        "format": [
+          "personal-lookup",
+          "calculator-whatif"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "personal-stake",
+          "myth-bust"
+        ],
+        "interaction": [
+          "input"
+        ],
+        "data_shape": [
+          "distribution"
+        ],
+        "technique": [
+          "percentile-curve",
+          "you-are-here-marker",
+          "call-to-action"
+        ],
+        "channel": [
+          "web-tool"
+        ],
+        "attention": "30s",
+        "personalization": "by-input",
+        "effort": "low",
+        "automatable": "yes",
+        "purpose": [
+          "convert",
+          "persuade"
+        ]
+      }
+    },
+    {
+      "id": "flow-towards-europe",
+      "title": "The Flow Towards Europe",
+      "creator": "Lucify",
+      "year": 2015,
+      "url": "https://web.archive.org/web/20170113025850/http://www.lucify.com/the-flow-towards-europe/",
+      "verified": "original domain lapsed (now for sale); archived copy from Jan 2017",
+      "summary": "Moving dots show asylum seekers travelling from their home countries to European destinations, animated month by month.",
+      "hook_line": "Watch a year of asylum seekers' journeys to Europe.",
+      "tags": {
+        "format": [
+          "flow-map",
+          "unit-empathy"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "scale",
+          "empathy-unit",
+          "change-over-time"
+        ],
+        "interaction": [
+          "hover",
+          "sliders"
+        ],
+        "data_shape": [
+          "flows",
+          "time-series"
+        ],
+        "technique": [
+          "particle-flow",
+          "date-stamp"
+        ],
+        "channel": [
+          "web-tool",
+          "social-video"
+        ],
+        "attention": "30s",
+        "personalization": "by-place",
+        "effort": "medium",
+        "automatable": "yes",
+        "purpose": [
+          "explain"
+        ]
+      }
+    },
+    {
+      "id": "black-marble",
+      "title": "Black Marble: Earth at night",
+      "creator": "NASA",
+      "year": 2012,
+      "url": "https://blackmarble.gsfc.nasa.gov/",
+      "verified": "live",
+      "summary": "Satellite composites of night lights show where people live and how light changes with growth, war and outages.",
+      "hook_line": "The Earth at night.",
+      "tags": {
+        "format": [
+          "glow-trace-map"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "awe",
+          "change-over-time"
+        ],
+        "interaction": [
+          "none"
+        ],
+        "data_shape": [
+          "geo"
+        ],
+        "technique": [
+          "night-glow",
+          "satellite",
+          "dark-ground"
+        ],
+        "channel": [
+          "social-image",
+          "web-tool"
+        ],
+        "attention": "3s",
+        "personalization": "none",
+        "effort": "low",
+        "automatable": "yes",
+        "purpose": [
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "owid-grapher",
+      "title": "Our World in Data charts",
+      "creator": "Our World in Data",
+      "year": 2014,
+      "url": "https://ourworldindata.org/",
+      "verified": "live",
+      "summary": "Thousands of embeddable charts, each titled with what it shows, sourced, and switchable between line, map and table with your own countries selected.",
+      "hook_line": "Research and data to make progress against the world's largest problems.",
+      "tags": {
+        "format": [
+          "annotated-chart",
+          "open-explorer"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "change-over-time",
+          "comparison"
+        ],
+        "interaction": [
+          "hover",
+          "search-place"
+        ],
+        "data_shape": [
+          "time-series",
+          "geo"
+        ],
+        "technique": [
+          "line-map-table-tabs",
+          "source-footer",
+          "embeddable"
+        ],
+        "channel": [
+          "web-tool",
+          "social-image"
+        ],
+        "attention": "30s",
+        "personalization": "by-place",
+        "effort": "low",
+        "automatable": "yes",
+        "purpose": [
+          "explain",
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "green-to-grey",
+      "title": "Green to Grey",
+      "creator": "Arena for Journalism in Europe, NRK and partner newsrooms",
+      "year": 2025,
+      "url": "https://greentogrey.eu/",
+      "verified": "live",
+      "summary": "AI change detection on satellite imagery finds about 9,000 km² of European green land turned to buildings and roads, shown as paired 2018 and 2023 tiles of named sites and a Europe-wide map. Sigma Award 2026.",
+      "hook_line": "A forest that became a hotel; a pine wood that became a car factory.",
+      "tags": {
+        "format": [
+          "before-after",
+          "every-unit-map"
+        ],
+        "structure": "drill-down",
+        "hook": [
+          "comparison",
+          "change-over-time",
+          "local-pride"
+        ],
+        "interaction": [
+          "scroll",
+          "search-place"
+        ],
+        "data_shape": [
+          "geo"
+        ],
+        "technique": [
+          "satellite",
+          "before-after-pairs",
+          "ai-change-detection",
+          "dot-map"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "3m",
+        "personalization": "none",
+        "effort": "high",
+        "automatable": "partial",
+        "purpose": [
+          "explain",
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "nikkei-scam-centers",
+      "title": "Myanmar's proliferating scam centers",
+      "creator": "Nikkei Asia",
+      "year": 2025,
+      "url": "https://asia.nikkei.com/static/vdata/infographics/myanmar-scam-centers/",
+      "verified": "live",
+      "summary": "4.9 million location records from 11,930 phones, with night-light satellite data, show compounds on the Thai border filling with people.",
+      "hook_line": "Phone signals reveal how many people are inside the compounds.",
+      "tags": {
+        "format": [
+          "scrollytelling",
+          "glow-trace-map"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "reveal",
+          "scale"
+        ],
+        "interaction": [
+          "scroll"
+        ],
+        "data_shape": [
+          "geo",
+          "time-series"
+        ],
+        "technique": [
+          "phone-location-data",
+          "night-lights",
+          "satellite"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "3m",
+        "personalization": "none",
+        "effort": "high",
+        "automatable": "no",
+        "purpose": [
+          "explain",
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "mapa-del-delito",
+      "title": "Mapa del delito",
+      "creator": "La Nación (Argentina)",
+      "year": 2024,
+      "url": "https://www.lanacion.com.ar/seguridad/mapa-del-delito-te-sentis-inseguro-en-la-ciudad-comparti-tu-ubicacion-y-te-decimos-cuantos-delitos-nid23102024/",
+      "verified": "live; may be metered",
+      "summary": "Share your phone's location and the page counts reported crimes around you, with the map of your area.",
+      "hook_line": "Do you feel unsafe in the city? Share your location and we'll tell you how many crimes happened near you.",
+      "tags": {
+        "format": [
+          "personal-lookup"
+        ],
+        "structure": "martini-glass",
+        "hook": [
+          "personal-stake",
+          "local-pride"
+        ],
+        "interaction": [
+          "search-place"
+        ],
+        "data_shape": [
+          "geo"
+        ],
+        "technique": [
+          "geolocation",
+          "count-near-you"
+        ],
+        "channel": [
+          "web-tool"
+        ],
+        "attention": "30s",
+        "personalization": "by-place",
+        "effort": "medium",
+        "automatable": "yes",
+        "purpose": [
+          "engage",
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "ft-baltic",
+      "title": "Inside Russia's shadow war in the Baltics",
+      "creator": "Financial Times",
+      "year": 2025,
+      "url": "https://ig.ft.com/baltic-sea/",
+      "verified": "listed by award or roundup; site blocks automated checks; paywalled",
+      "summary": "Ship transponder tracks laid over undersea cables show suspected anchor-dragging across 11 incidents. Sigma Award 2026.",
+      "hook_line": "Watch the ship's track cross the cable.",
+      "tags": {
+        "format": [
+          "event-reconstruction",
+          "flow-map"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "reveal"
+        ],
+        "interaction": [
+          "scroll"
+        ],
+        "data_shape": [
+          "flows",
+          "geo"
+        ],
+        "technique": [
+          "ship-tracks",
+          "cable-overlay"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "3m",
+        "personalization": "none",
+        "effort": "high",
+        "automatable": "partial",
+        "purpose": [
+          "explain",
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "nyt-swept-away",
+      "title": "Swept Away: the Camp Mystic flood",
+      "creator": "The New York Times",
+      "year": 2025,
+      "url": "https://www.nytimes.com/interactive/2025/11/15/us/camp-mystic-flooding-deaths-video-map.html",
+      "verified": "listed by award or roundup; site blocks automated checks; paywalled",
+      "summary": "Video and maps rebuild the Texas camp flood minute by minute.",
+      "hook_line": "How the flood reached the cabins, minute by minute.",
+      "tags": {
+        "format": [
+          "event-reconstruction",
+          "scrollytelling"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "reveal",
+          "empathy-unit"
+        ],
+        "interaction": [
+          "scroll"
+        ],
+        "data_shape": [
+          "geo",
+          "time-series"
+        ],
+        "technique": [
+          "video-map-sync",
+          "minute-by-minute"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "15m+",
+        "personalization": "none",
+        "effort": "high",
+        "automatable": "no",
+        "purpose": [
+          "explain"
+        ]
+      }
+    },
+    {
+      "id": "inside-out-earth",
+      "title": "Inside Out Earth",
+      "creator": "Danielle Carrick (#30DayMapChallenge)",
+      "year": 2026,
+      "url": "https://daniellecarrick.github.io/30-day-map-challenge/day15/",
+      "verified": "live",
+      "summary": "A 3D globe with elevation flipped at sea level, so ocean trenches become mountain ranges; a slider exaggerates the relief.",
+      "hook_line": "What if the oceans were mountains?",
+      "tags": {
+        "format": [
+          "3d-terrain-map"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "awe",
+          "play"
+        ],
+        "interaction": [
+          "drag",
+          "sliders"
+        ],
+        "data_shape": [
+          "geo"
+        ],
+        "technique": [
+          "3d-globe",
+          "inverted-relief",
+          "exaggeration-slider"
+        ],
+        "channel": [
+          "web-tool"
+        ],
+        "attention": "30s",
+        "personalization": "none",
+        "effort": "medium",
+        "automatable": "yes",
+        "purpose": [
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "every-dog-nyc",
+      "title": "Every Dog in New York",
+      "creator": "Firat Ciftci",
+      "year": 2026,
+      "url": "https://everydog.nyc/",
+      "verified": "live (only the title rendered for our fetcher)",
+      "summary": "Licensed dogs mapped across New York with engraving-style breed illustrations as symbols; readers can add their own dog.",
+      "hook_line": "Find the dogs on your block, and add yours.",
+      "tags": {
+        "format": [
+          "every-unit-map",
+          "open-explorer"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "local-pride",
+          "identity",
+          "play"
+        ],
+        "interaction": [
+          "search-place",
+          "input",
+          "hover"
+        ],
+        "data_shape": [
+          "geo"
+        ],
+        "technique": [
+          "engraved-illustrations",
+          "symbol-map",
+          "reader-submissions"
+        ],
+        "channel": [
+          "web-tool"
+        ],
+        "attention": "3m",
+        "personalization": "by-input",
+        "effort": "high",
+        "automatable": "partial",
+        "purpose": [
+          "engage",
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "nikkei-haneda",
+      "title": "Tokyo runway collision",
+      "creator": "Nikkei Asia",
+      "year": 2024,
+      "url": "https://asia.nikkei.com/static/vdata/infographics/haneda-runway-collision/",
+      "verified": "live",
+      "summary": "To-scale 3D aircraft replay their Flightradar24 tracks beside the timed air-traffic-control transcript.",
+      "hook_line": "The last 90 seconds before the collision.",
+      "tags": {
+        "format": [
+          "event-reconstruction"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "reveal"
+        ],
+        "interaction": [
+          "scroll"
+        ],
+        "data_shape": [
+          "flows",
+          "time-series",
+          "text"
+        ],
+        "technique": [
+          "3d-models",
+          "flight-tracks",
+          "transcript-sync"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "3m",
+        "personalization": "none",
+        "effort": "high",
+        "automatable": "partial",
+        "purpose": [
+          "explain"
+        ]
+      }
+    },
+    {
+      "id": "reuters-cladding",
+      "title": "Buildings wrapped in solid gasoline",
+      "creator": "Reuters",
+      "year": 2024,
+      "url": "https://www.reuters.com/graphics/BUILDING-FIRES/byprqyryzve/",
+      "verified": "listed by award or roundup; site blocks automated checks",
+      "summary": "Scroll-driven 3D renderings show how flammable cladding fed the Valencia tower fire. Sigma Award 2025, IIB bronze.",
+      "hook_line": "How the cladding turned a facade into fuel.",
+      "tags": {
+        "format": [
+          "event-reconstruction",
+          "scrollytelling"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "reveal"
+        ],
+        "interaction": [
+          "scroll"
+        ],
+        "data_shape": [
+          "model"
+        ],
+        "technique": [
+          "3d-render",
+          "scroll-driven-video"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "3m",
+        "personalization": "none",
+        "effort": "high",
+        "automatable": "no",
+        "purpose": [
+          "explain",
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "abortion-mazes",
+      "title": "The United States of Abortion Mazes",
+      "creator": "The Pudding",
+      "year": 2024,
+      "url": "https://pudding.cool/2024/10/abortion-mazes/",
+      "verified": "live",
+      "summary": "Each state's maze is generated from a 28-indicator access score; you navigate the barriers yourself.",
+      "hook_line": "Try to get through your state's maze.",
+      "tags": {
+        "format": [
+          "serious-game"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "play",
+          "comparison",
+          "empathy-unit"
+        ],
+        "interaction": [
+          "play",
+          "search-place"
+        ],
+        "data_shape": [
+          "ranking",
+          "geo"
+        ],
+        "technique": [
+          "generated-mazes",
+          "index-to-difficulty"
+        ],
+        "channel": [
+          "web-tool"
+        ],
+        "attention": "3m",
+        "personalization": "by-place",
+        "effort": "high",
+        "automatable": "partial",
+        "purpose": [
+          "persuade",
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "when-you-will-die",
+      "title": "When You Will Die",
+      "creator": "FlowingData (Nathan Yau)",
+      "year": 2025,
+      "url": "https://flowingdata.com/projects/2025/when-die/",
+      "verified": "listed by award or roundup; site blocks automated checks",
+      "summary": "Enter your age and sex; the page replays the rest of your life many times from life tables, so you see a spread of outcomes rather than an average.",
+      "hook_line": "Simulate the rest of your life, many times over.",
+      "tags": {
+        "format": [
+          "personal-lookup",
+          "explorable-simulation"
+        ],
+        "structure": "martini-glass",
+        "hook": [
+          "personal-stake"
+        ],
+        "interaction": [
+          "input"
+        ],
+        "data_shape": [
+          "distribution",
+          "model"
+        ],
+        "technique": [
+          "monte-carlo-replay",
+          "life-tables"
+        ],
+        "channel": [
+          "web-tool"
+        ],
+        "attention": "3m",
+        "personalization": "by-input",
+        "effort": "medium",
+        "automatable": "yes",
+        "purpose": [
+          "engage",
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "transformer-explainer",
+      "title": "Transformer Explainer",
+      "creator": "Polo Club of Data Science, Georgia Tech",
+      "year": 2024,
+      "url": "https://poloclub.github.io/transformer-explainer/",
+      "verified": "live",
+      "summary": "A real GPT-2 runs in the browser on text you type; temperature controls change its next-word predictions live.",
+      "hook_line": "Type a sentence and watch the model predict the next word.",
+      "tags": {
+        "format": [
+          "explorable-simulation",
+          "model-audit"
+        ],
+        "structure": "drill-down",
+        "hook": [
+          "play"
+        ],
+        "interaction": [
+          "input",
+          "sliders"
+        ],
+        "data_shape": [
+          "model"
+        ],
+        "technique": [
+          "live-model-in-browser"
+        ],
+        "channel": [
+          "web-tool"
+        ],
+        "attention": "15m+",
+        "personalization": "by-input",
+        "effort": "high",
+        "automatable": "no",
+        "purpose": [
+          "explain"
+        ]
+      }
+    },
+    {
+      "id": "this-is-a-teenager",
+      "title": "This is a teenager",
+      "creator": "The Pudding",
+      "year": 2024,
+      "url": "https://pudding.cool/2024/03/teenagers/",
+      "verified": "live",
+      "summary": "Follows one survey respondent from age 13 in 1997 into his late thirties while hundreds of others sort by childhood adversity. IIB gold 2024.",
+      "hook_line": "Meet one teenager, then everyone like him.",
+      "tags": {
+        "format": [
+          "unit-empathy",
+          "scrollytelling"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "empathy-unit",
+          "identity"
+        ],
+        "interaction": [
+          "scroll"
+        ],
+        "data_shape": [
+          "distribution",
+          "time-series"
+        ],
+        "technique": [
+          "follow-one-person",
+          "unit-sorting"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "15m+",
+        "personalization": "none",
+        "effort": "high",
+        "automatable": "partial",
+        "purpose": [
+          "explain",
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "hello-stranger",
+      "title": "30 minutes with a stranger",
+      "creator": "The Pudding",
+      "year": 2025,
+      "url": "https://pudding.cool/2025/06/hello-stranger/",
+      "verified": "live",
+      "summary": "A 30-minute timer in a video-call frame follows one real conversation, with mood data from about 1,700 conversations.",
+      "hook_line": "What happens in 30 minutes with a stranger?",
+      "tags": {
+        "format": [
+          "clock-paced",
+          "visual-essay"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "empathy-unit",
+          "identity"
+        ],
+        "interaction": [
+          "scroll"
+        ],
+        "data_shape": [
+          "text",
+          "time-series"
+        ],
+        "technique": [
+          "running-clock",
+          "video-call-frame"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "15m+",
+        "personalization": "none",
+        "effort": "high",
+        "automatable": "no",
+        "purpose": [
+          "engage"
+        ]
+      }
+    },
+    {
+      "id": "trans-model-leg",
+      "title": "The legislative network behind state trans laws",
+      "creator": "C.J. Robinson",
+      "year": 2025,
+      "url": "https://cj-robinson.github.io/trans-model-leg/",
+      "verified": "live",
+      "summary": "Shared five-word phrases across more than 10,000 bills trace model legislation into 16 to 18 states. Pudding Cup winner.",
+      "hook_line": "The same phrases, in bill after bill.",
+      "tags": {
+        "format": [
+          "network-map",
+          "visual-essay"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "reveal"
+        ],
+        "interaction": [
+          "scroll"
+        ],
+        "data_shape": [
+          "text",
+          "flows"
+        ],
+        "technique": [
+          "text-reuse-network",
+          "shared-phrases"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "3m",
+        "personalization": "none",
+        "effort": "high",
+        "automatable": "partial",
+        "purpose": [
+          "explain"
+        ]
+      }
+    },
+    {
+      "id": "carousel-of-emotions",
+      "title": "Carousel of Emotions",
+      "creator": "Texty.org.ua",
+      "year": 2024,
+      "url": "https://texty.org.ua/projects/113693/carousel-of-emotions-manipulation-level-of-ukrainian-telegram-channels/",
+      "verified": "live",
+      "summary": "A fine-tuned language model tags ten manipulation techniques in each post; every Telegram channel becomes a dot ranked by manipulation level. Sigma Award 2025.",
+      "hook_line": "How manipulative is the channel you read?",
+      "tags": {
+        "format": [
+          "open-explorer",
+          "model-audit"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "reveal",
+          "ranking"
+        ],
+        "interaction": [
+          "hover",
+          "search-place"
+        ],
+        "data_shape": [
+          "text",
+          "ranking"
+        ],
+        "technique": [
+          "ai-classification",
+          "dot-ranking"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "3m",
+        "personalization": "none",
+        "effort": "high",
+        "automatable": "partial",
+        "purpose": [
+          "explain"
+        ]
+      }
+    },
+    {
+      "id": "what-ai-thinks-ukraine",
+      "title": "What Does AI Think About Ukraine?",
+      "creator": "Texty.org.ua",
+      "year": 2025,
+      "url": "https://texty.org.ua/projects/115751/what-does-ai-think-about-ukraine-exploring-the-biases-of-large-language-models/",
+      "verified": "live",
+      "summary": "27 models answer 2,803 questions; answers are coded pro-Ukrainian, neutral or propaganda, producing a scoreboard of model bias.",
+      "hook_line": "We asked 27 AI models 2,803 questions.",
+      "tags": {
+        "format": [
+          "model-audit"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "ranking",
+          "reveal"
+        ],
+        "interaction": [
+          "scroll",
+          "hover"
+        ],
+        "data_shape": [
+          "ranking",
+          "text"
+        ],
+        "technique": [
+          "model-scoreboard"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "3m",
+        "personalization": "none",
+        "effort": "medium",
+        "automatable": "yes",
+        "purpose": [
+          "explain",
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "wb-sdg-atlas",
+      "title": "Atlas of Sustainable Development Goals 2023",
+      "creator": "World Bank",
+      "year": 2023,
+      "url": "https://datatopics.worldbank.org/sdgatlas/",
+      "verified": "live",
+      "summary": "Seventeen chapter stories; pick a home country once and it stays highlighted in every chart. IIB Most Beautiful 2023.",
+      "hook_line": "Choose your country and follow it through every goal.",
+      "tags": {
+        "format": [
+          "scrollytelling",
+          "personal-lookup"
+        ],
+        "structure": "martini-glass",
+        "hook": [
+          "personal-stake",
+          "local-pride"
+        ],
+        "interaction": [
+          "scroll",
+          "search-place"
+        ],
+        "data_shape": [
+          "geo",
+          "time-series"
+        ],
+        "technique": [
+          "persistent-home-country",
+          "chapters"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "15m+",
+        "personalization": "by-place",
+        "effort": "high",
+        "automatable": "partial",
+        "purpose": [
+          "explain"
+        ]
+      }
+    },
+    {
+      "id": "moodys-cyber-risk",
+      "title": "Mapping cyber risk in the era of AI",
+      "creator": "Moody's",
+      "year": 2026,
+      "url": "https://www.moodys.com/web/en/us/insights/data-stories/moodys-2026-cyber-risk-exposure-heat-map-ranks-21-sectors.html",
+      "verified": "live; interactive parts did not render for our fetcher (described from AnyChart's review)",
+      "summary": "A brand data story styled as a retro desktop: industry icons sort into a risk quadrant and quiz rounds come before the full heat map of 21 sectors.",
+      "hook_line": "Guess which industries are most exposed.",
+      "tags": {
+        "format": [
+          "serious-game",
+          "predict-then-reveal"
+        ],
+        "structure": "martini-glass",
+        "hook": [
+          "play",
+          "prediction-gap",
+          "ranking"
+        ],
+        "interaction": [
+          "play",
+          "input",
+          "hover"
+        ],
+        "data_shape": [
+          "ranking"
+        ],
+        "technique": [
+          "retro-desktop",
+          "quiz-rounds",
+          "risk-quadrant",
+          "heatmap"
+        ],
+        "channel": [
+          "web-tool"
+        ],
+        "attention": "3m",
+        "personalization": "by-input",
+        "effort": "high",
+        "automatable": "partial",
+        "purpose": [
+          "engage",
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "st-clothing-sizes",
+      "title": "Inside the confusing world of women's clothing sizes",
+      "creator": "The Straits Times",
+      "year": 2025,
+      "url": "https://www.straitstimes.com/multimedia/graphics/2025/09/womens-clothing-size-guide-singapore/index.html",
+      "verified": "listed by award or roundup; site blocks automated checks",
+      "summary": "The same labelled size from different brands becomes visibly different 3D bodies, also 3D-printed as figurines.",
+      "hook_line": "Same size on the label, different bodies.",
+      "tags": {
+        "format": [
+          "data-physicalization",
+          "drag-compare"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "comparison",
+          "myth-bust",
+          "identity"
+        ],
+        "interaction": [
+          "scroll"
+        ],
+        "data_shape": [
+          "distribution"
+        ],
+        "technique": [
+          "3d-body-models",
+          "3d-printed-figurines"
+        ],
+        "channel": [
+          "web-story"
+        ],
+        "attention": "3m",
+        "personalization": "none",
+        "effort": "high",
+        "automatable": "no",
+        "purpose": [
+          "earned-media",
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "bloomberg-circular-deals",
+      "title": "OpenAI's web of circular deals",
+      "creator": "Bloomberg",
+      "year": 2025,
+      "url": "https://www.bloomberg.com/news/features/2025-10-07/openai-s-nvidia-amd-deals-boost-1-trillion-ai-boom-with-circular-deals",
+      "verified": "listed by award or roundup; site blocks automated checks; paywalled",
+      "summary": "A single network diagram shows money and chips looping among OpenAI, Nvidia, AMD and others.",
+      "hook_line": "Follow the money around the circle.",
+      "tags": {
+        "format": [
+          "network-map"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "reveal"
+        ],
+        "interaction": [
+          "none"
+        ],
+        "data_shape": [
+          "flows"
+        ],
+        "technique": [
+          "deal-network",
+          "money-loops"
+        ],
+        "channel": [
+          "web-story",
+          "social-image"
+        ],
+        "attention": "30s",
+        "personalization": "none",
+        "effort": "medium",
+        "automatable": "partial",
+        "purpose": [
+          "explain",
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "museum-of-all-things",
+      "title": "Museum of All Things",
+      "creator": "Maya Claire",
+      "year": 2025,
+      "url": "https://mayeclair.itch.io/museum-of-all-things",
+      "verified": "live (desktop and VR download)",
+      "summary": "A walkable 3D museum generated from Wikipedia: each article is a room and its links are hallways.",
+      "hook_line": "Walk through Wikipedia.",
+      "tags": {
+        "format": [
+          "immersive-space"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "play",
+          "awe"
+        ],
+        "interaction": [
+          "play"
+        ],
+        "data_shape": [
+          "flows",
+          "text"
+        ],
+        "technique": [
+          "generated-rooms",
+          "link-hallways",
+          "vr"
+        ],
+        "channel": [
+          "web-tool"
+        ],
+        "attention": "15m+",
+        "personalization": "by-input",
+        "effort": "high",
+        "automatable": "yes",
+        "purpose": [
+          "engage"
+        ]
+      }
+    },
+    {
+      "id": "premier-league-reel",
+      "title": "How the Premier League works",
+      "creator": "@_sportsball",
+      "year": 2025,
+      "url": "https://www.instagram.com/reel/DNx7Iy2YmvC/",
+      "verified": "live",
+      "summary": "A vertical animated explainer of the league's pyramid of money, promotion and relegation. Pudding Cup honourable mention.",
+      "hook_line": "Where the money in English football goes.",
+      "tags": {
+        "format": [
+          "data-film"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "ranking"
+        ],
+        "interaction": [
+          "none"
+        ],
+        "data_shape": [
+          "ranking",
+          "part-to-whole"
+        ],
+        "technique": [
+          "vertical-video",
+          "animated-pyramid"
+        ],
+        "channel": [
+          "social-video"
+        ],
+        "attention": "30s",
+        "personalization": "none",
+        "effort": "medium",
+        "automatable": "partial",
+        "purpose": [
+          "reach",
+          "explain"
+        ]
+      }
+    },
+    {
+      "id": "spotify-wrapped",
+      "title": "Spotify Wrapped",
+      "creator": "Spotify",
+      "year": 2016,
+      "url": "https://newsroom.spotify.com/2026-02-10/spotify-q4-2025-earnings/",
+      "verified": "live (Spotify Q4 2025 results; the recap itself is in-app)",
+      "summary": "Each listener's year as a sequence of story cards ending in a share card, released to everyone on the same day. Spotify reported 300M+ users and 630M+ shares for the 2025 edition, which added 'Listening Age'.",
+      "hook_line": "Your year in music.",
+      "tags": {
+        "format": [
+          "personal-recap"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "identity",
+          "personal-stake"
+        ],
+        "interaction": [
+          "step"
+        ],
+        "data_shape": [
+          "personal-records",
+          "ranking"
+        ],
+        "technique": [
+          "story-cards",
+          "share-card",
+          "synchronised-release"
+        ],
+        "channel": [
+          "in-app",
+          "social-image"
+        ],
+        "attention": "30s",
+        "personalization": "by-own-data",
+        "effort": "high",
+        "automatable": "yes",
+        "purpose": [
+          "reach",
+          "engage"
+        ]
+      }
+    },
+    {
+      "id": "spotify-audio-aura",
+      "title": "Audio Aura",
+      "creator": "Spotify",
+      "year": 2021,
+      "url": "https://engineering.atspotify.com/2021/12/the-audio-aura-story-mystical-to-mathematical",
+      "verified": "live (engineering write-up)",
+      "summary": "Your top listening moods became a two-colour gradient with a personality reading, from fixed rules mapping moods to colours.",
+      "hook_line": "Your aura, from your music.",
+      "tags": {
+        "format": [
+          "personal-recap",
+          "quiz-identity"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "identity"
+        ],
+        "interaction": [
+          "none"
+        ],
+        "data_shape": [
+          "personal-records"
+        ],
+        "technique": [
+          "mood-gradient",
+          "rule-based-types"
+        ],
+        "channel": [
+          "in-app",
+          "social-image"
+        ],
+        "attention": "3s",
+        "personalization": "by-own-data",
+        "effort": "medium",
+        "automatable": "yes",
+        "purpose": [
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "spotify-sound-town",
+      "title": "Sound Town",
+      "creator": "Spotify",
+      "year": 2023,
+      "url": "https://time.com/6340986/spotify-wrapped-sound-towns-explained",
+      "verified": "live (Time explainer)",
+      "summary": "Wrapped matched each listener to a city whose listening resembles theirs; unexpected matches became a meme and the towns answered back.",
+      "hook_line": "Your taste matches Burlington, Vermont.",
+      "tags": {
+        "format": [
+          "personal-recap",
+          "quiz-identity"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "identity",
+          "local-pride"
+        ],
+        "interaction": [
+          "none"
+        ],
+        "data_shape": [
+          "personal-records",
+          "geo"
+        ],
+        "technique": [
+          "place-match"
+        ],
+        "channel": [
+          "in-app",
+          "social-image",
+          "report-pr"
+        ],
+        "attention": "3s",
+        "personalization": "by-own-data",
+        "effort": "medium",
+        "automatable": "yes",
+        "purpose": [
+          "reach",
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "apple-music-replay",
+      "title": "Apple Music Replay 2025",
+      "creator": "Apple",
+      "year": 2025,
+      "url": "https://techcrunch.com/2025/12/02/apple-musics-replay-2025-is-here",
+      "verified": "live (TechCrunch)",
+      "summary": "A year-end recap with sections on discovery, loyalty and comebacks, released before Wrapped.",
+      "hook_line": "How you listened this year: discoveries, loyalties, comebacks.",
+      "tags": {
+        "format": [
+          "personal-recap"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "identity"
+        ],
+        "interaction": [
+          "step"
+        ],
+        "data_shape": [
+          "personal-records"
+        ],
+        "technique": [
+          "story-cards",
+          "listening-labels"
+        ],
+        "channel": [
+          "in-app",
+          "social-image"
+        ],
+        "attention": "30s",
+        "personalization": "by-own-data",
+        "effort": "high",
+        "automatable": "yes",
+        "purpose": [
+          "engage",
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "strava-year-in-sport",
+      "title": "Year in Sport",
+      "creator": "Strava",
+      "year": 2025,
+      "url": "https://www.endurancesportswire.com/strava-releases-12th-annual-year-in-sport-trend-report-revealing-that-doomscrolling-is-out-movement-is-in/",
+      "verified": "live (trend report coverage)",
+      "summary": "One dataset feeds personal share cards for athletes and a trend report for press.",
+      "hook_line": "Doomscrolling is out, movement is in.",
+      "tags": {
+        "format": [
+          "personal-recap",
+          "trend-report"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "identity",
+          "change-over-time"
+        ],
+        "interaction": [
+          "step"
+        ],
+        "data_shape": [
+          "personal-records",
+          "time-series"
+        ],
+        "technique": [
+          "share-card",
+          "press-headline"
+        ],
+        "channel": [
+          "in-app",
+          "report-pr"
+        ],
+        "attention": "30s",
+        "personalization": "by-own-data",
+        "effort": "high",
+        "automatable": "yes",
+        "purpose": [
+          "engage",
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "duolingo-year-in-review",
+      "title": "Duolingo Year in Review",
+      "creator": "Duolingo",
+      "year": 2019,
+      "url": "https://blog.duolingo.com/year-in-review-behind-the-scenes",
+      "verified": "live (Duolingo blog)",
+      "summary": "Email, then an in-app share card. Adding an XP percentile and a 'learner style' raised sharing; the top 10% of learners made over half of all shares.",
+      "hook_line": "You're in the top 1% of learners.",
+      "tags": {
+        "format": [
+          "personal-recap"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "identity",
+          "ranking"
+        ],
+        "interaction": [
+          "step"
+        ],
+        "data_shape": [
+          "personal-records",
+          "distribution"
+        ],
+        "technique": [
+          "percentile-badge",
+          "learner-type"
+        ],
+        "channel": [
+          "in-app",
+          "social-image"
+        ],
+        "attention": "30s",
+        "personalization": "by-own-data",
+        "effort": "medium",
+        "automatable": "yes",
+        "purpose": [
+          "engage",
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "reddit-recap",
+      "title": "Reddit Recap",
+      "creator": "Reddit",
+      "year": 2021,
+      "url": "https://techcrunch.com/2022/12/08/reddits-end-of-year-recap-experience-rolls-out-with-personalized-shareable-cards",
+      "verified": "live (TechCrunch)",
+      "summary": "Recap cards end in a game-style rarity tier and a persona, with an option to share anonymously.",
+      "hook_line": "Your rarity: Legendary.",
+      "tags": {
+        "format": [
+          "personal-recap"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "identity",
+          "ranking"
+        ],
+        "interaction": [
+          "step"
+        ],
+        "data_shape": [
+          "personal-records"
+        ],
+        "technique": [
+          "rarity-tier",
+          "persona-card"
+        ],
+        "channel": [
+          "in-app",
+          "social-image"
+        ],
+        "attention": "30s",
+        "personalization": "by-own-data",
+        "effort": "medium",
+        "automatable": "yes",
+        "purpose": [
+          "engage",
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "github-unwrapped",
+      "title": "GitHub Unwrapped",
+      "creator": "Remotion",
+      "year": 2021,
+      "url": "https://www.githubunwrapped.com/",
+      "verified": "live (code: github.com/remotion-dev/github-unwrapped)",
+      "summary": "Type a GitHub username and a personalised video and story image of your year's coding are rendered from a fixed template. Open source.",
+      "hook_line": "Your year in code, as a video.",
+      "tags": {
+        "format": [
+          "personal-recap",
+          "data-film"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "identity"
+        ],
+        "interaction": [
+          "input"
+        ],
+        "data_shape": [
+          "personal-records"
+        ],
+        "technique": [
+          "templated-video",
+          "per-user-render"
+        ],
+        "channel": [
+          "web-tool",
+          "social-video"
+        ],
+        "attention": "30s",
+        "personalization": "by-own-data",
+        "effort": "medium",
+        "automatable": "yes",
+        "purpose": [
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "chatgpt-year",
+      "title": "Your Year with ChatGPT",
+      "creator": "OpenAI",
+      "year": 2025,
+      "url": "https://techcrunch.com/2025/12/22/chatgpt-launches-a-year-end-review-like-spotify-wrapped/",
+      "verified": "live (TechCrunch)",
+      "summary": "A year-end review with flattering awards, a poem and a generated image based on how you used ChatGPT.",
+      "hook_line": "You won 'Creative Debugger'.",
+      "tags": {
+        "format": [
+          "personal-recap"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "identity"
+        ],
+        "interaction": [
+          "step"
+        ],
+        "data_shape": [
+          "personal-records",
+          "text"
+        ],
+        "technique": [
+          "awards",
+          "generated-image",
+          "poem"
+        ],
+        "channel": [
+          "in-app"
+        ],
+        "attention": "30s",
+        "personalization": "by-own-data",
+        "effort": "medium",
+        "automatable": "yes",
+        "purpose": [
+          "engage"
+        ]
+      }
+    },
+    {
+      "id": "google-year-in-search",
+      "title": "Year in Search 2025",
+      "creator": "Google",
+      "year": 2025,
+      "url": "https://trends.withgoogle.com/year-in-search/2025/",
+      "verified": "live",
+      "summary": "Top-ten lists of the year's rising searches, with a country picker; published every December and widely reported.",
+      "hook_line": "What the world searched for this year.",
+      "tags": {
+        "format": [
+          "trend-report",
+          "personal-lookup"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "ranking",
+          "local-pride",
+          "identity"
+        ],
+        "interaction": [
+          "search-place",
+          "hover"
+        ],
+        "data_shape": [
+          "ranking",
+          "text"
+        ],
+        "technique": [
+          "top-ten-lists",
+          "country-picker"
+        ],
+        "channel": [
+          "web-tool",
+          "report-pr"
+        ],
+        "attention": "3m",
+        "personalization": "by-place",
+        "effort": "medium",
+        "automatable": "yes",
+        "purpose": [
+          "earned-media",
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "spotify-billboards",
+      "title": "Thanks 2016, It's Been Weird",
+      "creator": "Spotify",
+      "year": 2016,
+      "url": "https://www.adweek.com/creativity/spotify-crunches-user-data-fun-ways-new-global-outdoor-ad-campaign-174826/",
+      "verified": "live (Adweek)",
+      "summary": "Text-only billboards quoting oddly specific, anonymous listening behaviour, localised by city. Followed by '2018 Goals' in late 2017.",
+      "hook_line": "Dear person who played 'Sorry' 42 times on Valentine's Day, what did you do?",
+      "tags": {
+        "format": [
+          "data-billboard"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "identity",
+          "local-pride"
+        ],
+        "interaction": [
+          "none"
+        ],
+        "data_shape": [
+          "personal-records"
+        ],
+        "technique": [
+          "text-only",
+          "oddly-specific-number",
+          "localised-copy"
+        ],
+        "channel": [
+          "ooh-print",
+          "report-pr"
+        ],
+        "attention": "3s",
+        "personalization": "none",
+        "effort": "low",
+        "automatable": "partial",
+        "purpose": [
+          "reach",
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "netflix-christmas-prince",
+      "title": "'A Christmas Prince' tweet (cautionary)",
+      "creator": "Netflix",
+      "year": 2017,
+      "url": "https://www.timeout.com/usa/news/netflix-trolled-53-people-that-incessantly-watched-a-christmas-prince-and-the-reactions-are-hilarious-121217",
+      "verified": "live (Time Out)",
+      "summary": "A single post calling out the 53 people who watched a film every day for 18 days. Same device as Spotify's billboards, but many read it as creepy.",
+      "hook_line": "To the 53 people who've watched A Christmas Prince every day for the past 18 days: who hurt you?",
+      "tags": {
+        "format": [
+          "data-billboard"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "identity"
+        ],
+        "interaction": [
+          "none"
+        ],
+        "data_shape": [
+          "personal-records"
+        ],
+        "technique": [
+          "oddly-specific-number"
+        ],
+        "channel": [
+          "social-image"
+        ],
+        "attention": "3s",
+        "personalization": "none",
+        "effort": "low",
+        "automatable": "partial",
+        "purpose": [
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "uber-lost-found",
+      "title": "Uber Lost & Found Index",
+      "creator": "Uber",
+      "year": 2025,
+      "url": "https://www.uber.com/en-GB/newsroom/the-2025-uber-lost-found-index",
+      "verified": "bot-blocked; opened by our researcher",
+      "summary": "A yearly ranked list of the strangest items left in cars, plus a league table of the most forgetful cities. Ninth edition in 2025.",
+      "hook_line": "The most forgetful city is...",
+      "tags": {
+        "format": [
+          "trend-report"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "ranking",
+          "local-pride"
+        ],
+        "interaction": [
+          "none"
+        ],
+        "data_shape": [
+          "ranking",
+          "text"
+        ],
+        "technique": [
+          "league-table",
+          "absurd-items"
+        ],
+        "channel": [
+          "report-pr"
+        ],
+        "attention": "30s",
+        "personalization": "none",
+        "effort": "low",
+        "automatable": "yes",
+        "purpose": [
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "airbnb-travel-predictions",
+      "title": "2026 travel predictions",
+      "creator": "Airbnb (also Booking.com's annual predictions)",
+      "year": 2025,
+      "url": "https://news.airbnb.com/2026-travel-predictions-revealed/",
+      "verified": "live",
+      "summary": "Search-growth percentages paired with named trends; reporters quote the number and the name.",
+      "hook_line": "Searches for X are up 35%.",
+      "tags": {
+        "format": [
+          "trend-report"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "change-over-time",
+          "ranking"
+        ],
+        "interaction": [
+          "none"
+        ],
+        "data_shape": [
+          "time-series",
+          "text"
+        ],
+        "technique": [
+          "named-trends",
+          "growth-percentages"
+        ],
+        "channel": [
+          "report-pr"
+        ],
+        "attention": "30s",
+        "personalization": "none",
+        "effort": "low",
+        "automatable": "yes",
+        "purpose": [
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "strava-heatmap",
+      "title": "Global Heatmap",
+      "creator": "Strava",
+      "year": 2017,
+      "url": "https://www.strava.com/maps/global-heatmap",
+      "verified": "live",
+      "summary": "Billions of GPS activities glow on a dark map; people look up their own streets. In 2018 it exposed military bases, a standing privacy lesson.",
+      "hook_line": "Where the world runs and rides.",
+      "tags": {
+        "format": [
+          "glow-trace-map",
+          "personal-lookup"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "awe",
+          "local-pride"
+        ],
+        "interaction": [
+          "search-place"
+        ],
+        "data_shape": [
+          "geo",
+          "flows"
+        ],
+        "technique": [
+          "gps-traces",
+          "dark-ground",
+          "night-glow"
+        ],
+        "channel": [
+          "web-tool",
+          "report-pr"
+        ],
+        "attention": "30s",
+        "personalization": "by-place",
+        "effort": "medium",
+        "automatable": "yes",
+        "purpose": [
+          "reach",
+          "engage"
+        ]
+      }
+    },
+    {
+      "id": "oktrends",
+      "title": "OkTrends",
+      "creator": "OkCupid",
+      "year": 2009,
+      "url": "https://contently.com/2014/07/29/oktrends-the-greatest-brand-blog-ever-is-back-heres-why-it-went-away/",
+      "verified": "live (Contently retrospective)",
+      "summary": "Chart-led essays answering taboo dating questions with OkCupid's own data; about a million unique views a post.",
+      "hook_line": "The truth about dating, from millions of messages.",
+      "tags": {
+        "format": [
+          "visual-essay"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "myth-bust",
+          "identity"
+        ],
+        "interaction": [
+          "scroll"
+        ],
+        "data_shape": [
+          "distribution",
+          "text"
+        ],
+        "technique": [
+          "first-party-data",
+          "plain-charts",
+          "candid-voice"
+        ],
+        "channel": [
+          "web-story",
+          "report-pr"
+        ],
+        "attention": "3m",
+        "personalization": "none",
+        "effort": "medium",
+        "automatable": "partial",
+        "purpose": [
+          "earned-media",
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "zestimate",
+      "title": "Zestimate",
+      "creator": "Zillow",
+      "year": 2006,
+      "url": "https://www.zillow.com/",
+      "verified": "bot-blocked; described from Wikipedia and press",
+      "summary": "Enter any address and get an estimated home value; curiosity about your own and your neighbour's home crashed the site on launch day.",
+      "hook_line": "What's your home worth?",
+      "tags": {
+        "format": [
+          "instant-score",
+          "personal-lookup"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "personal-stake",
+          "local-pride"
+        ],
+        "interaction": [
+          "search-place"
+        ],
+        "data_shape": [
+          "geo"
+        ],
+        "technique": [
+          "address-lookup",
+          "estimate-with-history"
+        ],
+        "channel": [
+          "web-tool"
+        ],
+        "attention": "30s",
+        "personalization": "by-place",
+        "effort": "high",
+        "automatable": "yes",
+        "purpose": [
+          "convert",
+          "engage"
+        ]
+      }
+    },
+    {
+      "id": "redfin-data-center",
+      "title": "Redfin Data Center",
+      "creator": "Redfin",
+      "year": 2015,
+      "url": "https://www.redfin.com/news/data-center/",
+      "verified": "live",
+      "summary": "Monthly housing figures and downloadable dashboards, such as the income needed to afford a home, that local press reuse.",
+      "hook_line": "The income you need to afford a home here.",
+      "tags": {
+        "format": [
+          "trend-report",
+          "open-explorer"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "local-pride",
+          "change-over-time"
+        ],
+        "interaction": [
+          "search-place",
+          "hover"
+        ],
+        "data_shape": [
+          "geo",
+          "time-series"
+        ],
+        "technique": [
+          "downloadable-data",
+          "monthly-release"
+        ],
+        "channel": [
+          "web-tool",
+          "report-pr"
+        ],
+        "attention": "3m",
+        "personalization": "by-place",
+        "effort": "medium",
+        "automatable": "yes",
+        "purpose": [
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "frightgeist",
+      "title": "Frightgeist",
+      "creator": "Google",
+      "year": 2014,
+      "url": "https://frightgeist.withgoogle.com/",
+      "verified": "live (little content rendered; details from press)",
+      "summary": "A Halloween costume map: the most-searched costumes by state and city, refreshed each October.",
+      "hook_line": "The most popular costume near you.",
+      "tags": {
+        "format": [
+          "trend-report",
+          "personal-lookup"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "local-pride",
+          "ranking"
+        ],
+        "interaction": [
+          "search-place"
+        ],
+        "data_shape": [
+          "geo",
+          "ranking"
+        ],
+        "technique": [
+          "seasonal-release",
+          "map-of-top-items"
+        ],
+        "channel": [
+          "web-tool",
+          "report-pr"
+        ],
+        "attention": "30s",
+        "personalization": "by-place",
+        "effort": "medium",
+        "automatable": "yes",
+        "purpose": [
+          "earned-media",
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "tiktok-data-guy",
+      "title": "TikTok Data Guy",
+      "creator": "Michael DiBenigno",
+      "year": 2020,
+      "url": "https://spectrumlocalnews.com/nc/charlotte/news/2020/12/22/tik-tok-guy",
+      "verified": "live (Spectrum News profile)",
+      "summary": "A creator on camera explaining local data with augmented-reality 3D charts; about 90,000 followers within months.",
+      "hook_line": "Let me show you something about your city.",
+      "tags": {
+        "format": [
+          "data-film"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "local-pride",
+          "awe"
+        ],
+        "interaction": [
+          "none"
+        ],
+        "data_shape": [
+          "geo",
+          "ranking"
+        ],
+        "technique": [
+          "creator-on-camera",
+          "ar-charts",
+          "vertical-video"
+        ],
+        "channel": [
+          "social-video"
+        ],
+        "attention": "30s",
+        "personalization": "none",
+        "effort": "medium",
+        "automatable": "partial",
+        "purpose": [
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "owid-data-insights",
+      "title": "Data Insights",
+      "creator": "Our World in Data",
+      "year": 2024,
+      "url": "https://ourworldindata.org/launching-data-insights",
+      "verified": "live",
+      "summary": "Short posts of one chart and one takeaway; OWID says this format is how its work is shared most on X and Instagram.",
+      "hook_line": "One chart, one insight.",
+      "tags": {
+        "format": [
+          "annotated-chart"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "change-over-time",
+          "comparison"
+        ],
+        "interaction": [
+          "none"
+        ],
+        "data_shape": [
+          "time-series"
+        ],
+        "technique": [
+          "one-chart-one-takeaway",
+          "source-footer"
+        ],
+        "channel": [
+          "social-image",
+          "web-story"
+        ],
+        "attention": "30s",
+        "personalization": "none",
+        "effort": "low",
+        "automatable": "yes",
+        "purpose": [
+          "reach",
+          "explain"
+        ]
+      }
+    },
+    {
+      "id": "voronoi",
+      "title": "Voronoi",
+      "creator": "Visual Capitalist",
+      "year": 2023,
+      "url": "https://www.voronoiapp.com/",
+      "verified": "live",
+      "summary": "An app and feed of single charts, each with its source shown, mostly rankings.",
+      "hook_line": "Ranked: the largest X in the world.",
+      "tags": {
+        "format": [
+          "annotated-chart",
+          "social-carousel"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "ranking",
+          "comparison"
+        ],
+        "interaction": [
+          "none"
+        ],
+        "data_shape": [
+          "ranking"
+        ],
+        "technique": [
+          "ranked-bars",
+          "source-on-chart"
+        ],
+        "channel": [
+          "social-image",
+          "in-app"
+        ],
+        "attention": "3s",
+        "personalization": "none",
+        "effort": "low",
+        "automatable": "yes",
+        "purpose": [
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "dicaprio-chart",
+      "title": "Leonardo DiCaprio's girlfriends never pass 25",
+      "creator": "A Reddit user (r/dataisbeautiful)",
+      "year": 2019,
+      "url": "https://www.maxim.com/entertainment/viral-graph-leonardo-dicaprio-doesnt-date-women-25-over-2019-4/",
+      "verified": "live (Maxim coverage)",
+      "summary": "A plain line chart of DiCaprio's age against his partners' ages; the single rule it shows became a meme and a press story.",
+      "hook_line": "His age goes up; theirs never passes 25.",
+      "tags": {
+        "format": [
+          "meme-chart",
+          "annotated-chart"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "myth-bust",
+          "comparison"
+        ],
+        "interaction": [
+          "none"
+        ],
+        "data_shape": [
+          "time-series"
+        ],
+        "technique": [
+          "two-lines",
+          "one-rule"
+        ],
+        "channel": [
+          "social-image",
+          "report-pr"
+        ],
+        "attention": "3s",
+        "personalization": "none",
+        "effort": "low",
+        "automatable": "yes",
+        "purpose": [
+          "reach",
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "valeriepieris-circle",
+      "title": "The Valeriepieris circle",
+      "creator": "Ken Myers, shared on r/MapPorn",
+      "year": 2013,
+      "url": "https://en.wikipedia.org/wiki/Valeriepieris_circle",
+      "verified": "live (Wikipedia)",
+      "summary": "One circle over East and South Asia on a world map, with one claim.",
+      "hook_line": "More people live inside this circle than outside of it.",
+      "tags": {
+        "format": [
+          "meme-chart"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "scale",
+          "myth-bust"
+        ],
+        "interaction": [
+          "none"
+        ],
+        "data_shape": [
+          "geo",
+          "part-to-whole"
+        ],
+        "technique": [
+          "one-circle",
+          "one-rule"
+        ],
+        "channel": [
+          "social-image",
+          "report-pr"
+        ],
+        "attention": "3s",
+        "personalization": "none",
+        "effort": "low",
+        "automatable": "yes",
+        "purpose": [
+          "reach",
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "sixteen-personalities",
+      "title": "16Personalities",
+      "creator": "NERIS Analytics",
+      "year": 2011,
+      "url": "https://www.16personalities.com/",
+      "verified": "live",
+      "summary": "A free test that gives you a named type (such as 'Architect') with a long profile; the site reports more than 1.6 billion tests taken.",
+      "hook_line": "Get a 'freakishly accurate' description of who you are.",
+      "tags": {
+        "format": [
+          "quiz-identity"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "identity"
+        ],
+        "interaction": [
+          "input"
+        ],
+        "data_shape": [
+          "personal-records"
+        ],
+        "technique": [
+          "named-types",
+          "type-profile"
+        ],
+        "channel": [
+          "web-tool",
+          "social-image"
+        ],
+        "attention": "3m",
+        "personalization": "by-input",
+        "effort": "medium",
+        "automatable": "partial",
+        "purpose": [
+          "reach",
+          "convert"
+        ]
+      }
+    },
+    {
+      "id": "instafest",
+      "title": "Instafest",
+      "creator": "Anshay Saboo",
+      "year": 2022,
+      "url": "https://instafest.app/",
+      "verified": "live",
+      "summary": "Connect Spotify and get a festival poster with your top artists as the lineup; more than 5 million posters within days.",
+      "hook_line": "Your own festival lineup.",
+      "tags": {
+        "format": [
+          "personal-recap"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "identity",
+          "play"
+        ],
+        "interaction": [
+          "input"
+        ],
+        "data_shape": [
+          "personal-records",
+          "ranking"
+        ],
+        "technique": [
+          "borrowed-template",
+          "festival-poster"
+        ],
+        "channel": [
+          "web-tool",
+          "social-image"
+        ],
+        "attention": "3s",
+        "personalization": "by-own-data",
+        "effort": "low",
+        "automatable": "yes",
+        "purpose": [
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "website-grader",
+      "title": "Website Grader",
+      "creator": "HubSpot",
+      "year": 2007,
+      "url": "https://website.grader.com/",
+      "verified": "live",
+      "summary": "Enter a URL and get a score from 0 to 100 with fixes; built as a lead magnet, it graded more than a million URLs.",
+      "hook_line": "How good is your website?",
+      "tags": {
+        "format": [
+          "instant-score"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "personal-stake",
+          "ranking"
+        ],
+        "interaction": [
+          "input"
+        ],
+        "data_shape": [
+          "model"
+        ],
+        "technique": [
+          "score-gauge",
+          "fix-list",
+          "lead-capture"
+        ],
+        "channel": [
+          "web-tool"
+        ],
+        "attention": "30s",
+        "personalization": "by-input",
+        "effort": "medium",
+        "automatable": "yes",
+        "purpose": [
+          "convert"
+        ]
+      }
+    },
+    {
+      "id": "flood-factor",
+      "title": "Flood Factor",
+      "creator": "First Street",
+      "year": 2020,
+      "url": "https://www.cbsnews.com/news/15-million-homes-at-risk-of-flooding-new-data-from-first-street-foundation/",
+      "verified": "live (CBS News coverage; the tool's own site timed out at check)",
+      "summary": "Enter an address and get a 1 to 10 flood risk score; the launch came with a national headline of 14.6 million properties at risk.",
+      "hook_line": "What's your home's flood risk?",
+      "tags": {
+        "format": [
+          "instant-score",
+          "trend-report"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "personal-stake",
+          "myth-bust"
+        ],
+        "interaction": [
+          "search-place"
+        ],
+        "data_shape": [
+          "geo",
+          "model"
+        ],
+        "technique": [
+          "score-1-to-10",
+          "address-lookup",
+          "national-headline"
+        ],
+        "channel": [
+          "web-tool",
+          "report-pr"
+        ],
+        "attention": "30s",
+        "personalization": "by-place",
+        "effort": "high",
+        "automatable": "yes",
+        "purpose": [
+          "engage",
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "ba-lookup",
+      "title": "#lookup",
+      "creator": "British Airways",
+      "year": 2013,
+      "url": "https://www.engadget.com/2013/11/22/british-airways-billboard/",
+      "verified": "live (Engadget)",
+      "summary": "Digital billboards in London tracked BA planes overhead in real time; a child on screen stood up and pointed at the actual plane, with its flight number and origin.",
+      "hook_line": "Look up: that's flight BA475 from Barcelona.",
+      "tags": {
+        "format": [
+          "data-billboard",
+          "live-tracker"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "awe",
+          "local-pride"
+        ],
+        "interaction": [
+          "none"
+        ],
+        "data_shape": [
+          "geo",
+          "flows"
+        ],
+        "technique": [
+          "live-flight-data",
+          "real-world-sync"
+        ],
+        "channel": [
+          "ooh-print",
+          "report-pr"
+        ],
+        "attention": "3s",
+        "personalization": "none",
+        "effort": "high",
+        "automatable": "partial",
+        "purpose": [
+          "reach",
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "feltron-reports",
+      "title": "Feltron Annual Reports",
+      "creator": "Nicholas Felton",
+      "year": 2005,
+      "url": "https://feltron.com/",
+      "verified": "live",
+      "summary": "Ten years of printed annual reports on one person's life, in corporate-report style.",
+      "hook_line": "A year of one life, as an annual report.",
+      "tags": {
+        "format": [
+          "data-art",
+          "personal-recap"
+        ],
+        "structure": "author-driven",
+        "hook": [
+          "identity",
+          "awe"
+        ],
+        "interaction": [
+          "none"
+        ],
+        "data_shape": [
+          "personal-records"
+        ],
+        "technique": [
+          "annual-report-style",
+          "print"
+        ],
+        "channel": [
+          "ooh-print"
+        ],
+        "attention": "3m",
+        "personalization": "by-own-data",
+        "effort": "high",
+        "automatable": "no",
+        "purpose": [
+          "earned-media"
+        ]
+      }
+    },
+    {
+      "id": "weather-radials",
+      "title": "Weather Radials",
+      "creator": "Raureif (Timm Kekeritz)",
+      "year": 2013,
+      "url": "https://www.weather-radials.com/",
+      "verified": "live",
+      "summary": "A poster of 35 cities' 2013 weather, each a radial chart of daily temperature and rain on the same scale, so climates compare at a glance.",
+      "hook_line": "A year of weather in 35 cities, side by side.",
+      "tags": {
+        "format": [
+          "small-multiples",
+          "data-art"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "comparison",
+          "awe",
+          "local-pride"
+        ],
+        "interaction": [
+          "none",
+          "hover"
+        ],
+        "data_shape": [
+          "time-series",
+          "geo"
+        ],
+        "technique": [
+          "radial-chart",
+          "shared-scale",
+          "poster"
+        ],
+        "channel": [
+          "ooh-print",
+          "web-tool"
+        ],
+        "attention": "30s",
+        "personalization": "none",
+        "effort": "medium",
+        "automatable": "yes",
+        "purpose": [
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "data-commons-explore",
+      "title": "Data Commons Explore",
+      "creator": "Google Data Commons",
+      "year": 2023,
+      "url": "https://datacommons.org/explore",
+      "verified": "live",
+      "summary": "Ask a question in plain language ('unemployment in Ohio counties') and it answers with charts and maps drawn from public statistics, each with its source.",
+      "hook_line": "Ask a question about the world's public data.",
+      "tags": {
+        "format": [
+          "chat-with-data",
+          "open-explorer"
+        ],
+        "structure": "reader-driven",
+        "hook": [
+          "personal-stake",
+          "local-pride"
+        ],
+        "interaction": [
+          "input"
+        ],
+        "data_shape": [
+          "geo",
+          "time-series",
+          "ranking"
+        ],
+        "technique": [
+          "natural-language-query",
+          "generated-charts",
+          "source-per-chart"
+        ],
+        "channel": [
+          "web-tool"
+        ],
+        "attention": "3m",
+        "personalization": "by-input",
+        "effort": "high",
+        "automatable": "yes",
+        "purpose": [
+          "explain",
+          "engage"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "30 Day Map Challenge",
+      "url": "https://30daymapchallenge.com/",
+      "why": "A daily prompt every November; the hashtag is a catalogue of new map forms."
+    },
+    {
+      "name": "r/dataisbeautiful",
+      "url": "https://www.reddit.com/r/dataisbeautiful/",
+      "why": "Top posts show which formats win a general audience."
+    },
+    {
+      "name": "Milos Popovic on GitHub",
+      "url": "https://github.com/milos-agathon",
+      "why": "Open R and Python code for 3D relief, land-cover and time-lapse maps."
+    },
+    {
+      "name": "Sigma Awards",
+      "url": "https://www.sigmaawards.org/",
+      "why": "Annual best of data journalism; 2025 and 2026 winners are in this catalogue."
+    },
+    {
+      "name": "Information is Beautiful Awards",
+      "url": "https://www.informationisbeautifulawards.com/",
+      "why": "Design-led winners; no edition after 2024."
+    },
+    {
+      "name": "The Pudding Cup",
+      "url": "https://pudding.cool/pudding-cup/",
+      "why": "Yearly pick of independent visual stories, including social video."
+    },
+    {
+      "name": "Datawrapper Data Vis Dispatch",
+      "url": "https://www.datawrapper.de/blog/data-vis-dispatch-december-23-2025",
+      "why": "Weekly roundup of newsroom charts and maps."
+    },
+    {
+      "name": "Flourish bar chart race template",
+      "url": "https://flourish.studio/blog/bar-chart-race/",
+      "why": "The template behind the 2019 bar-chart-race wave; r/dataisbeautiful later banned them for a while."
+    },
+    {
+      "name": "FT Visual Vocabulary",
+      "url": "https://ft-interactive.github.io/visual-vocabulary/",
+      "why": "The Financial Times' chart chooser: which chart form fits which relationship (deviation, ranking, flow, spatial and so on)."
+    },
+    {
+      "name": "Data Viz Project",
+      "url": "https://datavizproject.com/",
+      "why": "A catalogue of about 160 chart types with examples, sortable by function and shape."
+    }
+  ],
+  "emerging": [
+    {
+      "name": "AI-voiced personal recaps",
+      "note": "Spotify Wrapped 2024 added a short podcast about each listener's year, voiced by two AI hosts made with Google NotebookLM.",
+      "source": "https://blog.google/technology/google-labs/notebooklm-spotify-wrapped/",
+      "verified": "announcement read; recap itself is in-app"
+    },
+    {
+      "name": "Chat with a newsroom's archive",
+      "note": "The Washington Post's Climate Answers (July 2024) answers questions from its own climate reporting. No major newsroom yet has a chatbot that draws charts from a dataset: an open gap.",
+      "source": "https://www.axios.com/2024/07/09/washington-post-ai-chatbot-climate",
+      "verified": "coverage read; tool not opened"
+    },
+    {
+      "name": "Photoreal 3D scans (Gaussian splatting)",
+      "note": "NZZ took readers inside a restricted asylum camp on Samos with scroll-driven camera moves through a 3D scan, with a video fallback.",
+      "source": "https://radiancefields.com/nzz-team-details-how-it-built-gaussian-splats-of-a-restricted-asylum-center-on-samos",
+      "verified": "write-up read; story not opened"
+    },
+    {
+      "name": "Living indexes",
+      "note": "A story that is also a monitor, refreshed on a schedule, such as the quarterly Climate-Conflict-Vulnerability Index.",
+      "source": "https://climate-conflict.org/",
+      "verified": "live"
+    },
+    {
+      "name": "AI classification shown on the page",
+      "note": "A fine-tuned model labels a large body of text, and the story explains how and shows each label (see Carousel of Emotions).",
+      "source": "https://texty.org.ua/projects/113693/carousel-of-emotions-manipulation-level-of-ukrainian-telegram-channels/",
+      "verified": "live"
+    }
+  ],
+  "engagement_evidence": [
+    {
+      "claim": "On Instagram, carousels averaged 0.55% engagement, Reels 0.52% and single images 0.37%.",
+      "source": "https://www.socialinsider.io/instagram-benchmarks",
+      "note": "Socialinsider, 67.5M posts, 2025"
+    },
+    {
+      "claim": "Reels reach about 1.36 times as many people as carousels, while carousels get more engagement.",
+      "source": "https://buffer.com/resources/data-best-content-format-social-media/",
+      "note": "Buffer"
+    },
+    {
+      "claim": "On LinkedIn, PDF and carousel posts had a median engagement of 21.77%, against 7.35% for video.",
+      "source": "https://buffer.com/resources/data-best-content-format-social-media/",
+      "note": "Buffer"
+    },
+    {
+      "claim": "Video views of 3 seconds or less still raised ad recall by 47%.",
+      "source": "https://martech.org/even-brief-video-views-drive-brand-lift-facebook-nielsen-study-finds",
+      "note": "Facebook and Nielsen"
+    },
+    {
+      "claim": "4:5 fills more of the phone feed than a square; TikTok and Reels use 9:16.",
+      "source": "https://blog.hootsuite.com/facebook-ad-sizes/",
+      "note": "Hootsuite, citing Meta's specs"
+    },
+    {
+      "claim": "Charts with recognisable objects, more colour and denser designs are remembered better.",
+      "source": "https://seas.harvard.edu/news/2013/10/what-makes-data-visualization-memorable",
+      "note": "Harvard, 2013"
+    },
+    {
+      "claim": "One chart with one takeaway is the form of OWID's work that travels furthest on social media.",
+      "source": "https://ourworldindata.org/launching-data-insights",
+      "note": "Our World in Data, 2024"
+    }
+  ]
+}
