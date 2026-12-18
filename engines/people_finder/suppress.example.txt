@@ -1,0 +1,7 @@
+# Copy to suppress.txt (git-ignored) and list anyone who must never be looked up:
+# people who opted out, existing customers you don't prospect, competitors' staff.
+# One per line: a work email, a domain, a LinkedIn URL or handle, or a full name.
+# jane@acme.com
+# acme.com
+# https://www.linkedin.com/in/some-handle
+# Jane Citizen
