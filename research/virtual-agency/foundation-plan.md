@@ -1,8 +1,8 @@
 # Foundation plan: settle what the product is before marketing it
 
-Stage 1 turns a website, a web page or an idea into one signed client file that every later module reads. Stage 1.1, what the product is, works today. Stages 1.2 to 1.5 are planned below.
+Stage 1 turns a website, a web page or an idea into one signed client file that every later module reads. Stage 1.1, what the product is, works today. [Stage 2, who to sell to first](icp-plan.md), builds on it. Stages 1.2 to 1.5 are planned below, and now come after it.
 
-28 December 2026
+29 December 2026
 
 To use it in Claude Code, type `/foundation` and then a website, a page or an idea in a sentence. The engine is in [`engines/foundation`](../../engines/foundation/README.md). It is the first working piece of the client desk in the [agency plan](index.html).
 
@@ -43,7 +43,7 @@ Your framework asks whether the category exists or needs teaching. A yes or no i
 | Unknown | Fewer searches, fewer than five companies | "cafe footfall forecasting app", none | Teach people, or use a name they know |
 | Taken | The name is popular for something else | "sales forecasting software", for that cafe app | Don't use it |
 
-When it picks a name, it keeps the one buyers know if you're already listed under it, unless a narrower one is open. If others lead it, it narrows the name to the buyers you serve best. If nobody searches for either, it takes the one that says who it's for. An invented name comes last, because teaching it takes a year or more.
+When it picks a name, it keeps the one buyers know if you're already listed under it, unless a narrower one is open. If others lead it, it narrows the name to the buyers you serve best, unless hardly anyone types the narrower name. If nobody searches for either, it takes the one that says who it's for. An invented name comes last, because teaching it takes a year or more.
 
 ## The 16 strategies
 
@@ -130,7 +130,21 @@ Two other trials checked the pieces around the engine. The `/foundation` skill, 
 
 The category test agreed with 13 of 14 US categories whose state was written down before sellers were counted. The other, "geospatial mcp server", had nine sellers where almost none were expected. The cut-offs of 500 searches and five sellers are rules of thumb, chosen with those search figures in view.
 
-It hasn't been through a full session with a client yet, from the first draft to a signature. I tested those steps with made-up answers.
+## Is stage 1.1 finished?
+
+It's sound enough to build on. It hasn't been through a full session with a client yet, from the first draft to a signature; those steps were tested with made-up answers. This is what a second, harder check found on 29 December.
+
+| Check | Result |
+|---|---|
+| Six kinds of business it hadn't seen: a creative agency, a meditation app, a marketplace for odd jobs, an AI agent, a robot maker and a dental chain. Six answers for each were written down before it ran | 34 of 36 matched |
+| Three sites run again from nothing | The same kind of product, audience, way of buying, stage, category and strategy, all three times |
+| A strict reader compared every quote with the claim it backs | Only 56 of 147 quotes (38%) backed the whole claim. After the fix, 90 of 148 (61%), and the page says which part of the rest isn't backed |
+
+The two misses: it called the agency part software, which is arguable because it has an app, and it marked the marketplace's category "open" where "searched" was expected.
+
+The check led to four fixes, and building stage 2 led to a fifth. Facts can carry up to three quotes. Each is checked against its claim, and the page prints what the quotes don't cover. A narrower category name is no longer chosen if nobody types it, which had given an AI agent for customer service a name with no searches; it now gets "AI customer service agent", with 4,400. And a site that blocks ordinary readers now gives up more than its first page: the marketplace went from one page to seven.
+
+The fifth was the most serious. A very large homepage with no description froze the page reader, which would have stopped `/foundation` for some shops and restaurant chains. Such a page now takes a fraction of a second.
 
 ## Skills to borrow
 
@@ -151,7 +165,7 @@ All of them are under the MIT licence, which allows commercial use if the notice
 
 ## The rest of stage 1
 
-Build them in the order 1.5, 1.2, 1.3, 1.4. Your value proposition formula needs the pain, the alternative and the difference before it can be filled in. The finished page keeps your numbering.
+Stage 2 comes first. Your value proposition formula opens with "For [ICP]", and a pain has to belong to someone, so choosing who to sell to can't wait until the end. After it, build 1.5, 1.2, 1.3 and 1.4 in that order, because the formula also needs the pain, the alternative and the difference. The finished page keeps your numbering.
 
 | Stage | What it settles | What it reads | What it asks you | Done when |
 |---|---|---|---|---|
@@ -160,14 +174,16 @@ Build them in the order 1.5, 1.2, 1.3, 1.4. Your value proposition formula needs
 | 1.3 Difference | One sentence on what only you do, and three proofs | What every seller claims on its own site, side by side | What would take a rival more than six months to copy? | No other seller makes the same claim, and each proof has a link |
 | 1.4 Value | Your one-sentence formula, three measured claims and the softer benefits | The three stages above, and customers' before-and-after figures | Which customer will let us use their numbers? | It stops being true when you swap in a rival's name |
 
-treg lists tools for reviews on G2, Google, Amazon, Trustpilot and both app stores, and for Reddit posts. They haven't been tried yet, but 1.5 shouldn't need new accounts.
+Stage 2 already reads reviews from G2, Google, Amazon, Trustpilot and both app stores, and posts from Reddit, so 1.5 needs no new accounts.
 
 ## To do
 
 - [x] 1.1 engine, with tests
 - [x] `/foundation` skill for the conversation, and `product-definer` agent for the reading
-- [ ] Run 1.1 on a first real client and get it signed
-- [ ] 1.5: collect reviews and posts for every seller in the category, and group them into pains
+- [x] Second check on six new kinds of business, and the fixes it led to
+- [x] Stage 2: who to sell to first
+- [ ] Run 1.1 and stage 2 on a first real client and get both signed
+- [ ] 1.5: take the reviews and posts stage 2 collected for the chosen kind of customer, and group them into pains
 - [ ] 1.2: put every seller's price and unit in one table
 - [ ] 1.3: list every seller's claims, and strike out any that two of them share
 - [ ] 1.4: write the formula, with a number behind each of three claims
