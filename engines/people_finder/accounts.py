@@ -3,11 +3,11 @@
 Give it a company's website ("acme.com"). It reads the site and works out who buys (seller.py),
 then:
   1. finds companies like the customers the site names (free lookalike search) and companies in the
-     buyer industries, sizes and countries (LinkedIn company search, US$0.002 for 50);
+     buyer industries, sizes and countries (LinkedIn company search, US$0.004 for 50);
   2. leaves out the seller, its competitors and the customers it already has;
   3. has Claude judge every company against the profile: buyer, competitor, partner or not a fit;
   4. finds the people with the buyer titles at the companies that fit (LinkedIn lead search,
-     US$0.025 for 25), at most three a company, and has Claude check each title is really the buyer;
+     US$0.10 for 25), at most three a company, and has Claude check each title is really the buyer;
   5. adds timing: the company is hiring for a role that implies the need, or the buyer is new in role;
   6. ranks people by company fit, buyer fit and timing, each with its reason.
 
@@ -28,8 +28,8 @@ import prospect as ps
 import rivals
 import seller
 
-COMPANY_PAGE = 0.002
-LEAD_PAGE = 0.025
+COMPANY_PAGE = 0.004
+LEAD_PAGE = 0.10
 JOBS = 0.0005
 GROUP = 25          # companies in one lead search
 PER_ACCOUNT = 3     # people kept at one company

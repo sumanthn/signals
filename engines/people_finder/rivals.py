@@ -6,7 +6,7 @@ For each competitor it gathers evidence of who its customers are:
   - web searches for its case studies and for news of companies choosing it (about US$0.0004 each);
   - PredictLeads' record of websites that name it as a vendor (US$0.04 a competitor; noisy);
   - for a competitor you name: LinkedIn people outside it who list it on their profile, with the
-    buyer titles (US$0.025 for 25), each confirmed by reading the profile (about US$0.0025 each).
+    buyer titles (US$0.10 for 25), each confirmed by reading the profile (about US$0.006 each).
 Claude reads the page and search evidence and keeps the companies that are customers, with how
 we know. Press citing a competitor's data ("according to Placer.ai") doesn't count.
 """
@@ -190,7 +190,7 @@ def users(t: core.Treg, comp: dict, titles: list[str], pages: int = 4, verify: i
         q["excludeCurrentCompanies"] = comp["linkedin_id"]
 
     def page(p):
-        d = t.call("search_detailed", "harvestapi.linkedin.leads.search", query={**q, "page": str(p)}, est=0.03)
+        d = t.call("search_detailed", "harvestapi.linkedin.leads.search", query={**q, "page": str(p)}, est=0.11)
         return ((d or {}).get("pagination") or {}).get("totalElements"), (d or {}).get("elements") or []
 
     rows, total = [], None

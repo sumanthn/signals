@@ -13,7 +13,7 @@ You find job seekers with the job-seeker engine in `engines/people_finder/` and 
 cd engines/people_finder
 python3 find.py jobseekers "<brief>" --parse-only       # how it reads the brief; free
 python3 find.py jobseekers "<brief>" --budget 0.25 --count 100 --show 30 --csv out/exports/<name>.csv
-python3 find.py follow <run-file> check --n 40          # read 40 more profiles, about US$0.0025 each
+python3 find.py follow <run-file> check --n 40          # read 40 more profiles, about US$0.006 each
 ```
 
 It finds people in three places: the phrases job seekers put in their LinkedIn headline ("seeking opportunities", "aspiring", "fresher"), posts from the last 30 days saying they're looking, and the open-to-work badge on the profile. It reads profiles to check experience and place (free if read in the last 30 days), then reads a random sample of the matches it judged only from the headline. That sample is the self-check: `stats.estimated_real` and `stats.estimated_range` say how many matches are likely real.

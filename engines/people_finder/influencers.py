@@ -512,7 +512,7 @@ def run(text: str | None = None, brief: dict | None = None, budget: float = 0.5,
         judge(rows, f, terms)
         core.finish(rows)
         notes.append(f"Read {sum(1 for r in li if r.get('checked'))} of {len(li)} LinkedIn voices' profiles to check where they are "
-                     "(about US$0.002 each); the rest need more budget.")
+                     "(about US$0.006 each); the rest need more budget.")
 
     by_p = {}
     for r in rows:

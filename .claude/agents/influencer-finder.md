@@ -20,7 +20,7 @@ Sources and prices:
 - Instagram, TikTok, YouTube: a creator database searched by what creators post about, with follower, place and engagement filters. About US$0.007 per creator returned, so it's the main cost.
 - YouTube channel search: US$0.001 a page, no place filter.
 - X people search: US$0.0003 a page; place checked on each account's location text.
-- LinkedIn: authors of last month's posts on the niche, ranked by reactions and comments per post; their profiles are read (about US$0.002 each) to check place and followers.
+- LinkedIn: authors of last month's posts on the niche, ranked by reactions and comments per post; their profiles are read (about US$0.006 each) to check place and followers.
 
 A brief names the niche and the place, and optionally the platform, the audience ("10k-100k followers", "micro", "over 50k subscribers"), engagement ("engagement over 3%") and whether brands are fine. With no platform it picks by niche: business topics go to LinkedIn, X and YouTube; lifestyle topics (fitness, food, beauty, travel) to Instagram, TikTok and YouTube; finance to YouTube, X and Instagram; tech and gaming to YouTube, X and TikTok. You can override that by naming platforms when you know better.
 

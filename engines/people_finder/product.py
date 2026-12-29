@@ -4,12 +4,12 @@ Give it the product's page and, if you like, a country: "https://propheus.com/di
 It reads the page and up to five pages it links to (about US$0.00025 a page); Claude says what the product does,
 who uses it and for what, and which research it serves. Then four kinds of people:
   1. Practitioners who already work with AI assistants: LinkedIn lead search for the product's user titles with a
-     word on the profile that shows AI use (MCP, Claude, LLM, AI agents; US$0.025 for 25); each profile is read to
-     confirm the word is there (about US$0.002 each).
+     word on the profile that shows AI use (MCP, Claude, LLM, AI agents; US$0.10 for 25); each profile is read to
+     confirm the word is there (about US$0.006 each).
   2. People posting about the job with AI on LinkedIn in the last three months, and commenters on the busiest posts
      (US$0.004 a search).
   3. Builders: developers with public code for the same job, found by web search on GitHub; their GitHub profiles
-     (about US$0.002 each).
+     (about US$0.006 each).
   4. Academics: recent papers on the product's research topics from OpenAlex (free), their authors, and the
      commercial data they used (SafeGraph, Advan, foot traffic), which the product could stand in for.
 Claude checks everyone: who they are (practitioner, builder, academic, vendor) and how likely they'd use it, 0-3.
@@ -103,7 +103,7 @@ BRIEF_SCHEMA = {"type": "object", "properties": {
     "jobs": {"type": "array", "items": {"type": "string"}, "description": "5-10 questions or tasks people use it for."},
     "practitioner_titles": {"type": "array", "items": {"type": "string"},
                             "description": "10-20 job titles of people who would ask it those questions day to day. Titles specific "
-                                           "to that work (e.g. site selection, real estate, GIS, market planning), not generic "
+                                           "to that work (e.g. Payroll Manager for payroll software), not generic "
                                            "analytics, BI or IT titles."},
     "ai_words": {"type": "array", "items": {"type": "string"},
                  "description": "5-7 single words or short names that, on a LinkedIn profile, show someone works with AI "
@@ -193,7 +193,7 @@ def practitioners(t: core.Treg, b: dict, geo: list[dict], want: int) -> list[dic
         q = {"search": f"\"{w}\"", "currentJobTitles": titles, "page": str(p)}
         if geo:
             q["geoIds"] = ",".join(g["geoId"] for g in geo)
-        d = t.call("search_detailed", "harvestapi.linkedin.leads.search", query=q, est=0.03)
+        d = t.call("search_detailed", "harvestapi.linkedin.leads.search", query=q, est=0.11)
         return w, ((d or {}).get("pagination") or {}).get("totalElements"), (d or {}).get("elements") or []
 
     with ThreadPoolExecutor(5) as ex:
@@ -659,7 +659,7 @@ def run(text: str | None = None, brief: dict | None = None, budget: float = BUDG
             judge_people(rows, b, fresh)
         except llm.LLMError as e:
             notes.append(f"Claude didn't check the people: {e}.")
-    # where the people from posts are, and who they work for now: read the profiles Claude kept (about US$0.002 each)
+    # where the people from posts are, and who they work for now: read the profiles Claude kept (about US$0.006 each)
     pp = [r for r in rows if r["audience"] == "posts" and (r.get("user_fit") or 0) >= 2 and not r.get("checked")][:30]
     if pp:
         core.read_profiles(t, pp)

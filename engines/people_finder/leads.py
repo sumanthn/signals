@@ -53,7 +53,7 @@ HINT = ("Best: give your website (acme.com). It reads the site to learn what you
         "\"like a.com\" for more like them. Or describe the buyer and signal in a sentence, as before.")
 BUDGET = 0.5
 PROFILE = 0.0025
-LEAD_PAGE = 0.025  # what a page of 25 leads costs (listed at 0.10)
+LEAD_PAGE = 0.10  # what a page of 25 leads costs (it was charged at 0.025 until December 2026)
 
 # ---------------------------------------------------------------- reading the brief
 STOP = set("""in at who that which with across near from based and or the last this within over under for by on to of

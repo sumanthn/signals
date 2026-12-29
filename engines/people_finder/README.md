@@ -23,6 +23,10 @@ python3 find.py influencers "fitness creators in Sydney on Instagram with 10k-10
 
 Options: `--parse-only` and `--dry-run` spend nothing; `--budget` caps the run (default US$0.50; job seekers US$0.25); `--count`, `--csv FILE`, `--json`. Follow-ups on a saved run: `find.py follow <file> check --n 20` (job seekers: read more profiles) and `find.py follow <file> emails --n 10` (leads: work emails, up to US$0.05 each).
 
+Prices here are treg's list prices on 29 December 2026. Until 18 December it charged less (US$0.025 for a page of the lead search, now US$0.10), and the test runs described below were paid at those rates. The same run can now cost up to four times as much, so raise `--budget` or expect fewer people. Finding similar companies used to be free and is now US$0.0245 a search.
+
+Prices will move again. When a tool charges more than the engine expects, the rest of that run counts it at its real price, so it stays inside the budget.
+
 Each specialist also has a Claude Code agent in `.claude/agents/` at the repository root (`field-finder`, `leads-finder`, `market-mapper`, `product-users-finder`, `job-seeker-finder`, `influencer-finder`). Ask Claude Code for leads, job seekers or influencers and it uses the matching agent: it checks how the engine read the request, states the cost, runs it, judges the results, refines once if they're thin, and reports coverage, the top matches, the CSV and the cost.
 
 ### Field and lookalikes
@@ -33,13 +37,13 @@ For a field, Claude writes the field's own titles and close variants, the wider 
 
 | Source | What it finds | Cost |
 |---|---|---|
-| LinkedIn lead search on the titles | The core list, in the place; its total says how many hold the titles. For an example, filtered to their years of experience and their employer's industries | US$0.025 for 25 |
-| LinkedIn lead search on the wider discipline's titles (field only) and on broad titles with the field's phrases | Its size, and a "Data Analyst" who does urban analytics | US$0.025 for 25 |
+| LinkedIn lead search on the titles | The core list, in the place; its total says how many hold the titles. For an example, filtered to their years of experience and their employer's industries | US$0.10 for 25 |
+| LinkedIn lead search on the wider discipline's titles (field only) and on broad titles with the field's phrases | Its size, and a "Data Analyst" who does urban analytics | US$0.10 for 25 |
 | Exa and Parallel people search from the descriptions | People whose titles no filter would guess, with their work and education history | about US$0.03 for 25; US$0.005 for 100 |
 | OpenAlex (field, or an academic example) | Researchers publishing in the field since three years ago, with institution, career stage and papers | free |
-| The example's employer, and the profile's "people also viewed" (example only) | People in similar roles there, people who held them there before, and LinkedIn's own similar profiles | US$0.025 for 25; free |
+| The example's employer, and the profile's "people also viewed" (example only) | People in similar roles there, people who held them there before, and LinkedIn's own similar profiles | US$0.10 for 25; free |
 
-Claude checks everyone: in the field (core, near, or not) with a reason, or, for an example, how alike they are (0-3) with what is the same and what differs; the closest whose history isn't known yet are read and checked again (about US$0.002 each). A lookalike list keeps at most three people from one employer. People outside the place are set aside only when their location names another country. The notes give the field's size; "Find more" pages further through the title search (about US$0.025 for 25), and "Find work emails" works as in the other tabs.
+Claude checks everyone: in the field (core, near, or not) with a reason, or, for an example, how alike they are (0-3) with what is the same and what differs; the closest whose history isn't known yet are read and checked again (about US$0.006 each). A lookalike list keeps at most three people from one employer. People outside the place are set aside only when their location names another country. The notes give the field's size; "Find more" pages further through the title search (about US$0.10 for 25), and "Find work emails" works as in the other tabs.
 
 Tests: "urban analysts in the United States" found that about 198 people in the US hold an urban-analyst title, 270,000 hold the wider discipline's titles, and 16,500 broad titles mention urban analytics; 168 of 290 people were judged in the field, 63 shown (13 of them researchers), for US$0.22. "Like" a city-government spatial data analyst found 45 of 209 alike, in city data offices from Fort Worth to Minneapolis, for US$0.31.
 
@@ -47,18 +51,18 @@ Tests: "urban analysts in the United States" found that about 198 people in the 
 
 **Give it your website.** `python3 find.py leads "acme.com"`. This is the method to use; the sentence-only path below it finds signals first and qualifies afterwards, and most of what it finds are vendors and consultants.
 
-1. **Who buys.** It reads the homepage and up to four more pages (customers, solutions, about, product; US$0.00025 a page). It looks the company up for free, and finds companies like it, which are mostly its competitors. Claude then writes the profile: what it sells, the buyer companies, industries, sizes, countries, buyer titles, the customers the site names, and up to 10 competitors.
+1. **Who buys.** It reads the homepage and up to four more pages (customers, solutions, about, product; US$0.00025 a page). It looks the company up for free, and finds companies like it (US$0.0245), which are mostly its competitors. Claude then writes the profile: what it sells, the buyer companies, industries, sizes, countries, buyer titles, the customers the site names, and up to 10 competitors.
 2. **Competitors' customers.** For six competitors it reads their customers and case-study pages and runs two web searches (about US$0.0004 each). For the first three it also takes PredictLeads' list of websites that name it as a vendor (US$0.04 a competitor). Claude keeps the real customers and drops investors, partners, media and the like.
-3. **More companies.** It finds companies like those customers (free) and LinkedIn companies in the buyer industries and sizes (US$0.002 for 50).
+3. **More companies.** It finds companies like those customers (US$0.0245 for 25) and LinkedIn companies in the buyer industries and sizes (US$0.004 for 50).
 4. **Fit.** It leaves out the seller, its competitors and its own customers. Claude judges every remaining company as a buyer, competitor, partner or not a fit, with a reason.
-5. **Buyers.** At the companies that fit, LinkedIn lead search looks for the buyer titles, 25 companies a call (US$0.025 a page), keeping at most three people a company. Claude checks each title is the person who chooses or signs.
+5. **Buyers.** At the companies that fit, LinkedIn lead search looks for the buyer titles, 25 companies a call (US$0.10 a page), keeping at most three people a company. Claude checks each title is the person who chooses or signs.
 6. **Timing.** It records whether the company uses a competitor, is hiring for a role that implies the need (LinkedIn jobs, last 30 days), or the buyer is new in role. People are ranked by company fit, buyer fit and timing.
 
 **Name the competitor that matters:** `"acme.com vs rival.com"`. That competitor gets the deep treatment:
 - every case study linked from its customer pages is read;
 - six web searches run, leaving out press that only cites its data;
 - PredictLeads vendor links are added;
-- LinkedIn people in the buyer roles who name it on their profile are found (US$0.025 for 25). Each one is confirmed by reading the profile (about US$0.0025 each) and marked as a user or as a former employee.
+- LinkedIn people in the buyer roles who name it on their profile are found (US$0.10 for 25). Each one is confirmed by reading the profile (about US$0.006 each) and marked as a user or as a former employee.
 
 These people come first in the results, and their companies count as the competitor's customers. With `--csv`, the judged companies go to a second file, `<name>-companies.csv`, with the evidence for each.
 
@@ -72,7 +76,7 @@ Test runs:
 
 | Signal | Source | Price |
 | --- | --- | --- |
-| New in role | LinkedIn lead search, changed jobs in the last 90 days | US$0.025 for 25 |
+| New in role | LinkedIn lead search, changed jobs in the last 90 days | US$0.10 for 25 |
 | Hiring | LinkedIn job posts by place and role, or for the companies already found (25 companies a call) | US$0.0005 a call |
 | Funding | A feed of rounds from US and European news, kept when country, size and industry fit | under US$0.001 a round |
 | Posting | LinkedIn posts on the topic, and comments on the busiest of them | US$0.001 for 50 posts |
@@ -83,8 +87,8 @@ In a London test on "marketing attribution", none of the 94 people posting or co
 
 Give a website or a category, and a country: `propheus.com, United States`. It maps the category, then finds a simple set of leads in each kind of customer and size:
 
-1. **Providers.** Claude lists vendors in the category; web searches and a lookalike database add more. Each is checked from its free company record and marked as a direct competitor, an adjacent provider, or too far afield (dropped).
-2. **Customer types.** The direct competitors' industry, solution and customer pages are read. Claude groups who they serve into 6-12 segments (commercial real estate, retail, logistics...), each with its LinkedIn industries, the titles that own the location decision, and the customers the providers name.
+1. **Providers.** Claude lists vendors in the category; web searches and a lookalike database (US$0.0245 a search, four or five a run) add more. Each is checked from its free company record and marked as a direct competitor, an adjacent provider, or too far afield (dropped).
+2. **Customer types.** The direct competitors' industry, solution and customer pages are read. Claude groups who they serve into 6-12 segments (commercial real estate, retail, logistics...), each with its LinkedIn industries, the titles that choose it, pay for it or use it every day, and the customers the providers name.
 3. **Companies by segment and size.** LinkedIn company search for each segment in three sizes: small (11-200 staff), mid-sized (201-1,000) and large (over 1,000). The providers' named customers come first, with the page that names them. Claude checks the top 15 in each cell, and each likely buyer's size is confirmed from its company record (free).
 4. **Leads.** Up to 5 companies per segment and size (`3 per size` changes it). Large and mid-sized companies are searched for the segment's titles; small ones for owners and leaders. At most two people per company, each checked by Claude.
 5. **Timing.** Named as a customer by a provider (with the page), hiring for the related roles this month (every work word of the title must match, so "Operations Site Lead" doesn't count for "Site Selection Analyst"), new in role within six months.
@@ -97,9 +101,9 @@ Give a product's page: `https://propheus.com/digital-atlas`. It reads the page a
 
 | Group | How | Cost |
 |---|---|---|
-| Practitioners using AI | LinkedIn lead search for the product's user titles with an AI word on the profile (MCP, Claude, LLM, AI agents); each profile is read to confirm it, ignoring other meanings ("MCP" as Master of City Planning, a person named Claude) | US$0.025 a search, about US$0.002 a profile |
+| Practitioners using AI | LinkedIn lead search for the product's user titles with an AI word on the profile (MCP, Claude, LLM, AI agents); each profile is read to confirm it, ignoring other meanings ("MCP" as Master of City Planning, a person named Claude) | US$0.10 a search, about US$0.006 a profile |
 | Posting about it | LinkedIn posts from the last three months, and commenters on the busiest | US$0.004 a search |
-| Builders | Web search for GitHub repositories doing the same job (MCP servers, agents), then the owners' GitHub profiles; an organization's account is listed but doesn't count as a person | about US$0.002 a profile |
+| Builders | Web search for GitHub repositories doing the same job (MCP servers, agents), then the owners' GitHub profiles; an organization's account is listed but doesn't count as a person | about US$0.006 a profile |
 | Academics | Recent papers from OpenAlex (free) on the product's research topics, judged by Claude; their authors, with h-index, institution, papers, and any commercial data they used (SafeGraph, Data Axle) that the product could stand in for; at most two authors per paper | free |
 
 Posts are judged by Claude before their authors are kept, and commenters come only from relevant, busy posts; the keepers' profiles are read for place and employer. People at the maker or at a competitor (Claude lists the competitors from the page) are set aside, as are practitioners from posts who work outside the countries where the data is live. Someone found in two groups is merged into one row and ranks higher. Academics show their career stage (from h-index), lead-author papers, and their institution's domain, so the work-email follow-up can find an institutional address.
@@ -119,7 +123,7 @@ It picks platforms for the niche when the sentence names none: LinkedIn, X and Y
 | Instagram, TikTok, YouTube | A creator database searched by what creators post about, with follower, place and engagement filters | about US$0.007 a creator |
 | YouTube | YouTube's own channel search | US$0.001 a page |
 | X | X's people search; place checked on each account's location | US$0.0003 a page |
-| LinkedIn | Authors of last month's posts on the niche, ranked by reactions and comments per post; profiles read for place and followers | US$0.001 for 50 posts, US$0.002 a profile |
+| LinkedIn | Authors of last month's posts on the niche, ranked by reactions and comments per post; profiles read for place and followers | US$0.001 for 50 posts, about US$0.006 a profile |
 
 It keeps people, not brands: a name such as "Academy" or "Pvt Ltd", or a bio that speaks as "we" without "I", reads as a business. It does that unless the sentence says brands are fine. With no audience given, the floor is 1,000 followers. On LinkedIn the floor is 10 reactions and comments a post. Contact emails are only those a creator lists publicly for work.
 
@@ -196,11 +200,11 @@ It then runs one of two LinkedIn searches:
 
 It uses quick search unless the sentence needs a detailed filter, and says why on the page.
 
-**Open to work and hiring.** No LinkedIn search can filter on these. The engine adds a keyword ("seeking opportunities" or "hiring") and then checks each person's profile, at about US$0.002 a person. A row counts as confirmed if the person shows the LinkedIn badge, or if their own headline says so. Rows that aren't confirmed are dimmed and marked.
+**Open to work and hiring.** No LinkedIn search can filter on these. The engine adds a keyword ("seeking opportunities" or "hiring") and then checks each person's profile, at about US$0.006 a person. A row counts as confirmed if the person shows the LinkedIn badge, or if their own headline says so. Rows that aren't confirmed are dimmed and marked.
 
 **Job-seeker sweep.** When the sentence asks for people looking for work, and has no filter that needs the detailed search, the engine runs the phrases job-seekers put in their headlines: "seeking opportunities", "looking for opportunities", "actively looking", "aspiring", "fresher" and "graduate seeking". Each is combined with the role and place. A person counts when their headline says they're looking and names the role. This costs about US$0.0001 a person, and in a Bangalore marketing test it found 27 times as many matches as the badge check alone.
 
-**Experience limits.** LinkedIn's experience bands are coarse, and its filter is loose: "max 3 years" can only ask for "3-5 years" and below. When the sentence sets a limit, the engine works out each person's career length from the earliest job on their profile. Anyone more than half a year over the limit is not a match. That check costs about US$0.002 a person, so a large list is first judged from the headline ("fresher", "student", "MBA 2026" read as junior; "manager", "senior", "8 years" as too senior), and "Check experience" confirms more within your budget. In a sample of 15 junior-looking headlines, 9 were within three years of their first job. The rest were career-switchers who call themselves freshers in marketing. People who show open to work only to recruiters can't be seen by any tool. Expect about a third of the rows to be confirmed.
+**Experience limits.** LinkedIn's experience bands are coarse, and its filter is loose: "max 3 years" can only ask for "3-5 years" and below. When the sentence sets a limit, the engine works out each person's career length from the earliest job on their profile. Anyone more than half a year over the limit is not a match. That check costs about US$0.006 a person, so a large list is first judged from the headline ("fresher", "student", "MBA 2026" read as junior; "manager", "senior", "8 years" as too senior), and "Check experience" confirms more within your budget. In a sample of 15 junior-looking headlines, 9 were within three years of their first job. The rest were career-switchers who call themselves freshers in marketing. People who show open to work only to recruiters can't be seen by any tool. Expect about a third of the rows to be confirmed.
 
 ## What a lookup finds
 

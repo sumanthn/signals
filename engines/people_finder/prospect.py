@@ -14,13 +14,13 @@ through treg:
             About US$0.004 for 10 people.
   detailed  LinkedIn lead search (Sales Navigator filters): seniority, function,
             company size, experience, several places, changed jobs, posted.
-            About US$0.025 for 25 people.
+            About US$0.10 for 25 people.
 
 "auto" picks quick unless the sentence needs a detailed filter.
 
 No search can filter on open to work or hiring, so those add a keyword
 ("seeking", "hiring") and then check each person's LinkedIn profile flag
-(about US$0.002 a person). Rows say whether the flag was confirmed.
+(about US$0.006 a person). Rows say whether the flag was confirmed.
 """
 from __future__ import annotations
 
@@ -683,7 +683,7 @@ def search(filters: dict | None = None, text: str | None = None, page: int = 1, 
             check = [r for r in order if r.get("experience_hint") != "senior"][:n]
             if check:
                 verify(t, check, f)
-            notes.append(f"Checked real experience on {len(check)} of {len(fits)} matches (about US$0.002 each, within the budget). "
+            notes.append(f"Checked real experience on {len(check)} of {len(fits)} matches (about US$0.006 each, within the budget). "
                          "The rest are judged from their headline; \"Check experience\" on the page checks more.")
         finalize(rows, f)
         res = {"status": "planned" if dry_run else "ok", "filters": f, "mode": mode, "reading": reading(f, mode, geo),

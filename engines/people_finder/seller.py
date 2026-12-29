@@ -58,10 +58,16 @@ def industries() -> list[dict]:
     return _IND
 
 
+def industry_outline() -> str:
+    """LinkedIn's industries as an outline. Searching one also returns everything under it: "Consumer Services" brings in every non-profit."""
+    return "\n".join("- " * r["hierarchy"].count(">") + r["label"] for r in sorted(industries(), key=lambda r: r["hierarchy"].split(" > ")))
+
+
 def industry_ids(labels: list[str]) -> list[tuple[str, str]]:
     by = {r["label"].lower(): r for r in industries()}
     out = []
     for lab in labels or []:
+        lab = lab.split(">")[-1].strip(" -")
         r = by.get(lab.lower())
         if not r:
             m = difflib.get_close_matches(lab.lower(), list(by), n=1, cutoff=0.75)
@@ -164,14 +170,14 @@ def identify(t: core.Treg, domains: list[str] = (), names: list[str] = (), urls:
 
 
 def lookalikes(t: core.Treg, seeds: list[str], sizes: list[str] = (), countries: list[str] = ()) -> list[dict]:
-    """Companies like the seed domains, 25 a call. Free."""
+    """Companies like the seed domains, 25 a call, US$0.0245 a call."""
     band = {"501-1000": "501-1K", "1001-5000": "1K-5K", "5001-10000": "5K-10K", "10001+": "over-10K"}
     body = {"domains": list(seeds)}
     if sizes:
         body["employeeRanges"] = [band.get(s, s) for s in sizes]
     if countries:
         body["locations"] = [{"id": c.upper(), "type": "country"} for c in countries]
-    d = t.call("lookalikes", "leadsforge.companies.lookalike.preview", body=body, est=0)
+    d = t.call("lookalikes", "leadsforge.companies.lookalike.preview", body=body, est=0.0245)
     return [{"domain": (c.get("domain") or "").lower(), "name": c.get("name"), "industry": c.get("industry"),
              "description": (c.get("description") or "")[:400], "keywords": (c.get("keywords") or [])[:12]}
             for c in (d or {}).get("companies") or [] if c.get("domain")]

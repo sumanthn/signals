@@ -20,9 +20,9 @@ It reads the page and up to five pages it links to (docs, MCP, data, use cases).
 
 | Group | How | Cost |
 |---|---|---|
-| Practitioners using AI | LinkedIn lead search for the user titles with an AI word on the profile (MCP, Claude, LLM...), in the covered countries; titles must name the work; each profile is read to confirm the word, ignoring other meanings ("MCP" as Master of City Planning, a person named Claude) | US$0.025 a search, about US$0.002 a profile |
+| Practitioners using AI | LinkedIn lead search for the user titles with an AI word on the profile (MCP, Claude, LLM...), in the covered countries; titles must name the work; each profile is read to confirm the word, ignoring other meanings ("MCP" as Master of City Planning, a person named Claude) | US$0.10 a search, about US$0.006 a profile |
 | Posting about it | LinkedIn posts from the last three months, each judged by Claude; authors of relevant posts and commenters on the busiest; profiles of the keepers read for place and employer | US$0.004 a search |
-| Builders | Web search for GitHub repositories doing the same job, then the owners' GitHub profiles; organizations are listed but don't count | about US$0.002 a profile |
+| Builders | Web search for GitHub repositories doing the same job, then the owners' GitHub profiles; organizations are listed but don't count | about US$0.006 a profile |
 | Academics | OpenAlex papers since three years ago on the research topics (free), judged by Claude; authors ranked by relevant papers, lead authorship and use of licensed data; at most two per paper; with institution, its domain, career stage, h-index and ORCID | free |
 
 Narrow it with words: "academics only", "builders", "30 each" (default 25 a group). People at the maker or at a competitor are flagged; a practitioner found through posts who works outside the covered countries is set aside. People found in two groups are merged and rank higher. The run file in `out/runs/product-*.json` holds `product` (the brief), `rows` (with `audience`, `kind`, `user_fit`, `user_reason`, signals and evidence), `notes`, `stats` and `cost`. A run costs about US$0.20 to 0.35 on treg and takes 1 to 3 minutes. It needs the `claude` command.

@@ -148,6 +148,13 @@ def parse_count(text: str) -> int | None:
 
 
 # ---------------------------------------------------------------- treg client
+def without(d, keys):
+    """The same answer with some fields left out, however deep they are."""
+    if isinstance(d, dict):
+        return {k: without(v, keys) for k, v in d.items() if k not in keys}
+    return [without(x, keys) for x in d] if isinstance(d, list) else d
+
+
 class Treg:
     """Calls treg tools through the CLI. Answers are cached for 30 days, every call
     lands in the ledger, and no call starts that could take spending past the budget,
@@ -158,6 +165,7 @@ class Treg:
         if not self.bin and not dry_run:
             sys.exit("the treg CLI is not on PATH. Install it from https://treg.to and run `treg login`.")
         self.budget, self.spent, self.reserved, self.ledger = budget, 0.0, 0.0, []
+        self.dearest = {}  # the most each tool has charged in this run: prices change, and one we think is free may not be
         self.cache_dir, self.fresh, self.dry_run = cache_dir, fresh, dry_run
         self.lock = threading.Lock()
         cache_dir.mkdir(parents=True, exist_ok=True)
@@ -176,8 +184,9 @@ class Treg:
         p = self.cache_dir / f"{key}.json"
         return p.exists() and dt.datetime.now().timestamp() - p.stat().st_mtime < CACHE_DAYS * 86400
 
-    def call(self, step: str, tool: str, body=None, query=None, headers=None, est: float | None = None):
-        """Return the parsed answer, or None when skipped, missed or failed."""
+    def call(self, step: str, tool: str, body=None, query=None, headers=None, est: float | None = None, drop=(), tries: int = 3, limit: int = 180):
+        """Return the parsed answer, or None when skipped, missed or failed. Fields named in `drop` are neither returned nor saved.
+        It tries up to `tries` times and waits up to `limit` seconds each time."""
         est = EST.get(step, 0.01) if est is None else est
         key = hashlib.sha1(json.dumps([tool, body, query, headers], sort_keys=True).encode()).hexdigest()
         cpath = self.cache_dir / f"{key}.json"
@@ -188,10 +197,11 @@ class Treg:
                     data = json.loads(cpath.read_text())
                     with self.lock:
                         self.ledger.append({"step": step, "tool": tool, "usd": 0.0, "note": "cache"})
-                    return data
+                    return without(data, drop) if drop else data
                 except json.JSONDecodeError:
                     pass
         with self.lock:
+            est = max(est, self.dearest.get(tool, 0.0))
             if self.dry_run:
                 self.ledger.append({"step": step, "tool": tool, "usd": 0.0, "note": f"planned, up to ${est:.3f}"})
                 return None
@@ -211,15 +221,16 @@ class Treg:
             cmd += ["--header", f"{k}: {v}"]
         if body is not None:
             cmd += ["--method", "POST", "--data", json.dumps(body)]
-        p, tries = None, 0
-        for tries in range(1, 4):
+        p, most = None, tries
+        for tries in range(1, most + 1):
             try:
-                p = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+                p = subprocess.run(cmd, capture_output=True, text=True, timeout=limit)
             except subprocess.TimeoutExpired:
                 p = None
             if p is not None and (p.returncode == 0 or not TRANSIENT.search(p.stderr or "")):
                 break
-            time.sleep(2 * tries * tries)
+            if tries < most:
+                time.sleep(2 * tries * tries)
         if p is None:
             with self.lock:
                 self.reserved -= est
@@ -238,9 +249,11 @@ class Treg:
         with self.lock:
             self.reserved -= est
             self.spent += usd
+            self.dearest[tool] = max(usd, self.dearest.get(tool, 0.0))
             self.ledger.append({"step": step, "tool": tr.get("served_by") or tool, "usd": round(usd, 6), "note": note})
         if p.returncode != 0 or data is None:
             return None
+        data = without(data, drop) if drop else data
         cpath.write_text(json.dumps(data))
         return data
 
@@ -399,7 +412,7 @@ def wilson(k: int, n: int, z: float = 1.28) -> tuple[float, float]:
 
 
 def read_profiles(t: "Treg", rows: list[dict], workers: int = 4) -> None:
-    """Read LinkedIn profiles (about US$0.002 each): place, current title and company,
+    """Read LinkedIn profiles (about US$0.006 each): place, current title and company,
     months in the role, the public URL. Rows found through LinkedIn's own filters
     keep the title and company those gave; the profile's go in profile_title and
     profile_company."""

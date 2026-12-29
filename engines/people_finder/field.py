@@ -7,7 +7,7 @@ Two ways in:
 A field: Claude writes what the field is: the titles people in it hold, the broad titles they also hold, phrases on
 their profiles, look-alikes to leave out (Urban Outfitters is not urban analytics), descriptions for a semantic search,
 and research topics. Then:
-  1. LinkedIn lead search on the field's titles in the place (US$0.025 for 25). Its total says how many hold them.
+  1. LinkedIn lead search on the field's titles in the place (US$0.10 for 25). Its total says how many hold them.
   2. LinkedIn lead search on the broad titles, keeping profiles that use the field's phrases: a "Data Analyst" who
      does urban analytics.
   3. Exa and Parallel people search from the descriptions (about US$0.03 for 25; US$0.005 for 100): people whose
@@ -19,7 +19,7 @@ Like a profile: the example's LinkedIn profile is read (about US$0.004). Claude 
 work: the job and its title variants, years of experience, skills, the kind of employer, education. Then the same
 searches, plus people in similar roles at their employer, people who held such roles there before, and the
 "people also viewed" list on the profile. Claude rates each person's likeness to the example, 0-3, saying what is the
-same and what differs; the closest whose history isn't known yet are read to confirm (about US$0.002 each).
+same and what differs; the closest whose history isn't known yet are read to confirm (about US$0.006 each).
 
 Professional information only: titles, employers, education, skills, papers.
 """
@@ -414,7 +414,7 @@ def run(text: str | None = None, brief: dict | None = None, budget: float = BUDG
     like = f["mode"] == "like"
     el, example_text = {}, ""
     if like:
-        d = t.call("verify", "harvestapi.linkedin.user.profile", query=core.profile_query({"url": f["example"]}), est=0.005)
+        d = t.call("verify", "harvestapi.linkedin.user.profile", query=core.profile_query({"url": f["example"]}), est=0.0064)
         el = (d or {}).get("element") or {}
         if dry_run:
             return done("planned")
@@ -511,7 +511,7 @@ def run(text: str | None = None, brief: dict | None = None, budget: float = BUDG
                            key=lambda r: -(r.get("sim") or 0))[:min(40, want)]
             if close:
                 def read(r):
-                    d = t.call("verify", "harvestapi.linkedin.user.profile", query=core.profile_query(r), est=0.005)
+                    d = t.call("verify", "harvestapi.linkedin.user.profile", query=core.profile_query(r), est=0.0064)
                     e2 = (d or {}).get("element") or {}
                     if e2:
                         r["history"] = profile_text(e2)[:700]
@@ -590,7 +590,7 @@ def run(text: str | None = None, brief: dict | None = None, budget: float = BUDG
                      + (f"; and about {sizes['phrases']:,} with broad titles whose profiles say "
                         + " or ".join(chr(34) + p + chr(34) for p in (b.get("phrases") or [])[:3]) if sizes.get("phrases") else "")
                      + ". The list is the best of what was searched; ask for more people, or use Find more, to go further "
-                     "(about US$0.025 for each 25 more).")
+                     "(about US$0.10 for each 25 more).")
     notes.append(f"Found {len(rows)} people ({srcs}); Claude judged {qualify} "
                  + ("alike enough" if like else "in the field") + f"; showing {len(m)}"
                  + (" (at most 3 from one employer)" if like else "") + ".")
@@ -619,7 +619,7 @@ def more(rec: dict, n: int = 25, budget: float | None = None) -> dict:
     t = core.Treg(budget or pages * 0.03 + 0.01, core.OUT / "cache", False, False)
     rows = []
     for p in range(st["next_page"], st["next_page"] + pages):
-        d = t.call("search_detailed", "harvestapi.linkedin.leads.search", query={**st["q"], "page": str(p)}, est=0.03)
+        d = t.call("search_detailed", "harvestapi.linkedin.leads.search", query={**st["q"], "page": str(p)}, est=0.11)
         rows += [r for r in (L.lead_row(e, "lead search") for e in (d or {}).get("elements") or []) if r]
     st["next_page"] += pages
     have = {r["id"] for r in rec["rows"]} | {(core.norm(r.get("name")), core.norm(r.get("company"))[:14]) for r in rec["rows"]}

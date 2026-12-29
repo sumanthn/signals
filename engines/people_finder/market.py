@@ -9,9 +9,9 @@ Give it a company's website or a category, and a country: "propheus.com, United 
      US$0.00025 a page). Claude turns what they say into segments (CRE, retail, logistics...), each
      with its LinkedIn industries, buyer titles, the providers that serve it and the customers they name.
   3. Companies by segment and size. LinkedIn company search for each segment and size band (small
-     11-200 staff, mid 201-1,000, large over 1,000; US$0.002 for 50), with the providers' named
+     11-200 staff, mid 201-1,000, large over 1,000; US$0.004 for 50), with the providers' named
      customers first. Claude checks each company would buy for that segment's use.
-  4. Leads. One LinkedIn lead search per segment (US$0.025 for 25) with its buyer titles, at most two
+  4. Leads. One LinkedIn lead search per segment (US$0.10 for 25) with its buyer titles, at most two
      people a company, each title checked by Claude.
 """
 from __future__ import annotations
@@ -37,9 +37,8 @@ HINT = ("Give your website or your category, and a country. It finds the provide
 BUDGET = 0.8
 BANDS = {"small": ["11-50", "51-200"], "mid": ["201-500", "501-1000"], "large": ["1001-5000", "5001-10000", "10001+"]}
 BAND_OF = {s: b for b, ss in BANDS.items() for s in ss}
+MICRO = "1-10"  # staff. Counted as small only for kinds that are mostly this size, such as cafes and sole traders
 BAND_LABEL = {"small": "small (11-200)", "mid": "mid-sized (201-1,000)", "large": "large (1,000+)"}
-TYPES = ["location analytics platform", "foot traffic and mobility data", "places and POI data", "GIS and mapping platform",
-         "site selection software", "geospatial AI", "data and analytics consultancy", "other location intelligence", "not a provider"]
 
 
 # ---------------------------------------------------------------- the brief
@@ -79,13 +78,16 @@ LIST_SCHEMA = {"type": "object", "properties": {"providers": {"type": "array", "
     "type": "object", "properties": {"name": {"type": "string"}, "domain": {"type": "string"}},
     "required": ["name", "domain"]}}}, "required": ["providers"]}
 CLASSIFY_SCHEMA = {"type": "object", "properties": {"items": {"type": "array", "items": {
-    "type": "object", "properties": {"n": {"type": "integer"}, "type": {"type": "string", "enum": TYPES},
+    "type": "object", "properties": {"n": {"type": "integer"}, "provider": {"type": "boolean", "description": "True only if it sells products or services in "
+                                                                                 "the category itself. False if it only uses them, or sells something unrelated."},
+                                     "type": {"type": "string", "description": "What kind of seller it is, in two to four words, "
+                                                                               "such as 'review software', 'data provider' or 'robot maker'."},
                                      "closeness": {"type": "string", "enum": ["direct", "adjacent", "far"],
                                                    "description": "direct: sells for the same job as the seller, to the same "
                                                                   "buyers; adjacent: related tools or data the same buyers also use; "
                                                                   "far: the same broad field but another job or buyer."},
                                      "offer": {"type": "string", "description": "What it sells, at most 12 words."}},
-    "required": ["n", "type", "closeness", "offer"]}}}, "required": ["items"]}
+    "required": ["n", "provider", "type", "closeness", "offer"]}}}, "required": ["items"]}
 
 
 def _serp(t, q):
@@ -96,15 +98,16 @@ def _serp(t, q):
 
 
 def providers(t: core.Treg, category: str, me: dict | None, domain: str | None, notes: list, fresh: bool,
-              sells: str = "") -> list[dict]:
+              sells: str = "", similar: bool = True, skip: str = "") -> list[dict]:
+    """`skip` is a site to leave out before anything is looked up, so that its address goes nowhere."""
     who = f"{me['name']} ({domain})" if me and domain else domain or "-"
     with ThreadPoolExecutor(6) as ex:
         f_known = ex.submit(llm.ask, f"Category: {category}\nA company in it: {who}\n\nList 35-45 companies that sell products or "
-                            "solutions in this category, large and small, platforms, data providers and software alike. Real "
-                            "companies only, each with its web domain.", LIST_SCHEMA,
-                            "You know B2B software and data markets well. Answer in the JSON schema.", fresh=fresh)
-        qs = [f"{category} companies", f"top {category} platforms", f"{category} software vendors comparison",
-              f"{category} data providers", f"best {category} tools 2026"]
+                            "services in this category, large and small, long established and new. Real companies only, each with "
+                            "its web domain.", LIST_SCHEMA,
+                            "You know business markets well. Answer in the JSON schema.", fresh=fresh)
+        qs = [f"{category} companies", f"top {category} vendors", f"{category} vendors comparison",
+              f"{category} suppliers", f"best {category} 2026"]
         f_serp = [ex.submit(_serp, t, q) for q in qs]
         f_look = ex.submit(seller.lookalikes, t, [domain]) if domain else None
         known = f_known.result().get("providers") or []
@@ -118,14 +121,14 @@ def providers(t: core.Treg, category: str, me: dict | None, domain: str | None, 
                            LIST_SCHEMA, "You extract vendors from search results. Answer in the JSON schema.",
                            fresh=fresh).get("providers") or []
     seeds = [seller.domain_of(p.get("domain")) for p in known[:9]]
-    seeds = [s for s in seeds if s]
+    seeds = [s for s in seeds if s] if similar else []
     with ThreadPoolExecutor(3) as ex:
         look += [c for g in ex.map(lambda g: seller.lookalikes(t, g), [seeds[i:i + 3] for i in range(0, len(seeds), 3)]) for c in g]
     cands = {}
     for src, items in (("Claude", known), ("web search", from_web), ("similar companies", look)):
         for p in items:
             d = seller.domain_of(p.get("domain"))
-            if not d or d == domain:
+            if not d or d in (domain, skip):
                 continue
             c = cands.setdefault(d, {"name": p.get("name"), "domain": d, "sources": [], "description": p.get("description") or ""})
             if src not in c["sources"]:
@@ -142,22 +145,21 @@ def providers(t: core.Treg, category: str, me: dict | None, domain: str | None, 
         lines = [f"{i}. {c['name']} ({c['domain']}) | {c.get('size') or '?'} staff | {(c.get('description') or '')[:240]}"
                  for i, c in enumerate(batch, 1)]
         ans = llm.ask(f"Category: {category}\nThe seller: {sells or category}\n\nCompanies:\n" + "\n".join(lines), CLASSIFY_SCHEMA,
-                      "For each company say whether it sells products or solutions in the category, and of what type. "
-                      "A company that only uses such products, or sells something unrelated, is 'not a provider'. Answer "
-                      "in the JSON schema, by number.", fresh=fresh)
+                      "For each company say whether it sells products or services in the category, and what kind of seller it "
+                      "is. Answer in the JSON schema, by number.", fresh=fresh)
         for it in ans.get("items") or []:
             if 1 <= it.get("n", 0) <= len(batch):
-                batch[it["n"] - 1].update(type=it["type"], closeness=it["closeness"], offer=it["offer"].strip().rstrip("."))
+                batch[it["n"] - 1].update(provider=it["provider"], type=it["type"], closeness=it["closeness"], offer=it["offer"].strip().rstrip("."))
 
     with ThreadPoolExecutor(4) as ex:
         list(ex.map(classify, [pool[i:i + 60] for i in range(0, len(pool), 60)]))
-    keep = [c for c in pool if c.get("type") and c["type"] != "not a provider" and c.get("closeness") in ("direct", "adjacent")]
+    keep = [c for c in pool if c.get("provider") and c.get("closeness") in ("direct", "adjacent")]
     order = {"large": 0, "mid": 1, "small": 2}
     keep.sort(key=lambda c: (c["closeness"] != "direct", -len(c["sources"]), order.get(BAND_OF.get(c.get("size") or ""), 3),
                              c["name"] or ""))
     nd = sum(1 for c in keep if c["closeness"] == "direct")
     notes.append(f"Providers: {nd} direct competitors and {len(keep) - nd} adjacent providers, from {len(pool)} candidates "
-                 f"({len(known)} from Claude, {len(from_web)} from {len(serp)} search results, {len(look)} similar companies); "
+                 f"({len(known)} from Claude, {len(from_web)} from {len(serp)} search results{f', {len(look)} similar companies' if similar else ''}); "
                  f"{sum(1 for c in pool if c.get('closeness') == 'far')} further afield left out.")
     return keep
 
@@ -172,9 +174,9 @@ SERVES_SCHEMA = {"type": "object", "properties": {
     "required": ["segments", "customers"]}
 TAXONOMY_SCHEMA = {"type": "object", "properties": {
     "segments": {"type": "array", "items": {"type": "object", "properties": {
-        "name": {"type": "string", "description": "Short, e.g. 'Commercial real estate', 'Retail', 'Logistics'."},
+        "name": {"type": "string", "description": "Short, e.g. 'Restaurants', 'Retail banks', 'Car part makers'."},
         "use": {"type": "string", "description": "What this kind of customer uses the category for, one sentence."},
-        "industries": {"type": "array", "items": {"type": "string"}, "description": "1-4 labels copied exactly from the LinkedIn list."},
+        "industries": {"type": "array", "items": {"type": "string"}, "description": "1-4 labels copied exactly from the LinkedIn outline, the narrowest that cover this segment."},
         "titles": {"type": "array", "items": {"type": "string"}, "description": "6-10 job titles that choose or use it here."},
         "providers": {"type": "array", "items": {"type": "string"}}},
         "required": ["name", "use", "industries", "titles", "providers"]}},
@@ -183,7 +185,7 @@ TAXONOMY_SCHEMA = {"type": "object", "properties": {
     "required": ["segments", "assign"]}
 
 
-def customer_types(t: core.Treg, provs: list[dict], category: str, notes: list, fresh: bool, n: int = 15):
+def customer_types(t: core.Treg, provs: list[dict], category: str, notes: list, fresh: bool, n: int = 15, least: int = 6, most: int = 12):
     direct = [p for p in provs if p.get("closeness") == "direct"]
     top = (direct if len(direct) >= 6 else provs)[:n]
     with ThreadPoolExecutor(4) as ex:
@@ -206,17 +208,17 @@ def customer_types(t: core.Treg, provs: list[dict], category: str, notes: list, 
         for c in s.get("customers") or []:
             named.append({**c, "provider": p["name"], "domain": seller.domain_of(c.get("domain")),
                           "page": c.get("page") if (c.get("page") or "").startswith("http") else (pg_of.get(p["name"]) or None)})
-    labels = sorted({r["label"] for r in seller.industries()})
     tx = llm.ask(f"Category: {category}\n\nWhat each provider says it serves:\n"
                  + "\n".join(f"- {p['name']}: {', '.join(p['serves']) or '?'}" for p, _ in got)
                  + "\n\nCustomers they name (name | kind):\n" + "\n".join(f"- {c['name']} | {c['kind']}" for c in named[:300])
-                 + "\n\nGroup the kinds of customer into 6-12 segments that a seller would target separately (for example "
-                 "commercial real estate, retail, restaurants, consumer goods, logistics, telecom, financial services, "
-                 "government). Leave out segments no company buys in (academia, nonprofits, other software vendors) unless "
-                 "several providers focus on them. Order by how many providers serve each. For titles, name the people who own "
-                 "the location decision in that segment (network planning, site selection, real estate, market research, "
-                 "GIS, expansion), not generic operations, IT or sales titles. Then assign each named customer to one segment."
-                 "\n\nLinkedIn industry list (copy labels exactly):\n" + "; ".join(labels),
+                 + f"\n\nGroup the kinds of customer into {least}-{most} segments that a seller would target separately: an industry, or a kind "
+                 "of organization with its own use for it. Leave out academia, nonprofits and other vendors in the category unless "
+                 "several providers focus on them. Never join two kinds that use it for different things. Order by how many providers serve each. For titles, name the people in that "
+                 "segment who choose this kind of product, pay for it or work with it every day, not every manager there. Then "
+                 "assign each named customer to one segment."
+                 "\n\nLinkedIn industries, as an outline. A label also covers everything indented under it, so a broad one brings in companies that "
+                 "don't belong: 'Consumer Services' covers non-profits, and 'Technology, Information and Internet' covers news sites. Pick the narrowest "
+                 "that fit, and copy them without the dashes:\n" + seller.industry_outline(),
                  TAXONOMY_SCHEMA, "You are a go-to-market analyst. Answer in the JSON schema.", fresh=fresh)
     segs = tx.get("segments") or []
     for s in segs:
@@ -236,25 +238,47 @@ FIT_SCHEMA = {"type": "object", "properties": {"items": {"type": "array", "items
     "required": ["n", "fit", "reason"]}}}, "required": ["items"]}
 
 
+def band_for(size: str | None, tiny: bool = False) -> str | None:
+    return BAND_OF.get(size or "") or ("small" if tiny and size == MICRO else None)
+
+
 def companies(t: core.Treg, segs: list[dict], named: list[dict], geo_id: str | None, provider_domains: set, fresh: bool,
-              category: str, sells: str, judge_per_cell: int = 15) -> list[dict]:
-    qs = []
+              category: str, sells: str, judge_per_cell: int = 15, page: int = 1) -> list[dict]:
+    """LinkedIn lists the most followed companies first. A later `page` gives ordinary ones, which is what a fair sample needs."""
+    qs, same, tiny = [], Counter(), {s["name"] for s in segs if s.get("tiny")}
     for si, s in enumerate(segs):
         ids = [i for i, _ in s["industry_ids"]][:4]
         if not ids:
             continue
+        turn = same[tuple(sorted(ids))]  # kinds that share an industry read different pages, or the first would be given every company
+        same[tuple(sorted(ids))] += 1
         for band, sizes in BANDS.items():
-            q = {"industryId": ",".join(ids), "companySize": ",".join(sizes)}
+            q = {"industryId": ",".join(ids), "companySize": ",".join([MICRO, *sizes] if band == "small" and s["name"] in tiny else sizes)}
             if geo_id:
                 q["geoId"] = geo_id
-            qs.append((si, band, q))
+            qs.append((si, band, q, turn))
+
+    def search(x):
+        find = lambda n: t.call("company_search", "harvestapi.linkedin.company.search", query={**x[2], **({"page": str(n)} if n > 1 else {})}, est=0.005)
+        d = find(page + x[3])
+        if page + x[3] > 1 and d and not d.get("elements"):  # fewer pages than that: take one from the middle
+            last = (d.get("pagination") or {}).get("totalPages") or 1
+            d = find(min(last, max(1, last // 2 + x[3])))
+        return x[0], x[1], d
+
     with ThreadPoolExecutor(5) as ex:
-        res = list(ex.map(lambda x: (x[0], x[1], t.call("company_search", "harvestapi.linkedin.company.search", query=x[2],
-                                                         est=0.002)), qs))
-    out = {}
+        res = list(ex.map(search, qs))
+    out, lists = {}, []
     for si, band, d in res:
-        for e in (d or {}).get("elements") or []:
-            if not e.get("id"):
+        total = ((d or {}).get("pagination") or {}).get("totalResultCount")
+        segs[si].setdefault("totals", {})[band] = total  # every company of this kind and size that LinkedIn lists
+        lists.append((si, band, iter([e for e in (d or {}).get("elements") or [] if e.get("id")])))
+    while lists:  # one each in turn, so a company that several kinds turned up doesn't always go to the first
+        for x in list(lists):
+            si, band, rest = x
+            e = next((e for e in rest if str(e["id"]) not in out), None)
+            if e is None:
+                lists.remove(x)
                 continue
             k = str(e["id"])
             out.setdefault(k, {"name": e.get("name"), "linkedin_id": k, "linkedin_url": core.clean_url(e.get("linkedinUrl")),
@@ -271,7 +295,7 @@ def companies(t: core.Treg, segs: list[dict], named: list[dict], geo_id: str | N
         hit = by_dom.get(c.get("domain")) if c.get("domain") else by_name.get(c["name"])
         if not hit or not hit.get("linkedin_id") or not A._size(hit.get("size")) or hit.get("domain") in provider_domains:
             continue
-        band = BAND_OF.get(A._size(hit.get("size")))
+        band = band_for(A._size(hit.get("size")), c["segment"] in tiny)
         if not band:
             continue
         a = out.setdefault(hit["linkedin_id"], {"name": hit["name"], "linkedin_id": hit["linkedin_id"],
@@ -279,6 +303,8 @@ def companies(t: core.Treg, segs: list[dict], named: list[dict], geo_id: str | N
                                                 "industry": (hit.get("industries") or [None])[0], "hq": None,
                                                 "description": hit.get("description") or "", "followers": None,
                                                 "segment": c["segment"], "band": band, "uses": []})
+        a.setdefault("said", f"{c['name']}, {c['kind']}")
+        a.setdefault("called", []).append(c["name"])  # as each seller writes it, which is often shorter than the record's name
         if c["provider"] not in a["uses"]:
             a["uses"].append(c["provider"])
             a.setdefault("uses_src", {})[c["provider"]] = c.get("page")
@@ -296,8 +322,8 @@ def companies(t: core.Treg, segs: list[dict], named: list[dict], geo_id: str | N
                  for i, a in enumerate(batch, 1)]
         ans = llm.ask(f"Seller: {sells}\nCategory: {category}\nSegment: {name}: {s['use']}\n\nCompanies:\n" + "\n".join(lines),
                       FIT_SCHEMA, "For each company, say how likely it is to buy this category for the segment's use: 3 "
-                      "clearly, 2 likely, 1 weak, 0 no (a vendor in the category, a company with no physical footprint or "
-                      "field operations, or not really in this segment). Answer in the JSON schema, by number.", fresh=fresh)
+                      "clearly, 2 likely, 1 weak, 0 no (a vendor in the category, a company with no use for it, or one that "
+                      "isn't really in this segment). Answer in the JSON schema, by number.", fresh=fresh)
         for it in ans.get("items") or []:
             if 1 <= it.get("n", 0) <= len(batch):
                 batch[it["n"] - 1].update(fit=it["fit"], reason=it["reason"].strip().rstrip("."))
@@ -319,7 +345,7 @@ def companies(t: core.Treg, segs: list[dict], named: list[dict], geo_id: str | N
     return accts
 
 
-def reband(t: core.Treg, accts: list[dict]) -> int:
+def reband(t: core.Treg, accts: list[dict], tiny: set = frozenset()) -> int:
     """LinkedIn's size filter is loose: check each likely buyer's company record (free) and move it to its real size."""
     todo = [a for a in accts if (a.get("fit") or 0) >= 2 and a.get("linkedin_url")]
     ids = seller.identify(t, urls=[a["linkedin_url"] for a in todo])
@@ -332,7 +358,7 @@ def reband(t: core.Treg, accts: list[dict]) -> int:
         a["domain"] = a.get("domain") or hit.get("domain")
         size = A._size(hit.get("size"))
         a["size"] = size
-        band = BAND_OF.get(size or "")
+        band = band_for(size, a.get("segment") in tiny)
         if band and band != a["band"]:
             a["band"] = band
             moved += 1
@@ -377,7 +403,7 @@ def leads(t: core.Treg, chosen: list[dict], segs: list[dict], geo: list[dict], s
              "currentJobTitles": ",".join(re.sub(r"[,;]", " ", x) for x in titles[:25])}
         if geo:
             q["geoIds"] = ",".join(x["geoId"] for x in geo)
-        d = t.call("search_detailed", "harvestapi.linkedin.leads.search", query=q, est=0.03)
+        d = t.call("search_detailed", "harvestapi.linkedin.leads.search", query=q, est=0.11)
         rows = [r for r in (L.lead_row(e, "lead search") for e in (d or {}).get("elements") or []) if r]
         by_id = {a["linkedin_id"]: a for a in lst}
         by_name = {core.norm(a["name"]): a for a in lst}
@@ -456,7 +482,10 @@ def run(text: str | None = None, brief: dict | None = None, budget: float = BUDG
             icp = seller.make_icp(domain, pages, me, seller.lookalikes(t, [domain]), f.get("category") or "", fresh)
         elif dry_run:
             return done("planned")
-        category = f.get("category") or icp.get("category") or "location intelligence"
+        category = f.get("category") or icp.get("category")
+        if not category:
+            notes.append("Couldn't tell which category this is from the website. Add it in words, such as \"payroll software\".")
+            return done("error")
         icp.setdefault("sells", category)
         icp.setdefault("company", domain or category)
         geo = ps.resolve_places(t, {"places": f.get("places") or []}) if f.get("places") else []
@@ -478,8 +507,7 @@ def run(text: str | None = None, brief: dict | None = None, budget: float = BUDG
                  + f"picked up to {f['per_cell']} in each segment and "
                  f"size, known customers of a provider first ({len(chosen)} in all).")
     rows = leads(t, chosen, segs, geo, icp.get("sells") or category, fresh)
-    hire_titles = [x for x in (icp.get("hiring_titles") or []) if x][:3] or \
-        ["Site Selection Analyst", "GIS Analyst", "Real Estate Analyst"]
+    hire_titles = [x for x in (icp.get("hiring_titles") or []) if x][:3] or [s["titles"][0] for s in segs if s.get("titles")][:3]
     jobs = A.hiring(t, [a for a in chosen if a["linkedin_id"] in {r["account"]["linkedin_id"] for r in rows}], hire_titles,
                     [g["geoId"] for g in geo])
     jobs_by = {}

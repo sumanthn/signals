@@ -14,7 +14,7 @@ seekers say so themselves:
   2. Posts. It searches LinkedIn posts from the last 30 days in which someone
      says they're looking ("I'm open to work", "#opentowork") for the role.
      These are the freshest signals; the place is then checked on the profile.
-  3. Profiles. It reads profiles (about US$0.002 each) to check the
+  3. Profiles. It reads profiles (about US$0.006 each) to check the
      open-to-work badge, the real years of experience and the place.
 
 Then it checks itself: a random sample of the matches it judged only from the
