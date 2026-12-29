@@ -48,13 +48,15 @@ DOERS = ["the customer", "software", "AI", "people at the company", "a partner"]
 FRAMES = {"existing": "a name buyers already know", "narrower": "a known name, narrowed to who or what it's for", "new": "a new name"}
 ANGLES = {"does": "By what it does", "who": "By who uses it", "replaces": "By what it replaces", "yours": "In your words"}
 
-EV = {"type": "object", "properties": {"text": {"type": "string"}, "quote": {"type": "string"}, "url": {"type": "string"}},
-      "required": ["text", "quote", "url"]}
+QUOTES = {"type": "array", "items": {"type": "object", "properties": {"quote": {"type": "string"}, "url": {"type": "string"}}, "required": ["quote", "url"]},
+          "description": "One to three quotes that together back every detail in the text, from different places if need be. A detail you can't quote doesn't "
+                         "go in the text. Empty if nothing supports it."}
+EV = {"type": "object", "properties": {"text": {"type": "string"}, "quotes": QUOTES}, "required": ["text", "quotes"]}
 
 
 def pick_one(options, note=""):
-    return {"type": "object", "properties": {"value": {"type": "string", "enum": list(options) + ["not stated"]}, "quote": {"type": "string"},
-                                             "url": {"type": "string"}}, "required": ["value", "quote", "url"], "description": note}
+    return {"type": "object", "properties": {"value": {"type": "string", "enum": list(options) + ["not stated"]}, "quotes": QUOTES},
+            "required": ["value", "quotes"], "description": note}
 
 
 DRAFT = {
@@ -77,7 +79,7 @@ DRAFT = {
                                    "short sentences, at most 45 words."},
     "gives": {**EV, "description": "What the customer puts in or does to start."},
     "steps": {"type": "array", "items": {"type": "object", "properties": {**EV["properties"], "who": {"type": "string", "enum": DOERS}},
-                                         "required": ["text", "quote", "url", "who"]}, "description": "Three to five steps between giving and getting."},
+                                         "required": ["text", "quotes", "who"]}, "description": "Three to five steps between giving and getting."},
     "gets": {**EV, "description": "What the customer holds, sees or can do at the end."},
     "needs": {"type": "array", "items": EV, "description": "What must be in place first: data, equipment, staff, another product. Up to 4."},
     "first_result": {**EV, "description": "How long until the first useful result. Empty text if not stated."},
@@ -149,6 +151,14 @@ SAME_SYSTEM = ("You compare what a product really is with what a stranger unders
                "wrong or absent (naming only some of the real users is fine); no if two are. missed: the one that is wrong or absent, in at most 12 words, or empty when same is yes. Answer in "
                "the JSON schema.")
 
+BACKING_SCHEMA = {"type": "object", "properties": {"items": {"type": "array", "items": {"type": "object", "properties": {
+    "id": {"type": "integer"}, "backed": {"type": "string", "enum": ["yes", "partly", "no"]},
+    "beyond": {"type": "string", "description": "What the claim says that no quote says, in at most 12 words. Empty when backed is yes."}},
+    "required": ["id", "backed", "beyond"]}}}, "required": ["items"]}
+BACKING_SYSTEM = ("You check citations. Each item is a claim about a product and the quotes given for it. yes: someone shown only the quotes would accept the "
+                  "claim, allowing for plainer words and steps that obviously follow. partly: the claim adds a detail that isn't in any of its quotes. no: the "
+                  "quotes don't back the claim. Judge by the quotes alone, not by what you know. Answer in the JSON schema.")
+
 JARGON = re.compile(r"(?i)\b(platforms?|solutions?|ecosystems?|infrastructure|leverag\w+|seamless\w*|robust|powerful|cutting-edge|next-gen\w*|end-to-end|"
                     r"holistic\w*|empower\w*|unlock\w*|transform\w*|revolution\w*|synerg\w+|streamlin\w+|optimi[sz]\w+|innovative|world-class|"
                     r"best-in-class|scalable|turnkey|game-chang\w+|ai-(?:powered|driven|native)|state-of-the-art|insights?|actionable)\b")
@@ -172,22 +182,31 @@ def where(quote: str, pages: list[dict], prefer: str = "") -> str | None:
     return None
 
 
+def quotes_of(e: dict | None) -> list[dict]:
+    """Every quote behind a fact. Files saved before 29 December 2026 hold one, in `quote` and `url`."""
+    e = e or {}
+    return e.get("quotes") or ([{"quote": e["quote"], "url": e.get("url") or ""}] if e.get("quote") else [])
+
+
 def settle(ev: dict | None, pages: list[dict], idea: str = "") -> dict | None:
-    """Mark where a fact came from: site (its quote is on the page), you (it's in the user's words) or guess."""
+    """Mark where a fact came from: site (a quote is on the page), you (it's in the user's words) or guess. Quotes that aren't there are dropped."""
     text = ((ev or {}).get("text") or (ev or {}).get("value") or "").strip()
     if not text or text == "not stated":
         return None
-    out, quote = {"text": text, "status": "guess"}, (ev.get("quote") or "").strip()
+    out, found, lost = {"text": text, "status": "guess"}, [], []
     if ev.get("who"):
         out["who"] = ev["who"]
-    if quote:
-        url = where(quote, pages, ev.get("url") or "")
-        if url:
-            out.update(status="site", quote=quote, url=url)
-        elif idea and len(squash(quote)) > 3 and squash(quote) in squash(idea):
-            out.update(status="you", quote=quote)
-        else:
-            out["lost_quote"] = quote
+    for q in quotes_of(ev)[:3]:
+        words = q["quote"].strip()
+        url = where(words, pages, q.get("url") or "")
+        if url or (idea and len(squash(words)) > 3 and squash(words) in squash(idea)):
+            found.append({"quote": words, "url": url or ""})
+        elif words:
+            lost.append(words)
+    if found:
+        out.update(status="site" if any(q["url"] for q in found) else "you", quotes=found)
+    if lost:
+        out["lost_quotes"] = lost
     return out
 
 
@@ -246,7 +265,7 @@ def make_draft(pages: list[dict], idea: str, notes: str, product: str, fresh: bo
         d[k] = [x for x in (settle(e, pages, known) for e in raw.get(k) or []) if x]
     d["limits"] = [x for x in d["limits"] if x["status"] != "guess"]  # a limit nobody stated isn't one
     d["conflicts"] = [c for c in d["conflicts"] or [] if where(c["first"], pages) and where(c["second"], pages) and squash(c["first"]) != squash(c["second"])]
-    if idea and not (d["stage"] and squash(d["stage"].get("quote")) and squash(d["stage"]["quote"]) in squash(notes)):
+    if idea and not any(squash(q["quote"]) in squash(notes) for q in quotes_of(d["stage"])):
         d["stage"] = {"text": (d["stage"] or {}).get("text", "idea"), "status": "guess"}  # describing an idea doesn't say how far along it is, so ask
     for f in d["forms"] or []:
         f["name"] = strategy.cap(f["name"])
@@ -269,6 +288,31 @@ def ask_strangers(d: dict, fresh: bool) -> None:
         x["stranger"] = {**h, "same": by.get(str(i), {}).get("same", "partly"), "missed": by.get(str(i), {}).get("missed", "")}
 
 
+def cited(d: dict) -> list[dict]:
+    """Every fact in a draft that can carry quotes."""
+    return [e for k in ("what", "users", "gives", "gets", "first_result", "price", "stage", "buying") for e in [d.get(k)] if e] + d["steps"] + d["needs"] + d["limits"]
+
+
+def check_backing(d: dict, fresh: bool) -> None:
+    back([e for e in cited(d) if e is not d.get("stage") and e is not d.get("buying")], fresh)  # those two are picked from a list
+
+
+def back(facts: list[dict], fresh: bool, note: str = "", where: bool = False) -> None:
+    """A quote can be on the page and still not say what we claim. Mark facts that go beyond their quotes, and demote those with none behind them."""
+    facts = [e for e in facts if quotes_of(e)]
+    if not facts:
+        return
+    got = llm.ask(json.dumps([{"id": i, "claim": e["text"], "quotes": [{"quote": q["quote"], "page": q["url"]} if where else q["quote"] for q in quotes_of(e)]} for i, e in enumerate(facts)], ensure_ascii=False),
+                  BACKING_SCHEMA, BACKING_SYSTEM + note, fresh=fresh)
+    for x in got.get("items") or []:
+        if 0 <= x["id"] < len(facts) and x["backed"] != "yes":
+            e = facts[x["id"]]
+            if x["backed"] == "no":
+                e.update(status="guess", lost_quotes=[q["quote"] for q in e.pop("quotes", [])] + e.get("lost_quotes", []))
+            elif x["beyond"].strip():
+                e["beyond"] = x["beyond"].strip().rstrip(".")
+
+
 def best_definition(d: dict) -> int:
     rank = {"yes": 0, "partly": 1, "no": 2}
     return min(range(len(d["definitions"])), key=lambda i: (rank[d["definitions"][i].get("stranger", {}).get("same", "partly")],
@@ -286,9 +330,15 @@ def best_category(d: dict) -> int:
         return by["narrower"] if by.get("narrower") in usable else usable[0]
     if by.get("narrower") in usable and ours_to_take(d, cands[by["narrower"]]):
         return by["narrower"]
-    if by.get("narrower") in usable and not listed(d, known) and (known.get("state") == "unknown" or len(known.get("sellers") or []) >= category.SELLERS):
+    if by.get("narrower") in usable and not listed(d, known) and not only_known_is_searched(known, cands[by["narrower"]]) \
+            and (known.get("state") == "unknown" or len(known.get("sellers") or []) >= category.SELLERS):
         return by["narrower"]
     return by.get("existing", 0)
+
+
+def only_known_is_searched(known: dict, narrow: dict) -> bool:
+    """A narrower name is no use if everyone types the known one and nobody types the narrower one."""
+    return known.get("state") == "searched" and narrow.get("searches") is not None and narrow["searches"] < 10
 
 
 def ours_to_take(d: dict, c: dict) -> bool:
@@ -298,7 +348,10 @@ def ours_to_take(d: dict, c: dict) -> bool:
 
 def listed(d: dict, c: dict) -> bool:
     """Is this company already among the sellers seen under that name?"""
-    ours = [n for n in (squash(d.get("client")), squash(d["product"])) if len(n) > 3]
+    names = [n for n in (d.get("client"), d["product"]) if n]
+    if any(re.search(rf"(?i)\b{re.escape(n)}\b", x) for n in names if len(n) > 1 for x in c.get("sellers") or []):  # short names, as whole words only
+        return True
+    ours = [n for n in map(squash, names) if len(n) > 3]
     return any(n in x or (len(x) > 3 and x in n) for n in ours for x in map(squash, c.get("sellers") or []))
 
 
@@ -338,6 +391,9 @@ def why_category(d: dict) -> str:
         return f"{n} companies already sell under “{known['name']}”, so narrow it to the buyers you serve best."
     if c is known and listed(d, known):
         return f"Buyers looking for it already find you there, beside {n - 1} others."
+    if c is known and only_known_is_searched(known, narrow) and n >= category.SELLERS:
+        return (f"{known['searches']:,} people a month search for “{known['searched_as']}” and hardly any for “{narrow['name']}”. {n} companies sell under it, so say who "
+                "it's for in the description.")
     if c is known and narrow.get("state") == "other":
         return f"“{narrow['name']}” means something else to people ({narrow['mostly_about'].rstrip('.')}), so use the name they know."
     if c is known and known.get("state"):
@@ -474,14 +530,20 @@ def render(s: dict) -> str:
     d, a = s["draft"], s["answers"]
     i = best_definition(d)
     chosen = chosen_category(s) or {}
-    cite = lambda e: (f" ([source]({e['url']}))" if e.get("url") else "") if e["status"] != "guess" else " *(our guess)*"
+    def cite(e):
+        if e["status"] == "guess":
+            return " *(our guess)*"
+        urls = list(dict.fromkeys(q["url"] for q in quotes_of(e) if q["url"]))
+        links = ", ".join(f"[{'source' if i == 0 else i + 1}]({u})" for i, u in enumerate(urls))
+        return (f" ({links})" if links else "") + (f" *(not in the quotes: {e['beyond']})*" if e.get("beyond") else "")
+
     line = lambda label, e: f"- {label}: {e['text']}{cite(e)}" if e else f"- {label}: not found"
     given = lambda k, label: f"- {label}: {a[k]} *(you said)*" if a.get(k) else line(label, d.get(k))
     out = [f"# {d['product']}: what it is", "",
            f"Stage 1.1 of the foundation, {s['updated'][:10]}. " + (f"Signed by {s['signed']['by']} on {s['signed']['at'][:10]}." if s.get("signed") else "Draft, not signed yet."),
            "", "## In plain words", "", a.get("definition") or d["definitions"][i]["text"] + " *(suggested)*", ""]
     if d.get("own_words"):
-        out += [f"How {'you put it' if d['own_words']['status'] == 'you' else 'the site puts it'}: “{d['own_words'].get('quote') or d['own_words']['text']}”", ""]
+        out += [f"How {'you put it' if d['own_words']['status'] == 'you' else 'the site puts it'}: “{(quotes_of(d['own_words']) or [{}])[0].get('quote') or d['own_words']['text']}”", ""]
     st = next((x["stranger"] for x in d["definitions"] if x["text"] == (a.get("definition") or d["definitions"][i]["text"]) and x.get("stranger")), None)
     if st:
         out += [f"A stranger who read only that text said: “{st['what']}” For: {st['who']}" + (f" They missed: {st['missed'].rstrip('.')}." if st["missed"] and st["same"] != "yes" else "")
@@ -526,9 +588,10 @@ def render(s: dict) -> str:
     todo = next_questions(s)["questions"]
     if todo or still_open(s):
         out += ["", "## Still open", ""] + [f"- {q['question']}" for q in todo] + [f"- {g['question']} ({g['why'].rstrip('.')})" for g in still_open(s)]
-    n = [e for k in ("what", "users", "gives", "gets", "first_result", "price", "stage", "buying") for e in [d.get(k)] if e] + d["steps"] + d["needs"] + d["limits"]
-    out += ["", "## Where this came from", "", ", ".join(f"{sum(e['status'] == k for e in n)} {v}" for k, v in SOURCE.items() if any(e["status"] == k for e in n)) + ".", ""]
-    out += [f"- {e['text']}: “{e['quote']}”" for e in n if e.get("quote")]
+    n, partly = cited(d), sum(bool(e.get("beyond")) for e in cited(d))
+    out += ["", "## Where this came from", "", ", ".join(f"{sum(e['status'] == k for e in n)} {v}" for k, v in SOURCE.items() if any(e["status"] == k for e in n))
+            + (f". {partly} of them {'says' if partly == 1 else 'say'} more than the quotes do, marked above" if partly else "") + ".", ""]
+    out += [f"- {e['text'].rstrip('.')}: " + "; ".join(f"“{q['quote']}”" for q in quotes_of(e)) for e in n if quotes_of(e)]
     out += [f"- Read {p['read']}: {p['url']}" for p in s["pages"]] + [f"- {x}" for x in s["notes"]]
     return "\n".join(out) + "\n"
 
@@ -559,12 +622,11 @@ def start(text: str, client: str = "", product: str = "", country: str = "us", n
     for field, value in (was.get("fixes") or {}).items():
         correct(d, field, value)
     say(f"Defined {d['product']}; checking the category and asking strangers what they understood")
-    with ThreadPoolExecutor(2) as ex:
-        a = ex.submit(ask_strangers, d, fresh)
+    with ThreadPoolExecutor(3) as ex:
+        a, c = ex.submit(ask_strangers, d, fresh), ex.submit(check_backing, d, fresh)
         b = ex.submit(category.check, t, d["categories"], d["audience"] == "consumers", country, fresh, (d["what"] or {}).get("text", ""), (d["client"], d["product"], host)) if t else None
-        a.result()
-        if b:
-            b.result()
+        for job in filter(None, (a, c, b)):
+            job.result()
     if not t:
         remarks.append("Category demand wasn't checked")
     s = {"key": key, "made": dt.datetime.now().isoformat(timespec="seconds"), "country": country,

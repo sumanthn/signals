@@ -24,7 +24,7 @@ python3 foundation.py strategies                            # all 16 strategies,
 It:
 
 1. reads up to seven pages (the homepage or the page you gave, then product, pricing, how it works, FAQ and about), respecting robots.txt;
-2. drafts the facts and three definitions, and looks for each quote on the page it came from. A quote that isn't there turns the fact into a guess;
+2. drafts the facts and three definitions, looks for each quote on the page it came from, and checks that the quotes back the fact. A fact with no real quote becomes a guess, and one that says more than its quotes is marked "(not in the quotes: ...)";
 3. gives each definition to a reader who sees only that text, and compares what they understood with the facts;
 4. checks three category names: how many people search for each (two services) and how many companies sell under it (Google results);
 5. recommends up to three strategies, with a reason for each, and says which to hold back on.
@@ -44,7 +44,8 @@ It saves `clients/<client>/<product>.md` for people and `.json` for the other mo
 - What the customer gives, and what they get.
 - The suggested category, with its searches a month, how many companies sell it, and what buyers will compare it with.
 - The suggested strategy and the reason, and what to hold back on.
-- What the pages contradict, what's a guess, and the questions only the user can answer.
+- What the pages contradict, what's a guess, what goes further than its quotes, and the questions only the user can answer.
+- That `icp-finder` comes next, once the page is signed.
 - The path to the page, and the cost.
 
 ## Rules

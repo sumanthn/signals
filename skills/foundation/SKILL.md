@@ -53,7 +53,7 @@ The engine in `engines/foundation/` reads, measures and remembers. You do the th
 
 7. **Sign it.** Show the finished page (`show <key>`), ask whether they'd put their name to it, and run `sign <key> --by "<initials>"`. It refuses while a question is open. Any later change clears the signature.
 
-8. **Say what comes next.** Stage 1.5, the pains, then 1.2, 1.3 and 1.4. The plan is in `research/virtual-agency/foundation-plan.md`.
+8. **Say what comes next.** Who to sell to first, with the `icp` skill. Pains, the offer, the difference and the value sentence (1.5, 1.2, 1.3 and 1.4) come after it, because each of them has to belong to someone. The plan is in `research/virtual-agency/foundation-plan.md`.
 
 ## Thinking with them
 
@@ -83,7 +83,7 @@ The engine in `engines/foundation/` reads, measures and remembers. You do the th
 
 ## Rules
 
-- Never state a guess as a fact. The page marks each one "from the site", "you said" or "our guess"; keep those marks when you talk about it.
+- Never state a guess as a fact. The page marks each one "from the site", "you said" or "our guess"; keep those marks when you talk about it. "(not in the quotes: ...)" means the site backs only part of the line, so ask about the rest.
 - Search counts are estimates from two services, and the seller count is what one page of Google results shows. Say so if a decision hangs on them.
 - Don't move on to pains, offers or copy until the page is signed, unless they ask to.
 - `clients/` is private and ignored by Git. Never commit it or paste it outside this machine.

@@ -9,6 +9,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import time
 import urllib.parse
 import urllib.request
 import urllib.robotparser
@@ -54,7 +55,22 @@ def _get(url: str, timeout: int = 20) -> tuple[str | None, str]:
     with urllib.request.urlopen(req, timeout=timeout) as r:
         if "html" not in r.headers.get_content_type():
             return None, r.geturl()
-        return r.read(4_000_000).decode(r.headers.get_content_charset() or "utf-8", "replace"), r.geturl()
+        got, end = bytearray(), time.monotonic() + 2 * timeout  # the timeout above is for each read, so a slow drip could go on for ever
+        while len(got) < 4_000_000 and time.monotonic() < end and (part := r.read1(65536)):
+            got += part
+        return bytes(got).decode(r.headers.get_content_charset() or "utf-8", "replace"), r.geturl()
+
+
+META = re.compile(r"""(?i)<meta\b((?:\s+[\w:-]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'>]+))?)*)""")
+
+
+def description(raw: str) -> str:
+    """What the page tells search engines it is. It takes one tag at a time: one pattern for the whole page took minutes on a big one."""
+    for tag in META.findall(raw):
+        at = {k.lower(): a or b or c for k, a, b, c in re.findall(r"""([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))""", tag)}
+        if at.get("name", "").lower() == "description":
+            return html.unescape(at.get("content", "")).strip()
+    return ""
 
 
 def to_text(raw: str, limit: int = 9000) -> str:
@@ -102,10 +118,11 @@ def facts(raw: str) -> list[str]:
     return out[:12]
 
 
-def _links(raw: str, base: str, host: str) -> list[str]:
+def _links(raw: str, base: str, host: str, md: str = "") -> list[str]:
+    """Links to the same site, from the page itself or from the page reader's markdown when the page wouldn't open for us."""
     root = host.removeprefix("www.")
     out = []
-    for href in re.findall(r"""(?i)<a\b[^>]*\bhref\s*=\s*["']([^"'#?]+)""", raw):
+    for href in re.findall(r"""(?i)<a\b[^>]*\bhref\s*=\s*["']([^"'#?]+)""", raw) or re.findall(r"""\]\(\s*<?([^)\s"'#?>]+)""", md):
         u = urllib.parse.urljoin(base, html.unescape(href)).rstrip("/")
         p = urllib.parse.urlparse(u)
         if p.scheme in ("http", "https") and p.netloc.removeprefix("www.") == root and p.path and not SKIP.search(p.path) \
@@ -154,17 +171,15 @@ def read(url: str, kind: str, paid=None, n: int = 6, product: str = "") -> tuple
         except Exception as e:
             why = str(e)[:80]
         text = to_text(raw, limit) if raw else ""
-        page = {"url": final, "read": "directly", "raw": raw or "", "text": text, "facts": facts(raw) if raw else []}
+        page = {"url": final, "read": "directly", "raw": raw or "", "md": "", "text": text, "facts": facts(raw) if raw else []}
         if raw:
             m = re.search(r"(?is)<title[^>]*>(.*?)</title>", raw)
             page["title"] = html.unescape(re.sub(r"\s+", " ", m.group(1))).strip() if m else ""
-            m = (re.search(r"""(?is)<meta[^>]+name=["']description["'][^>]+content=(["'])(.*?)\1""", raw)
-                 or re.search(r"""(?is)<meta[^>]+content=(["'])(.*?)\1[^>]+name=["']description["']""", raw))
-            page["description"] = html.unescape(m.group(2)).strip() if m else ""
+            page["description"] = description(raw)
         if len(text.split()) < MIN_WORDS and paid:
             md = paid(u)
             if md and len(md.split()) > len(text.split()):
-                page.update(text=md[:limit], read="through treg's page reader")
+                page.update(text=md[:limit], md=md, read="through treg's page reader")
         if not page["text"]:
             notes.append(f"{u} could not be read{': ' + why if why else ''}")
             return None
@@ -173,12 +188,12 @@ def read(url: str, kind: str, paid=None, n: int = 6, product: str = "") -> tuple
     home = one(url, 12000)
     if not home:
         return [], notes
-    urls = [u for u in pick(_links(home["raw"], home["url"], urllib.parse.urlparse(home["url"]).netloc), home["url"], kind, n, product)]
+    urls = [u for u in pick(_links(home["raw"], home["url"], urllib.parse.urlparse(home["url"]).netloc, home["md"]), home["url"], kind, n, product)]
     with ThreadPoolExecutor(4) as ex:
         pages = [home] + [p for p in ex.map(lambda u: one(u, 6000), urls) if p]
     out, seen = [], set()
     for p in pages:
-        p.pop("raw")
+        p.pop("raw"), p.pop("md")
         if p["text"][:600] not in seen:
             seen.add(p["text"][:600])
             p["words"] = len(p["text"].split())

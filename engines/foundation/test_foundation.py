@@ -1,6 +1,7 @@
 """Checks for everything in stage 1.1 that doesn't need the web or Claude. Run: python3 -m unittest -q"""
 import json
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -48,15 +49,47 @@ class Input(unittest.TestCase):
         self.assertEqual(pages.pick(["https://a.com/tea/how", "https://a.com/other"], "https://a.com/tea", "page", 6), ["https://a.com/tea/how"])
 
 
+    def test_the_description_and_a_huge_page_without_one(self):
+        for raw in ('<meta charset=utf-8><meta name="description" content="Tea &amp; cake > coffee">', "<META content='Tea &amp; cake > coffee' data-x=1 name='Description'/>"):
+            self.assertEqual(pages.description(raw), "Tea & cake > coffee")
+        big = '<meta property="og:title" content="Acme">' * 40 + '<script>var x = {"a": "b", "c": "d"};</script>' * 20000
+        began = time.monotonic()
+        self.assertEqual(pages.description(big), "")
+        self.assertLess(time.monotonic() - began, 1)  # it used to take minutes, and freeze everything else
+
+
 class Evidence(unittest.TestCase):
     def test_real_quote_is_kept(self):
         got = F.settle({"text": "Four teas a month by post", "quote": "We'll post four teas to your door - every month", "url": ""}, PAGE)
-        self.assertEqual((got["status"], got["url"]), ("site", "https://acme.com/tea"))
+        self.assertEqual((got["status"], got["quotes"][0]["url"]), ("site", "https://acme.com/tea"))
+
+    def test_several_quotes_and_the_ones_that_arent_there(self):
+        got = F.settle({"text": "Four teas a month for $12", "quotes": [{"quote": "post four teas to your door", "url": ""}, {"quote": "Pay $12 a month", "url": ""},
+                                                                        {"quote": "loved by the Queen", "url": ""}]}, PAGE)
+        self.assertEqual((len(got["quotes"]), got["lost_quotes"]), (2, ["loved by the Queen"]))
+
+    def test_a_claim_that_says_more_than_its_quotes(self):
+        fact = lambda text: {"text": text, "status": "site", "quotes": [{"quote": "Pay $12 a month", "url": "https://acme.com/tea"}]}
+        d = {**{k: None for k in ("users", "gives", "gets", "first_result", "stage", "buying")}, "what": fact("Award-winning tea"), "price": fact("$12 a month, or $120 a year"),
+             "steps": [fact("You pay each month")], "needs": [], "limits": []}
+        ask = F.llm.ask
+        try:
+            F.llm.ask = lambda *a, **k: {"items": [{"id": 0, "backed": "no", "beyond": "the award"}, {"id": 1, "backed": "partly", "beyond": "$120 a year."}, {"id": 2, "backed": "yes", "beyond": ""}]}
+            F.check_backing(d, False)
+        finally:
+            F.llm.ask = ask
+        self.assertEqual((d["what"]["status"], F.quotes_of(d["what"])), ("guess", []))
+        self.assertEqual((d["price"]["status"], d["price"]["beyond"]), ("site", "$120 a year"))
+        self.assertNotIn("beyond", d["steps"][0])
+
+    def test_old_files_still_open(self):
+        self.assertEqual(F.quotes_of({"quote": "Pay $12 a month", "url": "https://acme.com/tea"}), [{"quote": "Pay $12 a month", "url": "https://acme.com/tea"}])
+        self.assertEqual(F.quotes_of({"text": "a guess"}), [])
 
     def test_invented_quote_becomes_a_guess(self):
         got = F.settle({"text": "Award-winning tea", "quote": "the UK's most awarded tea", "url": "https://acme.com/tea"}, PAGE)
         self.assertEqual(got["status"], "guess")
-        self.assertIn("lost_quote", got)
+        self.assertIn("lost_quotes", got)
 
     def test_users_own_words(self):
         self.assertEqual(F.settle({"text": "Cafe owners", "quote": "cafe owners", "url": ""}, [], "An app for cafe owners")["status"], "you")
@@ -82,6 +115,11 @@ class Evidence(unittest.TestCase):
         found = " ".join(F.plain_check("Acme is an AI-powered platform. It unlocks insights through our MCP."))
         for w in ("ai-powered", "platform", "unlocks", "insights", "MCP"):
             self.assertIn(w, found)
+
+
+    def test_links_when_the_page_only_opens_through_the_reader(self):
+        md = "[How it works](https://www.a.com/how-it-works) ![x](https://cdn.b.com/x.png) [Prices](/pricing) [Ask](mailto:hi@a.com)"
+        self.assertEqual(pages._links("", "https://www.a.com", "www.a.com", md), ["https://www.a.com/how-it-works", "https://www.a.com/pricing"])
 
 
 class Category(unittest.TestCase):
@@ -151,6 +189,19 @@ class Category(unittest.TestCase):
                                 (("unknown", "unknown", rivals[:2]), 1, "says what it is and who it's for")]:
             self.assertEqual(F.best_category(d(*args)), want, args)
             self.assertIn(why, F.why_category(d(*args)))
+
+
+    def test_a_name_nobody_types_isnt_picked_over_one_they_do(self):
+        d = {"client": "Fin", "product": "Fin", "categories": [
+            {"frame": "existing", "name": "AI customer service agent", "searched_as": "ai customer service agent", "searches": 2900, "state": "searched", "sellers": ["Finley", "Ada", "Sierra", "Decagon", "Zendesk"]},
+            {"frame": "narrower", "name": "AI agent for help desks", "searches": 0, "state": "quiet", "sellers": ["Zendesk"]}]}
+        self.assertFalse(F.listed(d, d["categories"][0]))  # Finley isn't Fin
+        self.assertEqual(F.best_category(d), 0)
+        self.assertIn("2,900 people a month", F.why_category(d))
+        d["categories"][1]["searches"] = 390
+        self.assertEqual(F.best_category(d), 1)
+        d["categories"][0]["sellers"].append("Fin by Intercom")
+        self.assertTrue(F.listed(d, d["categories"][0]))
 
 
 class Strategy(unittest.TestCase):
@@ -280,13 +331,13 @@ class Conversation(unittest.TestCase):
         for f, v in (("users", "Offices"), ("limits", "No coffee; US only"), ("audience", "Businesses"), ("open1", "Yes, always"), ("category", "1")):
             F.answer(s, f, v)
         F.save(s)
-        told, was = {}, (F.make_draft, F.ask_strangers)
+        told, was = {}, (F.make_draft, F.ask_strangers, F.check_backing)
         try:
             F.make_draft = lambda pages, idea, notes, product, fresh: told.update(notes=notes) or json.loads(json.dumps({**self.fresh, "gaps": s["draft"]["gaps"]}))
-            F.ask_strangers = lambda d, fresh: None
+            F.ask_strangers = F.check_backing = lambda d, fresh: None
             again = F.start("tea by post", notes="Offices only", check=False, key="acme/tea")
         finally:
-            F.make_draft, F.ask_strangers = was
+            F.make_draft, F.ask_strangers, F.check_backing = was
         self.assertEqual((again["draft"]["users"]["text"], again["draft"]["users"]["status"], again["draft"]["audience"]), ("Offices", "you", "businesses"))
         self.assertEqual([x["text"] for x in again["draft"]["limits"]], ["No coffee", "US only"])
         self.assertEqual(again["answers"]["category"], "tea subscription")

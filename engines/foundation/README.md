@@ -22,7 +22,7 @@ In Claude Code, type `/foundation` and what you want defined. The [`foundation`]
 
 1. **Reads.** Up to seven pages: the homepage or your page, then product, pricing, how it works, FAQ and about. It fetches them itself and follows robots.txt. A page that is blocked or nearly empty goes through treg's reader.
 2. **Drafts.** Claude writes the facts and three definitions: by what it does, who uses it and what it replaces. For an idea it also gives three forms the product could take, the riskiest belief and a test for this week.
-3. **Checks its quotes.** Every fact is marked "from the site", "you said" or "our guess". A quote that isn't on the page turns the fact into a guess. Where two pages contradict each other, it shows both lines.
+3. **Checks its quotes.** Every fact carries up to three quotes and is marked "from the site", "you said" or "our guess". Two checks follow. First, each quote has to be on the page it came from. Then Claude, seeing only the fact and its quotes, says whether they back it. If they back only part, the page names the rest: "(not in the quotes: ...)". If they back none of it, the fact becomes a guess. Where two pages contradict each other, it shows both lines.
 4. **Tests the words.** Each definition goes to a reader who sees nothing else, and what they understood is compared with the facts. Jargon and unexplained abbreviations are flagged. Your own wording gets the same test.
 5. **Checks the category.** Three names (one buyers know, that name narrowed, a new one), each with two measurements: how many people search for it, and how many companies sell under it.
 6. **Recommends a strategy.** Up to three of the 16 in [`strategies.json`](strategies.json), each with a reason, and up to two to hold back on. It weighs how far along the product is, the category's state, how people buy, what a click costs and what you say holds sales back. The rules are in [`strategy.py`](strategy.py). You decide.
@@ -39,7 +39,7 @@ In Claude Code, type `/foundation` and what you want defined. The [`foundation`]
 
 The 500 and the five are our rules of thumb, and the 500 shrinks with the country's size. Searches come from Serpstat and SE Ranking, using the best month of the past year from either, because one alone was sometimes badly off: for "digital twin", Serpstat said 10 a month and SE Ranking 9,900. Claude counts sellers from one page of Google results, and only when what a company sells is the category itself. Counting the same results three times gave 24 to 28 for "location intelligence" and nine to 12 for "geospatial mcp server".
 
-From the three names, it keeps the known one if the client is already listed under it or few companies sell it. A narrower name wins if it's open and the client is listed there. If others lead it, it narrows the name to the buyers the client serves best. If nobody searches for either, it takes the one that says who it's for. An invented name comes last.
+From the three names, it keeps the known one if the client is already listed under it or few companies sell it. A narrower name wins if it's open and the client is listed there. If others lead it, it narrows the name to the buyers the client serves best, unless hardly anyone types the narrower name (under ten searches a month); then it keeps the known one. If nobody searches for either, it takes the one that says who it's for. An invented name comes last.
 
 On 14 US categories whose state we wrote down before counting sellers, it agreed on 13. The other, "geospatial mcp server", had nine sellers where we expected almost none. The thresholds were set with those search figures in view, so this shows the rule is sensible and doesn't prove it.
 
@@ -62,7 +62,7 @@ Claude sees the pages or the idea. The keyword and search services see only gene
 
 ## Tests
 
-`python3 -m unittest -q` checks everything that doesn't need the web or Claude: 29 tests, under a second.
+`python3 -m unittest -q` checks everything that doesn't need the web or Claude: 35 tests, under a second.
 
 ## Ideas it borrows
 
